@@ -52,7 +52,7 @@ A self-contained review of mathematical prerequisites is provided in the appendi
 ```bash
 make pdf        # Build the PDF
 make clean      # Remove build artifacts
-make check      # Verify compilation
+make check      # Validate the TeX sources without building the PDF
 ```
 
 A pre-built PDF is available from the [latest release](https://github.com/csv610/deep_ideas_book/releases/latest).
@@ -61,7 +61,6 @@ A pre-built PDF is available from the [latest release](https://github.com/csv610
 
 ```bibtex
 @book{deepideas2026,
-  author = {Author Name},
   title = {Anatomy of Breakthroughs: The Deep Ideas Behind the Digital Age},
   year = {2026},
   note = {Unpublished monograph}

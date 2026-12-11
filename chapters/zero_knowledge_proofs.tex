@@ -43,7 +43,7 @@ This question arises naturally in cryptography, where Alice wants to prove she k
 
 ``If I don't tell you the secret, you can't check it. If I do tell you, it's not zero-knowledge.'' The resolution: \emph{I don't tell you the secret; I prove I \emph{could} tell you, by responding correctly to your unpredictable challenges.}
 
-Each round of an interactive proof only catches a cheating prover with some probability $p < 1$. How can we ever be certain? The answer: \emph{repetition amplifies soundness}. After $k$ independent rounds, the cheating probability drops to $(1-p)^k \le e^{-pk}$, which can be made exponentially small. Crucially, this repetition preserves zero-knowledge under sequential composition.
+Each round of an interactive proof only catches a cheating prover with some probability $p < 1$. How can we ever be certain? The answer: \emph{repetition amplifies soundness}. After $k$ independent rounds, the cheating probability drops to $(1-p)^k \le e^{-pk}$, which can be made exponentially small. Under the usual independence and composition hypotheses, sequential repetition preserves the relevant zero-knowledge property.
 
 A verifier who is convinced by a ZK proof learns nothing new --- yet the verifier's state has changed (they now believe the statement). How can a change in belief not correspond to learning? The resolution: the verifier learns the \emph{truth of the statement}, which they already knew (it was part of the input). The \emph{conviction} comes from the interaction, not from new information. This is the key insight: conviction and information transfer are separable.
 
@@ -61,14 +61,14 @@ A verifier who is convinced by a ZK proof learns nothing new --- yet the verifie
 \label{sec:zk:context}
 
 \begin{itemize}
-\item \textbf{1982:} Goldwasser, Micali, Rackoff (GMR): ``The Knowledge Complexity of Interactive Proof Systems'' (STOC). Defined IP, ZK, knowledge complexity. Quadratic Residuosity ZK proof \cite{GoldwasserMicaliRackoff1985}.
+\item \textbf{1985:} Goldwasser, Micali, Rackoff (GMR): ``The Knowledge Complexity of Interactive Proof Systems'' (STOC). Defined IP, ZK, and knowledge complexity; introduced a quadratic-residuosity ZK protocol \cite{GoldwasserMicaliRackoff1985}.
 \item \textbf{1985:} Goldreich, Micali, Wigderson (GMW): ``Proofs that Yield Nothing But Their Validity'' --- \emph{every} NP statement has a ZK proof (assuming OWFs). Graph 3-coloring ZK proof \cite{GoldreichMicaliWigderson1986}.
 \item \textbf{1986:} Feige, Fiat, Shamir: ZK identification (Fiat-Shamir heuristic) \cite{FeigeFiatShamir1987,FiatShamir1986}.
 \item \textbf{1988:} Ben-Or, Goldwasser, Kilian, Wigderson: Multi-prover ZK (MIP) \cite{benor1983,GoldwasserMicaliRackoff1985}.
-\item \textbf{1990:} Babai, Fortnow, Lund: $\mathsf{IP} = \mathsf{PSPACE}$ (Shamir 1992) \cite{BabaiFortnowLund1991,Shamir1992}.
+\item \textbf{1990--92:} Babai, Fortnow, Lund prove $\mathsf{MIP}=\mathsf{NEXP}$; Shamir proves $\mathsf{IP}=\mathsf{PSPACE}$ \cite{BabaiFortnowLund1991,Shamir1992}.
 \item \textbf{1991:} Kilian: ZK arguments (computationally sound, succinct). PCPs \cite{Kilian1992,goldreichmicaliwigderson1991}.
 \item \textbf{1992:} Feige, Kilian: Parallel repetition \cite{Feige1998}.
-\item \textbf{2000s:} zk-SNARKs (Groth, Gennaro, Pinocchio, Groth16) \cite{Groth2010}, zk-STARKs (Ben-Sasson et al. 2018) \cite{BenSassonEtAl2016,BenSassonEtAl2019}, Bulletproofs (B\"unz et al. 2018) \cite{Bunz2018}.
+\item \textbf{2010s:} pairing-based zk-SNARKs (Groth, Gennaro, Pinocchio, and Groth16) \cite{Groth2010}, zk-STARKs (Ben-Sasson et al. 2018) \cite{BenSassonEtAl2016,BenSassonEtAl2019}, and Bulletproofs (B\"unz et al. 2018) \cite{Bunz2018}.
 \end{itemize}
 
 Key figures:
@@ -76,7 +76,7 @@ Key figures:
 \begin{itemize}
 \item \textbf{Shafi Goldwasser} (MIT, Weizmann; Turing Award 2012): Born in New York to Israeli parents, Goldwasser earned her Ph.D. at UC Berkeley under Manuel Blum. Her thesis work on interactive proofs emerged from thinking about how a smart card could prove its identity without revealing its secret key. Along with Micali, she developed the simulation paradigm --- perhaps the single most influential idea in modern cryptography. She later made fundamental contributions to zero-knowledge (delegation of computation, non-malleable cryptography) and theoretical machine learning (PAC learning with noise). She has advised dozens of students who became leaders in the field, and she remains an active voice for diversity in computer science.
 
-\item \textbf{Silvio Micali} (MIT; Turing Award 2012): Born in Palermo, Italy, Micali earned his Ph.D. at UC Berkeley. His collaboration with Goldwasser produced not just zero-knowledge proofs but also the foundations of public-key encryption (semantic security, with Goldwasser) and pseudorandom generation (with Blum and Yao). He introduced Verifiable Random Functions (VRFs), which are essential for blockchain consensus. His more recent work on the Algorand blockchain (a pure proof-of-stake system) demonstrates his rare ability to translate theoretical insights into deployed systems serving millions of users.
+\item \textbf{Silvio Micali} (MIT; Turing Award 2012): Born in Palermo, Italy, Micali earned his Ph.D. at UC Berkeley. His collaboration with Goldwasser produced not just zero-knowledge proofs but also foundations of public-key encryption (semantic security, with Goldwasser) and pseudorandom generation (with Blum and Yao). He introduced Verifiable Random Functions (VRFs), which are used in some blockchain-consensus designs. His later work on the Algorand blockchain illustrates how theoretical ideas can inform a deployed proof-of-stake system.
 
 \item \textbf{Charles Rackoff} (University of Toronto): Rackoff brought crucial expertise in complexity theory and probability theory. His contribution to the GMR paper included the precise definition of knowledge complexity and the construction of the quadratic residuosity protocol --- the first nontrivial example of a zero-knowledge proof for a specific number-theoretic language. He also contributed the ``Rackoff bound'' in pseudorandomness and has influenced generations of students at the University of Toronto.
 
@@ -84,11 +84,11 @@ Key figures:
 
 \item \textbf{Avi Wigderson} (IAS, Princeton; Turing Award 2021): Born in Haifa, Israel, Wigderson earned his Ph.D. at Princeton. His contributions span complexity theory, cryptography, and the theory of randomness. The GMW paper applied his deep understanding of NP-completeness to show that graph 3-coloring (an NP-complete problem) admits a ZK proof, which by reduction means all of NP does. Wigderson also played a central role in the $\mathsf{IP} = \mathsf{PSPACE}$ result and the hardness-vs-randomness paradigm, which asks whether randomness can always be eliminated from efficient algorithms. His book \emph{Mathematics and Computation} (2019) is a masterful synthesis of computational complexity theory.
 
-\item \textbf{Adi Shamir} (Weizmann Institute; Turing Award 2002): Co-inventor of RSA (with Rivest and Adleman) at age 26, Shamir's contributions span the entire field of cryptography. He contributed the Fiat-Shamir heuristic (with Feige and Fiat) that converts interactive ZK protocols into non-interactive ones --- now used in virtually every deployed ZK system. He also proved $\mathsf{IP} = \mathsf{PSPACE}$, establishing that interactive proofs capture all of polynomial space. Other seminal contributions include secret sharing (Shamir's secret sharing scheme), differential cryptanalysis, and the ``cube root'' attack on RSA.
+\item \textbf{Adi Shamir} (Weizmann Institute; Turing Award 2002): Co-inventor of RSA (with Rivest and Adleman) at age 26, Shamir's contributions span the entire field of cryptography. He contributed the Fiat--Shamir heuristic (with Feige and Fiat), which converts suitable interactive protocols into non-interactive ones and is used in many deployed ZK systems. He also proved $\mathsf{IP} = \mathsf{PSPACE}$, establishing that interactive proofs capture all of polynomial space. Other seminal contributions include secret sharing (Shamir's secret sharing scheme), differential cryptanalysis, and the ``cube root'' attack on RSA.
 
 \item \textbf{Joe Kilian} (Northeastern University): Kilian pioneered the connection between probabilistically checkable proofs (PCPs) and succinct arguments. \cite{goldreichmicaliwigderson1991}, His 1991 paper introduced the notion of computationally sound proofs that are shorter than the NP witness --- the intellectual precursor to zk-SNARKs. He also contributed to the theory of zero-knowledge (concurrent ZK, parallel repetition) and to practical cryptography (the Kilian-Petrank protocol for electronic voting).
 
-\item \textbf{Alessandro Chiesa} (UC Berkeley), \textbf{Eli Ben-Sasson} (StarkWare), \textbf{Eran Tromer} (Tel Aviv), \textbf{Madars Virza} (MIT): This group drove the transition from theory to practice. Chiesa co-invented the Pinocchio protocol (the first practical zk-SNARK) and co-founded the Zcash company. Ben-Sasson co-invented zk-STARKs (transparent, post-quantum) and co-founded StarkWare, which powers StarkNet and other L2 solutions. Tromer contributed to the design of STARKs and to side-channel attacks. Virza implemented the first Zcash shielded transactions and contributed to the design of BCTV14 and Groth16.
+\item \textbf{Alessandro Chiesa} (UC Berkeley), \textbf{Eli Ben-Sasson} (StarkWare), \textbf{Eran Tromer} (Tel Aviv), \textbf{Madars Virza} (MIT): This group helped drive the transition from theory to practice. Chiesa co-authored the Pinocchio protocol, an influential early practical zk-SNARK, and co-founded the Zcash company. Ben-Sasson co-authored the zk-STARK line of transparent, hash-based protocols and co-founded StarkWare, which develops StarkNet and other L2 systems. Tromer contributed to the design and analysis of STARKs and to side-channel research. Virza contributed to early Zcash implementations and to the design of BCTV14 and Groth16.
 
 \item \textbf{Additional Contributors:} Jens Groth (Groth16, the most efficient zk-SNARK), Jonathan Katz (foundations), Yehuda Lindell (ZK for MPC), Rafail Ostrovsky (perfect ZK for NP), Boaz Barak (non-black-box ZK), Nir Bitansky (recursive ZK and complexity), Justin Thaler (practical ZK and FRI analysis), Srinath Setty (Nova folding scheme), and the teams behind critical implementations (arkworks, gnark, Circom, Noir, SnarkJS).
 \end{itemize}
@@ -113,7 +113,7 @@ A proof is \emph{zero-knowledge} if there exists a \emph{simulator} that, given 
 Reduce any NP statement to Graph 3-Coloring. Prover commits to a random permutation of a valid 3-coloring. Verifier challenges a random edge. Prover reveals colors of endpoints. Repeat $O(n^2)$ times. If graph not 3-colorable, cheating prover caught with probability $\ge 1/|E|$. Zero-knowledge via commitment hiding + permutation.
 
 \emph{Succinct Non-Interactive ZK (zk-SNARKs).}
-Using PCPs (probabilistically checkable proofs) + cryptographic commitments (pairings, lattices, hashes), the prover sends \emph{one short message} (proof $\approx$ 100--200 bytes) that verifies in milliseconds. The \emph{Fiat-Shamir transform} (heuristic) makes it non-interactive in the Random Oracle Model.
+Using PCP/IOP techniques together with cryptographic commitments, some constructions let the prover send a succinct non-interactive proof whose size and verification time are much smaller than the computation being proved. Concrete sizes range widely with the circuit, security level, field, and construction; there is no universal 100--200-byte or millisecond bound. The \emph{Fiat--Shamir transform} can make suitable public-coin protocols non-interactive, commonly analyzed in the random-oracle model.
 
 \emph{ZK Goes Mainstream.}
 What was pure theory in the 1980s and early 2000s became production infrastructure starting with Zcash (2016). zk-SNARKs power blockchain scaling (ZK-rollups), private payments, verifiable computation, and identity systems. ZK circuits are now written in high-level languages (Circom, Noir, Leo), proven in hardware-accelerated provers, and verified on mobile devices. The technology has moved from a handful of cryptography Ph.D.s to thousands of engineers building production systems.
@@ -132,7 +132,7 @@ Each leap strips away an assumption: Leap 1 removes the assumption that proofs m
 The GMR definition of interactive proofs formalizes the notion of a \emph{probabilistic} verification protocol.
 
 \begin{definition}[Interactive Proof System]
-A pair $(P, V)$ of probabilistic polynomial-time interactive machines for language $L$:
+A pair $(P, V)$ of interactive machines for language $L$, where the verifier $V$ is probabilistic polynomial-time and the honest prover may be computationally unbounded:
 \begin{itemize}
 \item \textbf{Completeness:} $x \in L \implies \Pr[\langle P, V \rangle(x) = 1] \ge 2/3$.
 \item \textbf{Soundness:} $x \notin L \implies \forall P^*, \Pr[\langle P^*, V \rangle(x) = 1] \le 1/3$.
@@ -140,7 +140,7 @@ A pair $(P, V)$ of probabilistic polynomial-time interactive machines for langua
 $\mathsf{IP}$ = languages with interactive proofs.
 \end{definition}
 
-The completeness and soundness parameters can be amplified by repetition. The constants $2/3$ and $1/3$ are arbitrary; any $c > s$ with $c - s$ non-negligible suffices. A key distinction is between \emph{public-coin} protocols (verifier's random coins are revealed to prover) and \emph{private-coin} protocols (verifier keeps coins secret). Goldwasser and Sipser (1986) showed they are equivalent: any private-coin IP can be transformed into a public-coin IP with at most an exponential blowup in rounds, and subsequent work (through the $\mathsf{IP} = \mathsf{PSPACE}$ theorem) showed this blowup can be polynomial.
+The completeness and soundness parameters can be amplified by repetition. The constants $2/3$ and $1/3$ are arbitrary; any $c > s$ with $c-s$ non-negligible suffices. A key distinction is between \emph{public-coin} protocols (verifier's random coins are revealed to the prover) and \emph{private-coin} protocols (verifier keeps coins secret). Goldwasser and Sipser showed that the two models have equivalent language-recognition power up to polynomial overhead; the transformed protocol need not preserve the original transcript or round structure literally.
 
 The \emph{sum-check protocol}, due to Lund, Fortnow, Karloff, and Nisan (LFKN, 1990), is the central building block for $\mathsf{IP} = \mathsf{PSPACE}$. It allows a verifier to check a claim about a multivariate polynomial summation:
 
@@ -153,14 +153,18 @@ Given a $v$-variate polynomial $g$ over a finite field $\mathbb{F}$, the prover 
 \item Verifier checks $g_2(0) + g_2(1) = g_1(r_1)$, picks random $r_2$, sends.
 \item Continue. After $v$ rounds, verifier checks $g(r_1,\dots,r_v) \stackrel{?}{=} g_v(r_v)$ by evaluating $g$ at the random point.
 \end{enumerate}
-Soundness: If the initial claim is false, a cheating prover is caught with probability $\ge 1 - v \cdot d / |\mathbb{F}|$ where $d = \deg(g)$.
+Soundness: If the initial claim is false, a cheating prover is caught with probability at least $1 - v \cdot d / |\mathbb{F}|$, where $d$ bounds the degree in each variable.
 \end{definition}
 
-\paragraph{Sum-Check Worked Example.} Let $g(x_1,x_2) = 2x_1^2 + x_1 x_2 + x_2 + 1$ over $\mathbb{F}_7$, and the prover claims $H = \sum_{x_1 \in \{0,1\}} \sum_{x_2 \in \{0,1\}} g(x_1,x_2) = 7$. Round 1: prover sends $g_1(x_1) = g(x_1,0) + g(x_1,1) = (2x_1^2 + 1) + (2x_1^2 + x_1 + 1 + 1) = 4x_1^2 + x_1 + 3$. Verifier checks $g_1(0)+g_1(1) = 3 + (4+1+3) = 3+1 = 4 \pmod{7}$ which is not equal to the claimed $H=7=0\pmod{7}$. The verifier rejects. The soundness guarantee: if the prover's claim were wrong, the verifier catches it at this round with probability at least $1 - d/|\mathbb{F}| = 1 - 2/7 \approx 0.714$ (where $d=2$ is the maximum degree in $x_1$).
+\paragraph{Sum-Check Worked Example.} Let $g(x_1,x_2) = 2x_1^2 + x_1 x_2 + x_2 + 1$ over $\mathbb{F}_7$. The actual Boolean-square sum is
+\[
+g(0,0)+g(0,1)+g(1,0)+g(1,1)=1+2+3+5=11\equiv 4\pmod 7.
+\]
+Suppose instead that the prover falsely claims $H=7\equiv0\pmod 7$. Round 1: the prover sends $g_1(x_1)=g(x_1,0)+g(x_1,1)=4x_1^2+x_1+3$. The verifier checks $g_1(0)+g_1(1)=3+(4+1+3)=11\equiv4\pmod7$, which is not equal to the claimed $H=0\pmod7$, and rejects immediately. In a general false claim, the sum-check soundness error is bounded by the usual degree-over-field-size analysis; here the first consistency check already detects the error deterministically.
 
-The sum-check protocol shows that $\mathsf{\#P}$ (counting problems) is in $\mathsf{IP}$: given a SAT formula $\phi$, let $g$ be its arithmetization; the sum over all assignments counts satisfying assignments. Since $\mathsf{\#P}$-complete problems are in IP, and $\mathsf{PSPACE}$ can be expressed as $\mathsf{\#P}$ with alternation, the full $\mathsf{IP} = \mathsf{PSPACE}$ follows.
+The sum-check protocol is the main algebraic ingredient in the proof that $\mathsf{IP}=\mathsf{PSPACE}$. It lets a verifier check, with polynomially many random field evaluations, a claimed sum of an exponentially large low-degree polynomial. A polynomial-space computation is encoded as a quantified Boolean formula; recursively applying sum-check to the resulting arithmetized computation gives an interactive proof, while the verifier stores only a polynomial-size state. Thus the argument is not that $\mathsf{PSPACE}$ is simply a $\mathsf{\#P}$ class: alternation and the recursive protocol construction are essential.
 
-\begin{theorem}[Shamir 1990, building on LFKN]
+\begin{theorem}[Shamir 1992, building on LFKN]
 $\mathsf{IP} = \mathsf{PSPACE}$.
 \end{theorem}
 
@@ -181,9 +185,9 @@ The verifier's random choices ``trap'' the prover at each step. If the prover li
 \label{sec:zk:zkdef}
 
 \begin{definition}[Perfect Zero-Knowledge]
-$(P,V)$ is \emph{perfect ZK} for $L$ if $\exists$ PPT simulator $S$ such that $\forall x \in L$, $\forall$ verifiers $V^*$:
+$(P,V)$ is \emph{perfect ZK} for $L$ if for every (possibly malicious) PPT verifier $V^*$ there is a PPT simulator $S^{V^*}$ such that for every $x \in L$ (and any explicitly modeled auxiliary input):
 \[
-\text{View}_{V^*}[\langle P, V^* \rangle(x)] \equiv S(x)
+\text{View}_{V^*}[\langle P, V^* \rangle(x)] \equiv S^{V^*}(x)
 \]
 (identical distributions). \emph{Statistical ZK:} statistical distance negligible. \emph{Computational ZK (CZK):} computationally indistinguishable.
 \end{definition}
@@ -215,7 +219,7 @@ Soundness: if $y$ is not a quadratic residue, no square root of $y$ exists, so t
 
 \begin{enumerate}
 \item \textbf{Common Input:} Graph $G=(V,E)$. \textbf{Prover's Secret:} Valid 3-coloring $\phi: V \to \{1,2,3\}$.
-\item \textbf{Commitment Scheme:} $\mathsf{Com}(m; r)$ perfectly hiding, computationally binding.
+\item \textbf{Commitment Scheme:} $\mathsf{Com}(m; r)$ must hide the colors from the verifier and bind the prover to one color. One may use a computationally hiding and binding commitment from suitable one-way-function assumptions, or a perfectly hiding/computationally binding commitment such as Pedersen's under a group assumption; the exact ZK guarantee follows the selected scheme.
 \item \textbf{Protocol (repeat $|E| \cdot k$ times):}
 \begin{enumerate}
 \item Prover picks random permutation $\pi: \{1,2,3\} \to \{1,2,3\}$. For each $v \in V$, computes $c_v = \mathsf{Com}(\pi(\phi(v)))$. Sends $\{c_v\}_{v \in V}$.
@@ -226,14 +230,18 @@ Soundness: if $y$ is not a quadratic residue, no square root of $y$ exists, so t
 \end{enumerate}
 
 \begin{theorem}
-If $G$ is 3-colorable, honest prover always accepted (Completeness).
-If $G$ is not 3-colorable, any prover accepted with prob $\le 1 - 1/|E|$ per round (Soundness).
-Protocol is Computational ZK (Simulator guesses verifier's challenge, rewinds if wrong).
+If $G$ is 3-colorable, the honest prover is accepted (completeness).
+If $G$ is not 3-colorable, any prover is accepted with probability at most
+$1 - 1/|E|$ per sequential round, except with the commitment scheme's
+negligible binding failure probability (soundness).
+With a suitable commitment scheme and the standard verifier model, the
+protocol is computational zero-knowledge; its simulator guesses the
+verifier's challenge and rewinds when the guess is wrong.
 \end{theorem}
 
-\paragraph{Worked Example.} Consider the triangle graph $K_3$ with vertices $\{a,b,c\}$ and edges $\{(a,b),(b,c),(a,c)\}$. A valid 3-coloring is $\phi(a)=1, \phi(b)=2, \phi(c)=3$. The prover picks a random permutation $\pi$, say the identity, and commits to colors. The verifier picks edge $(a,b)$. The prover opens $c_a$ and $c_b$, revealing colors 1 and 2. The verifier checks they are different. If the graph were not 3-colorable (e.g., a 4-clique $K_4$), at least one edge must have the same color on both endpoints. A cheating prover must guess which edge the verifier will check. The probability of guessing correctly in one round is $1/|E|$. After $|E|$ rounds, the soundness error is $(1 - 1/|E|)^{|E|} \approx 1/e$. To achieve soundness error $2^{-\lambda}$, repeat $|E| \cdot \lambda$ times: the error becomes $\approx e^{-\lambda}$.
+\paragraph{Worked Example.} Consider the triangle graph $K_3$ with vertices $\{a,b,c\}$ and edges $\{(a,b),(b,c),(a,c)\}$. A valid 3-coloring is $\phi(a)=1, \phi(b)=2, \phi(c)=3$. The prover picks a random permutation $\pi$, say the identity, and commits to colors. The verifier picks edge $(a,b)$. The prover opens $c_a$ and $c_b$, revealing colors 1 and 2. The verifier checks they are different. If the graph were not 3-colorable (e.g., a 4-clique $K_4$), every claimed coloring has at least one monochromatic edge. For a fixed claimed coloring, the verifier catches a cheating prover with probability at least $1/|E|$ in one independent sequential round, so the soundness error is at most $(1 - 1/|E|)^k$ after $k$ repetitions. Taking $k=|E|\lambda$ gives an error at most approximately $e^{-\lambda}$ (up to rounding and the independence conditions). The phrase ``guessing correctly'' refers to the verifier catching a bad edge, not to the prover's acceptance probability.
 
-\paragraph{Parallel Repetition.} A subtle question: can we run all $|E| \cdot k$ rounds \emph{in parallel} (all commitments sent at once, then all challenges, then all openings)? Parallel repetition preserves soundness (the probability of cheating across all rounds multiplies), but it does \emph{not} preserve zero-knowledge with respect to a malicious verifier. A cheating verifier could correlate its challenges based on the commitments, potentially extracting information. Feige and Kilian (1992) showed that parallel repetition of ZK protocols does not necessarily preserve ZK, and more sophisticated techniques (e.g., Fischlin's transform) are needed to obtain concurrent ZK.
+\paragraph{Parallel Repetition.} A subtle question is whether the rounds can be run in parallel. Sequential repetition gives the simple product-style soundness bound above. Parallel repetition can require a separate soundness analysis because a malicious prover may correlate its commitments across sessions, and it does not automatically preserve zero-knowledge against malicious or concurrent verifiers. Feige and Kilian (1992) showed that parallel repetition of ZK protocols does not necessarily preserve ZK; more sophisticated techniques are needed for concurrent settings.
 
 \paragraph{NP-Completeness Reduction.} Because graph 3-coloring is NP-complete, any NP statement can be reduced to an instance of graph 3-coloring via a polynomial-time reduction $R$. The ZK proof for the original statement then proceeds by applying the GMW protocol to $R(x)$. This shows $\mathsf{NP} \subseteq \mathsf{CZK}$ assuming one-way functions exist (for the commitment scheme). This is perhaps the central theorem of zero-knowledge: every efficiently verifiable statement can be proved in zero-knowledge.
 
@@ -279,16 +287,16 @@ Dividing: $g^{z - z'} = h^{c - c'}$. Since $c - c' \neq 0$, we compute $x = (z -
 
 \paragraph{Equality Proofs.} A particularly important variant proves that two commitments commit to the same value. Given $C_1 = g^{x} h^{r_1}$ and $C_2 = g^{x} h^{r_2}$, the prover proves knowledge of $x$ consistent with both. This is the basis for ``proof of same secret'' used in anonymous credentials, chain analysis, and threshold signatures.
 
-The Schnorr protocol is the most deployed ZK protocol in the world. Every EdDSA signature (Ed25519, Ed448) uses a Fiat-Shamir-transformed Schnorr proof. Bitcoin's Taproot upgrade (2021) adopted Schnorr signatures for their key aggregation properties. The IETF's EdDSA standard (RFC 8032) is based on Schnorr. The protocol's simplicity, efficiency, and provable security make it the workhorse of modern cryptography.
+Schnorr-style proofs and signatures are among the most widely deployed descendants of Sigma protocols. EdDSA (Ed25519 and Ed448) uses a Schnorr-like, Fiat--Shamir-style construction, while Bitcoin's Taproot upgrade (2021) adopted Schnorr signatures for key aggregation and related properties. The IETF's EdDSA standard (RFC 8032) is based on the Schnorr paradigm, although concrete encodings and security proofs are scheme-specific. The paradigm's simplicity and efficiency make it a workhorse of modern cryptography.
 
-\paragraph{Sigma Protocol for Knowledge of Opening.} Given a Pedersen commitment $C = g^x h^r$, the prover can prove knowledge of $(x,r)$ via the following Sigma protocol: commit $(a,d) = (g^a h^d)$; challenge $c$; response $(z_x = a + c x, z_r = d + c r)$; verify $g^{z_x} h^{z_r} = (a,d) \cdot C^c$. This shows knowledge is both extractable and zero-knowledge, forming the basis for many privacy-preserving protocols.
+\paragraph{Sigma Protocol for Knowledge of Opening.} Given a Pedersen commitment $C = g^x h^r$, the prover can prove knowledge of $(x,r)$ via the following Sigma protocol: send the first message $A = g^a h^d$; receive challenge $c$; respond with $(z_x = a + c x, z_r = d + c r)$; verify $g^{z_x} h^{z_r} = A \cdot C^c$. Special-soundness follows from two accepting transcripts with the same $A$ and different challenges, while the protocol has honest-verifier zero knowledge, forming the basis for many privacy-preserving protocols.
 
 In a Sigma protocol, the commitment $a$ is sent before the challenge $c$ is received. If the prover could choose $a$ after seeing $c$, they could cheat by picking $(c,z)$ and setting $a = g^z h^{-c}$. The sequential nature --- commit, then challenge, then respond --- is essential. This is exactly the structure that the Fiat-Shamir transform replaces with a hash function.
 
 \subsection{The Fiat-Shamir Transform}
 \label{sec:zk:fiatshamir}
 
-The Fiat-Shamir heuristic (1986) converts any public-coin interactive proof into a non-interactive one by replacing the verifier's random challenges with the output of a cryptographic hash function.
+The Fiat--Shamir heuristic replaces the random challenges of suitable public-coin proof-of-knowledge protocols with the output of a cryptographic hash function. Its security is protocol-specific and is commonly analyzed in the random-oracle model; it does not soundly transform every public-coin interactive proof.
 
 \begin{definition}[Fiat-Shamir Transform]
 Given a public-coin interactive proof $(P,V)$ with transcript $(a_1, c_1, z_1, a_2, c_2, z_2, \dots)$:
@@ -302,7 +310,7 @@ Given a public-coin interactive proof $(P,V)$ with transcript $(a_1, c_1, z_1, a
 
 The security proof relies on the \emph{Forking Lemma} (Pointcheval and Stern, 1996), formalized below: rewinding the adversary with different oracle answers yields two forgeries from which a witness can be extracted.
 
-The Fiat-Shamir transform is \emph{sound in the Random Oracle Model} (ROM, discussed below) but not necessarily in the standard model. There exist contrived protocols (e.g., the Goldwasser-Kalai example) where the transform produces an unsound non-interactive proof despite the interactive version being sound. Nevertheless, the transform is used ubiquitously in practice (Schnorr signatures, EdDSA, zk-SNARKs, STARKs).
+For suitable public-coin proof-of-knowledge protocols, the Fiat-Shamir transform has soundness or knowledge-soundness proofs in the Random Oracle Model (ROM, discussed below), but it is not automatically sound for every interactive proof or in the standard model. There exist contrived protocols (e.g., the Goldwasser-Kalai example) where the transform produces an unsound non-interactive proof despite the interactive version being sound. Nevertheless, the transform is used ubiquitously in practice (Schnorr signatures, EdDSA, zk-SNARKs, STARKs).
 
 \paragraph{The Random Oracle Model.} The ROM idealizes a hash function $H$ as a truly random function that responds consistently to each query. Security proofs in the ROM assume the adversary can only learn $H$ values by querying; there is no algebraic structure. While this assumption is known to be false for real hash functions (SHA-256, Keccak, BLAKE3), the ROM remains the standard security model for Fiat-Shamir-transformed protocols. The ``random oracle is not a hash function'' critique (Canetti-Goldreich-Halevi, 1998) shows that there exist schemes secure in the ROM but insecure with any concrete hash function --- yet these counterexamples are highly contrived, and the ROM has proven reliable in practice.
 
@@ -310,6 +318,8 @@ The Fiat-Shamir transform is \emph{sound in the Random Oracle Model} (ROM, discu
 
 \subsection{zk-SNARKs (Succinct Non-Interactive ARguments of Knowledge)}
 \label{sec:zk:snark}
+
+The following is a schematic Groth16-style presentation. Exact generator, prover, and verifier equations depend on the R1CS layout, public-input convention, pairing groups, and structured-reference-string notation; it is not an implementation specification.
 
 \begin{enumerate}
 \item \textbf{Arithmetic Circuit:} NP statement $\to$ circuit $C(x,w)=0$ over $\mathbb{F}_p$.
@@ -344,17 +354,17 @@ The same construction applies to $B_i(x)$ and $C_i(x)$. The constraint satisfact
 \]
 which is equivalent to the existence of a quotient polynomial $H(x)$ satisfying the QAP equation.
 
-\paragraph{Trusted Setup Ceremony.} The structured reference string (SRS) requires generating secret random values $\alpha, \beta, \gamma, \delta, x \in \mathbb{F}_p$. These must be destroyed after the setup; if leaked, an adversary can forge proofs. In practice, a multi-party computation (MPC) ceremony is used: $n$ participants each contribute randomness, and the final SRS is secure as long as at least one participant destroys their secret. The Zcash Powers of Tau ceremony involved hundreds of participants across the globe.
+\paragraph{Trusted Setup Ceremony.} A Groth16-style structured reference string (SRS) contains powers of a hidden evaluation point together with protocol-specific trapdoor elements such as $\alpha,\beta,\gamma,$ and $\delta$. The relevant toxic-waste information must be destroyed after setup; knowledge of enough of it can let an adversary forge proofs for false statements. In practice, a multi-party computation (MPC) ceremony is used: $n$ participants each contribute randomness, and the final SRS is secure as long as at least one participant contributes honestly and destroys the corresponding secret. The Zcash Powers of Tau ceremony involved hundreds of participants across the globe.
 
-The secret values $\alpha, \beta, \gamma, \delta, x$ allow any adversary to produce valid proofs for false statements. If an adversary knows $\alpha$ and $\beta$, they can set $A = \alpha$, $B = \beta$, $C=0$ and satisfy the verification equation. The ceremony's security relies on at least one honest participant who destroys their contribution --- a single point of failure that motivates transparent protocols (STARKs, Bulletproofs, Nova).
+For Groth16, possession of the complete toxic waste (or a sufficient combination of its trapdoor values) can enable proofs for false statements; the exact attack depends on the scheme and its verification equation, so it is not correct to treat every SRS secret as an interchangeable universal forgery key. The ceremony's security relies on at least one honest participant destroying its contribution. This trust assumption motivates transparent systems such as STARKs and Bulletproofs, while other systems use different universal or updatable setup assumptions.
 
 Groth16 and other pairing-based SNARKs use bilinear pairings $e: \mathbb{G}_1 \times \mathbb{G}_2 \to \mathbb{G}_T$ (Chapter 10) to enable the verification equation. The pairing allows the verifier to check polynomial identities without seeing the secret polynomial evaluation point --- it hides the secret $x$ in the exponent while enabling the check via the bilinear property.
 
 \subsubsection*{Universal and Updatable Setups}
 
 \begin{itemize}
-\item \textbf{Marlin (2019):} Universal SRS (depends only on circuit size). Updatable via multi-party ceremony.
-\item \textbf{PLONK (2019):} Universal, updatable setup. Permutation argument for wiring constraints. Flexible gate arity. Uses a single polynomial commitment scheme (Kate, bulletproofs, or FRI).
+\item \textbf{Marlin (2019):} Universal SRS (parameterized by a supported maximum circuit size). Updatable via multi-party ceremony.
+\item \textbf{PLONK (2019):} Universal, updatable setup. Permutation argument for wiring constraints and flexible gate arity. The original construction uses KZG polynomial commitments; later systems use other commitment schemes and modified arithmetizations.
 \item \textbf{Halo (2019):} Recursive ZK, no trusted setup. Uses inner product argument (Bulletproofs) + cycle of elliptic curves.
 \end{itemize}
 
@@ -363,8 +373,8 @@ Groth16 and other pairing-based SNARKs use bilinear pairings $e: \mathbb{G}_1 \t
 
 \begin{itemize}
 \item No trusted setup (transparent). Uses \emph{FRI} (Fast Reed-Solomon IOP) for polynomial commitment.
-\item Hash-based (collision-resistant hash function), post-quantum.
-\item Larger proofs (~100 KB vs ~200 bytes), but no toxic waste.
+\item Hash-based (collision-resistant hash function); often regarded as plausibly post-quantum under the corresponding hash assumptions, rather than unconditionally post-quantum.
+\item Proofs are often larger than pairing-based SNARKs, with size depending on the trace, field, query count, and commitment encoding; they require no toxic waste.
 \item Execution trace $\to$ polynomial constraints $\to$ low-degree test $\to$ FRI.
 \end{itemize}
 
@@ -390,13 +400,13 @@ The STARK pipeline proceeds as follows:
 \item \textbf{Query:} Verifier picks random $x_0 \in D$, queries $f(x_0), f(-x_0), f_1(x_0^2), f_2(x_0^4), \dots$ and checks consistency at each folding level.
 \end{enumerate}
 
-The FRI protocol has soundness error proportional to the distance of $f$ from the Reed-Solomon code. The number of queries and the rate $\rho$ determine the security level. Concretely, with rate $\rho = 1/16$ and $n=2^{20}$, the proof size is roughly $2^{20} \cdot \log n \cdot \text{hash} \approx 100$~KB.
+The FRI protocol has soundness error controlled by the distance of $f$ from the Reed--Solomon code, the code rate, the number of queries, the field, and the exact commitment scheme. Concrete proof sizes vary substantially with these parameters and implementation choices; no single size is a theorem of FRI itself.
 
-\paragraph{FRI Soundness Analysis.} The soundness of FRI relies on the fact that if $f$ is $\delta$-far from any degree-$d$ polynomial (i.e., differs on at least $\delta$ fraction of domain points), then with high probability the folding step produces $f_1$ that is $\delta'$-far from degree $d/2$, where $\delta' \approx \delta$ when $|\mathbb{F}|$ is large relative to the domain. The query phase checks consistency at a random point; if $f$ and $f_1$ are not consistent, the verifier catches it with probability $1 - (d+1)/|\mathbb{F}|$. The final check verifies the folded polynomial has the claimed degree. The total soundness error is bounded by $(1 - \rho) \cdot \text{queries} + \text{folding error}$.
+\paragraph{FRI Soundness Analysis.} The soundness of FRI depends on the distance of the committed function from the relevant Reed--Solomon code, the code rate, the field and evaluation domain, the number of queries, and the details of the final polynomial check. Folding preserves enough distance under the parameter conditions proved in the FRI analysis, while consistency queries detect an invalid fold with probability determined by those same parameters. There is no universal expression such as ``rate times number of queries'' for the total error; concrete systems use a protocol-specific soundness bound.
 
 \paragraph{Field Selection in STARKs.} STARKs require a field with a large smooth subgroup to enable FFT-based interpolation. Common choices:
 \begin{itemize}
-\item \textbf{Goldilocks field} $\mathbb{F}_p$ with $p = 2^{64} - 2^{32} + 1$: supports $2^{32}$-th roots of unity, enabling highly efficient FFT operations. Used by Plonky2 and RISC Zero.
+\item \textbf{Goldilocks field} $\mathbb{F}_p$ with $p = 2^{64} - 2^{32} + 1$: supports $2^{32}$-th roots of unity, enabling highly efficient FFT operations. Used by systems such as Plonky2; other systems choose different fields.
 \item \textbf{Mersenne-31 / Baby Bear / Koala Bear:} Small fields (around 31 bits) that fit in a single 32-bit register. Multiple small-field limbs are combined via CRT or extension towers for security.
 \item \textbf{BN254 scalar field:} The scalar field of the BN254 pairing-friendly curve, used for compatibility with Ethereum on-chain verification.
 \end{itemize}
@@ -406,12 +416,12 @@ The FRI protocol has soundness error proportional to the distance of $f$ from th
 
 Bulletproofs (B\"unz et al., 2018) provide short zero-knowledge proofs for general statements with logarithmic communication and no trusted setup. They are most famously used for \emph{range proofs}: proving that a committed value $v$ lies in $[0, 2^n - 1]$ without revealing $v$.
 
-\paragraph{Inner Product Argument.} The core building block is an inner product argument: given commitments $A = \mathbf{g}^{\mathbf{a}} \mathbf{h}^{\mathbf{b}}$ and $P = g^{\langle \mathbf{a}, \mathbf{b} \rangle}$ (in Pedersen vector commitment style), prove that the committed vectors $\mathbf{a}, \mathbf{b} \in \mathbb{Z}_p^n$ satisfy $\langle \mathbf{a}, \mathbf{b} \rangle = c$. The argument uses a recursive halving technique:
+\paragraph{Inner Product Argument.} The core building block is an inner product argument: given vector commitments to $\mathbf{a},\mathbf{b}\in\mathbb{Z}_p^n$ and a claimed scalar $c=\langle\mathbf{a},\mathbf{b}\rangle$, prove that the committed vectors satisfy the relation. In a standard Bulletproof-style construction, the commitments use fixed generator vectors and additional blinding terms; the argument uses a recursive halving technique:
 \begin{enumerate}
-\item If $n=1$, prover sends $a, b$; verifier checks $g^{a} h^{b} = A$ and $g^{ab} = P$.
+\item If $n=1$, the prover opens the two one-dimensional commitments and supplies the claimed product; the verifier checks the openings and the relation $ab=c$.
 \item If $n>1$, split $\mathbf{a} = (\mathbf{a}_L, \mathbf{a}_R)$, $\mathbf{b} = (\mathbf{b}_L, \mathbf{b}_R)$. Prover computes $A_L = \mathbf{g}^{\mathbf{a}_R} \mathbf{h}^{\mathbf{b}_L}$ and $A_R = \mathbf{g}^{\mathbf{a}_L} \mathbf{h}^{\mathbf{b}_R}$ with appropriate basis vectors. Verifier sends random $x$. Prover computes folded vectors $\mathbf{a}' = x \mathbf{a}_L + x^{-1} \mathbf{a}_R$, $\mathbf{b}' = x^{-1} \mathbf{b}_L + x \mathbf{b}_R$, and folded commitment $A' = A_L^{x^2} \cdot A \cdot A_R^{x^{-2}}$. Recurse with $n/2$.
 \end{enumerate}
-The total communication is $2 \log_2 n$ group elements and $2$ field elements.
+The recursive inner-product portion uses $2\log_2 n$ group elements plus a constant number of field elements; a complete Bulletproof range proof also includes commitments and protocol-specific scalar responses. Exact counts depend on the concrete variant and should not be inferred from the inner-product recursion alone.
 
 \paragraph{Range Proof Construction.} To prove $v \in [0, 2^n - 1]$:
 \begin{enumerate}
@@ -420,9 +430,9 @@ The total communication is $2 \log_2 n$ group elements and $2$ field elements.
 \item Prove $\mathbf{a}_L \circ \mathbf{a}_R = \mathbf{0}$ (each bit is 0 or 1) and $\langle \mathbf{a}_L, \mathbf{2}^n \rangle = v$ (bits reconstruct $v$).
 \item Use the inner product argument to prove these constraints simultaneously.
 \end{enumerate}
-The proof size is $2 \log_2 n + 4$ group elements --- about 1.3~KB for $n=64$. Bulletproofs are used in Monero (since October 2018) and the Liquid sidechain.
+The communication is logarithmic in $n$ (a fixed number of group and field elements per recursive round, plus the commitments and scalar responses). Exact proof sizes depend on the range-proof variant and encoding; Bulletproofs have been used in systems including Monero and the Liquid sidechain.
 
-\paragraph{Bulletproofs Example (n=4).} Suppose we want to prove $v = 7 \in [0, 15]$ (so $n=4$). The bit decomposition is $v = 0111_2$, so $\mathbf{a}_L = (0,1,1,1)$. The constraint $\mathbf{a}_L \circ \mathbf{a}_R = \mathbf{0}$ checks that each bit is 0 or 1: $\mathbf{a}_R = (0,1,1,1) - (1,1,1,1) = (-1,0,0,0)$, and the entrywise product $\mathbf{a}_L \circ \mathbf{a}_R = (0,0,0,0)$. The inner product $\langle \mathbf{a}_L, \mathbf{2}^n \rangle = 0\cdot8 + 1\cdot4 + 1\cdot2 + 1\cdot1 = 7 = v$, confirming the bits reconstruct the value. The inner product argument compresses these $n=4$ constraints into a proof of $2\log_2 4 + 4 = 8$ group elements.
+\paragraph{Bulletproofs Example (n=4).} Suppose we want to prove $v = 7 \in [0, 15]$ (so $n=4$). The bit decomposition is $v = 0111_2$, so $\mathbf{a}_L = (0,1,1,1)$. The constraint $\mathbf{a}_L \circ \mathbf{a}_R = \mathbf{0}$ checks that each bit is 0 or 1: $\mathbf{a}_R = (0,1,1,1) - (1,1,1,1) = (-1,0,0,0)$, and the entrywise product $\mathbf{a}_L \circ \mathbf{a}_R = (0,0,0,0)$. The inner product $\langle \mathbf{a}_L, \mathbf{2}^n \rangle = 0\cdot8 + 1\cdot4 + 1\cdot2 + 1\cdot1 = 7 = v$, confirming the bits reconstruct the value. The recursive inner-product part has $2\log_2 4=4$ rounds' worth of group-element messages, in addition to the commitments and scalar responses required by the complete range-proof protocol.
 
 \paragraph{Aggregation.} Bulletproofs support \emph{batch} range proofs: proving that multiple values $v_1,\dots,v_m$ are all in $[0, 2^n-1]$ with a single proof whose size grows only as $O(\log(mn))$. This is achieved by combining the inner product arguments using random linear combinations. Aggregation is critical for blockchain scalability: a single aggregated range proof can prove that all outputs in a transaction are valid, replacing $O(m)$ separate proofs.
 
@@ -461,12 +471,12 @@ This enables \emph{incrementally verifiable computation} (IVC): given a function
   \item Create standard R1CS instance $\mathbb{U}_{i+1}$ for the step $(s_i, w_i) \to (s_{i+1}, w_{i+1})$.
   \item The verifier (which is itself a circuit) runs the folding verifier: pick random $r$, compute $\mathbb{I}_{i+1} = \text{Fold}(\mathbb{I}_i, \mathbb{U}_{i+1}, r)$.
   \end{enumerate}
-\item At step $T$, the prover outputs the folded instance $\mathbb{I}_T$ and the witness $w_T$.
-\item The verifier checks that $\mathbb{I}_T$ satisfies the relaxed R1CS equation. This verification is $O(|x|)$ --- independent of $T$ and the circuit size!
+\item At step $T$, the prover outputs the folded instance $\mathbb{I}_T$ together with commitments and an appropriate proof of the relaxed relation.
+\item The verifier checks the committed relaxed R1CS relation using the scheme's commitment-opening or inner-product proof. The verifier cost is independent of the number of folded steps $T$ up to the chosen circuit shape, but it is not a literal scan of every constraint in $O(|x|)$; the commitment and proof system determine the actual dependence on the instance size.
 \end{enumerate}
 The key to efficiency is that the folding verifier (which runs inside the circuit) is \emph{much} simpler than a full SNARK verifier. It only performs a few field operations and a hash (for the random challenge), making it feasible to prove inside the next step's circuit.
 
-Traditional recursive ZK (e.g., Halo) uses pairings or inner product arguments to verify proofs inside proofs. Nova avoids this by relaxing the R1CS equation: instead of requiring $Az \circ Bz = Cz$, it allows $Az \circ Bz = u \cdot Cz + E$. The error term $E$ accumulates cross-term errors that would otherwise require expensive cryptographic operations. The verifier's only cryptographic work is checking the final relaxed equation --- no pairings, no inner products.
+Traditional recursive ZK (e.g., Halo) uses pairings or inner-product-based commitments to verify proofs inside proofs. Nova avoids pairing-based verification in its core folding step by relaxing the R1CS equation: instead of requiring $Az \circ Bz = Cz$, it allows $Az \circ Bz = u \cdot Cz + E$. The error term $E$ records cross terms, while commitments and an inner-product-style argument are still used to make the relation succinctly verifiable. Thus Nova changes the verification tradeoff; it does not eliminate cryptographic work or all inner-product arguments.
 
 \subsection{ZK Virtual Machines (zkVMs)}
 \label{sec:zk:zkvm}
@@ -492,7 +502,7 @@ zkVMs prove correct execution of arbitrary programs (RISC-V, MIPS, WASM, EVM):
 \item \textbf{Jolt (2023):} RISC-V via the \emph{Lasso} lookup argument. Uses a ``lookup-based'' approach where each instruction's execution is proven by looking up its result in a precomputed table, rather than arithmetizing the instruction directly. This yields faster prover times and simpler implementations. Jolt precomputes a ``sum of products'' table for each instruction type; the prover's work is dominated by the lookup argument (Lasso) and the sum-check protocol, achieving speedups of 10--100$\times$ over prior approaches for certain workloads.
 \end{itemize}
 
-Despite rapid advances, ZK provers remain $10^3$--$10^6 \times$ slower than native execution. A simple Ethereum transaction (21,000 gas) takes seconds to prove; proving a full Ethereum block (10M+ gas) takes hours. This has driven intense research into hardware acceleration (GPUs, FPGAs, ASICs) and algorithmic improvements (lookup arguments, folding schemes, parallelization). The goal: make proving as fast as execution, enabling ubiquitous ZK for all computation.
+Despite rapid advances, ZK proving is often substantially slower than native execution, with the ratio varying by the relation, proving system, hardware, and implementation. Small transactions may take seconds in some systems, while much larger computations can take considerably longer. This has driven research into hardware acceleration (GPUs, FPGAs, ASICs) and algorithmic improvements (lookup arguments, folding schemes, and parallelization). The goal is to narrow the gap between proving and execution for useful workloads.
 
 \paragraph{Arithmetization Approaches.} The way a program is encoded as polynomial constraints determines the efficiency of the resulting proof. Three dominant approaches exist:
 \begin{itemize}
@@ -531,13 +541,13 @@ The reduction of program execution to polynomial constraints mirrors the axiomat
 \begin{enumerate}
 \item \textbf{Identification Without Secrets:} Fiat-Shamir (1986): Prover proves knowledge of $x$ s.t. $y = f(x)$ without revealing $x$. Basis for ZK authentication, blockchain addresses. The Schnorr signature scheme, used in Bitcoin Taproot and EdDSA, is a direct application of the Fiat-Shamir transform to the Schnorr identification protocol.
 
-\item \textbf{Zcash (2016):} First production zk-SNARK deployment. Shielded transactions: $\mathsf{Pour}$ circuit proves validity without revealing sender, receiver, amount. Subsequent upgrades (Sapling, Orchard) improved efficiency, moving from Bowe-Hopwood (BCTV14) to Groth16 to Halo 2 (no trusted setup).
+\item \textbf{Zcash (2016):} One of the first widely deployed zk-SNARK systems. Shielded transactions use a circuit to prove validity without revealing sender, receiver, or amount. Subsequent upgrades (Sapling, Orchard) improved efficiency, moving from Bowe--Hopwood (BCTV14) to Groth16 and later Halo 2, whose deployment avoids the original per-circuit trusted setup model.
 
-\item \textbf{Ethereum ZK-Rollups:} zkSync, StarkNet, Scroll, Polygon zkEVM. Batch 1000s of txs, prove validity with one ZK proof. L1 verifies proof; L2 executes. As of 2026, zk-rollups have processed billions of transactions across Ethereum, with settlement costs of a few cents per transaction.
+\item \textbf{Ethereum ZK-Rollups:} zkSync, StarkNet, Scroll, Polygon zkEVM. Batch many transactions, prove validity with one or more ZK proofs, and have the L1 verify the proof while the L2 executes. Throughput, transaction counts, and settlement costs change rapidly and should be checked against current network data rather than treated as fixed textbook constants.
 
 \item \textbf{Verifiable Computation:} Outsource computation to untrusted cloud; receive result + ZK proof of correctness. Truebit, RISC Zero, SP1. This enables \emph{zk-coprocessors} that offload heavy computation from smart contracts to off-chain provers.
 
-\item \textbf{Privacy-Preserving Credentials:} Anonymous credentials (Idemix, Coconut), range proofs (Bulletproofs: prove $v \in [0, 2^{64}]$ without revealing $v$), set membership. Used in digital identity (Identity.com, cheqd), KYC compliance without data exposure.
+\item \textbf{Privacy-Preserving Credentials:} Anonymous credentials (Idemix, Coconut), range proofs (Bulletproofs: prove $v \in [0, 2^{64}-1]$ without revealing $v$), and set membership. These can support digital identity and compliance workflows while limiting data exposure, subject to the credential issuer, implementation, and protocol assumptions.
 
 \item \textbf{MPC + ZK:} Combine MPC (Chapter 10) with ZK for maliciously secure computation with public verifiability. MPC ensures inputs remain private; ZK ensures correct execution. This combination underpins many blockchain privacy protocols (Zcash, Aztec, Secret Network).
 
@@ -545,13 +555,13 @@ The reduction of program execution to polynomial constraints mirrors the axiomat
 
 \item \textbf{ZK-ML:} Prove model inference (zkCNN) or training correctness. zkCNN, zkML, Circom + ONNX. Applications: proving credit scores, medical diagnoses, or model fairness without revealing the model or the data.
 
-\item \textbf{ZK Coprocessors:} Offload computation (SQL, ML, heavy math) to ZK prover (RISC Zero, SP1, Valida). A blockchain smart contract requests a ZK proof of a computation; the proof is verified on-chain. This enables \emph{any} off-chain computation to be used on-chain with full trust guarantees.
+\item \textbf{ZK Coprocessors:} Offload computation (SQL, ML, heavy math) to a ZK prover (RISC Zero, SP1, Valida). A blockchain smart contract requests a proof of a precisely specified computation; the proof is verified on-chain. This can make broad classes of off-chain computation verifiable, provided the circuit or VM faithfully models the intended computation and the cryptographic and implementation assumptions hold.
 
 \item \textbf{Blockchain Privacy Beyond Currency:} Aztec Network provides private smart contracts using Noir (a domain-specific language for ZK). Mina Protocol uses a single 22~KB recursive ZK proof for the entire chain state (``succinct blockchain''). Aleo builds a privacy-focused L1 with ZK at the consensus layer.
 
 \item \textbf{Proof Aggregation and Recursion:} Multiple ZK proofs can be recursively aggregated into a single proof. Aggregation schemes (Proof of Proof (PoP), accumulation schemes, and folding) enable compressing thousands of blockchain blocks into one proof. This is the architecture behind Mina's ``succinct blockchain'' and Succinct's Telepathy bridge.
 
-\item \textbf{zk-Oracles and Verifiable Data:} Provide cryptographically verified external data to smart contracts. For example, a zk-oracle can prove ``the NYT reported X on date Y'' by proving knowledge of a TLS session or a DKIM signature on an email. This eliminates the need for trusted oracles.
+\item \textbf{zk-Oracles and Verifiable Data:} Provide cryptographically checked evidence about external data to smart contracts. For example, a system can prove possession of a TLS transcript or DKIM signature associated with a report. This reduces the trust placed in an intermediary, but it does not eliminate trust in the authenticated domain, key infrastructure, source data, or the statement being proved.
 
 \item \textbf{Decentralized Identity (DID) and Verifiable Credentials (VC):} ZK enables selective disclosure: prove ``I am over 18'' without revealing your birth date, or ``I hold a valid driver's license'' without revealing the license number. Standards bodies (W3C, DIF, IETF) are incorporating ZK into the verifiable credentials ecosystem.
 
@@ -559,10 +569,10 @@ The reduction of program execution to polynomial constraints mirrors the axiomat
 
 \item \textbf{Healthcare and Genomics:} ZK enables proving medical test results (e.g., ``Patient has immunity to disease X''') without revealing raw genomic data. This is critical for genomic data marketplaces and medical research, where data is sensitive but verification is necessary. Companies like Nebula Genomics and EncrypGen explore ZK for genomic privacy.
 
-\item \textbf{Voting and Governance:} ZK-based voting systems allow voters to prove their vote was correctly counted (individual verifiability) without revealing their choice (ballot secrecy). Systems like Helios, sVote, and the Ethereum-based MACI (Minimum Anti-Collusion Infrastructure) use ZK proofs for verifiable voting.
+\item \textbf{Voting and Governance:} Properly designed ZK-based voting systems can help voters prove ballot validity or support individual verifiability without revealing their choice, but ballot secrecy and correct tallying also require a complete protocol, cryptographic assumptions, and operational safeguards. Systems such as Helios, sVote, and MACI illustrate different points in this design space.
 \end{enumerate}
 
-ZK-rollups and ZK bridges are the primary scaling technologies for blockchain consensus. They separate execution (off-chain, fast) from verification (on-chain, cheap). This architectural pattern --- ``verify, don't compute'' --- is enabled entirely by the succinctness and zero-knowledge properties of modern ZK proofs.
+ZK-rollups and ZK bridges are cryptographic execution- and interoperability architectures, not consensus protocols by themselves. A rollup separates much execution from on-chain verification; a bridge proves selected state or consensus facts to another system. Their security depends on the proof system, circuit correctness, data availability, bridge assumptions, and the underlying chain's consensus. Succinctness is central to scalability; zero knowledge is optional for some validity proofs.
 
 %======================================================================
 % SECTION 7: PHILOSOPHICAL SIGNIFICANCE
@@ -575,13 +585,13 @@ ZK-rollups and ZK bridges are the primary scaling technologies for blockchain co
 
 \item \textbf{The Simulator as Epistemic Ideal:} ``Whatever you can compute after the interaction, you could have computed before.'' The simulator captures the \emph{essence} of learning nothing. This is a \emph{computational} definition of knowledge (vs. semantic).
 
-\item \textbf{Interaction Creates Power:} Static proofs (NP) = witness. Interactive proofs (IP) = PSPACE. Randomness + interaction $\to$ exponential power. ZK adds privacy on top. The \emph{protocol} is the proof.
+\item \textbf{Interaction Creates Power:} Static proofs (NP) use witnesses. Interactive proofs satisfy $IP=PSPACE$. Randomness and interaction expand what a bounded verifier can check; zero-knowledge adds a simulation-based privacy property on top. The \emph{protocol}, together with its security model, is the proof system.
 
-\item \textbf{Trust Minimization:} ZK lets you verify \emph{any} computation without trusting the executor. ``Don't trust, verify'' becomes mathematically rigorous. This is the philosophical core of blockchain scaling.
+\item \textbf{Trust Minimization:} ZK can let a verifier check a specified computation without trusting the executor to report its result honestly. The guarantee is conditional on the statement, circuit, cryptographic assumptions, setup, and implementation being correct; it is not a blanket guarantee about arbitrary computation.
 
 \item \textbf{The Witness Is Not the Proof:} In ZK, the witness (secret) is \emph{hidden}; the proof is a \emph{dance} with the verifier. The proof is \emph{ephemeral} (interactive) or \emph{succinct} (SNARK). The witness is the \emph{source}, the proof is the \emph{certificate}.
 
-\item \textbf{The Cost of Privacy:} ZK proofs are not free. Producing a proof requires $10^3$--$10^6$ times the computation of the original statement. This asymmetry between proving (expensive) and verification (cheap) creates an economic tradeoff. The philosophical lesson: privacy has a computational cost, just as it has a social cost. ZK makes explicit the resource tradeoff between secrecy and computation.
+\item \textbf{The Cost of Privacy:} ZK proofs are not free. Proving can be substantially more expensive than evaluating the original computation, while verification is often much cheaper; the ratio varies widely with the relation, proof system, hardware, and parameters. This asymmetry creates an economic tradeoff between privacy and computation.
 
 \item \textbf{Verification as a Public Good:} A ZK proof can be verified by anyone, anywhere, without trusting the prover. This makes verification a \emph{non-rivalrous public good}: the same proof convinces everyone. In the blockchain context, one verification suffices for all network participants, creating massive economies of scale.
 
@@ -595,7 +605,7 @@ ZK-rollups and ZK bridges are the primary scaling technologies for blockchain co
 \label{sec:zk:legacy}
 
 \begin{itemize}
-\item \textbf{zkEVM:} Prove EVM execution in ZK (Polygon zkEVM, Scroll, Linea, Taiko). Type 1 (Ethereum-equivalent) to Type 3 (ZK-friendly). As of 2026, multiple Type 1 zkEVMs are in production, proving full Ethereum blocks.
+\item \textbf{zkEVM:} Prove EVM execution in ZK (Polygon zkEVM, Scroll, Linea, Taiko). Designs range from highly Ethereum-equivalent systems to more ZK-friendly variants; production status and exact classifications are deployment-specific and evolve quickly.
 
 \item \textbf{Recursive ZK:} Prove verification of a ZK proof inside another ZK proof (Nova, Halo, Plonky2). Incrementally verifiable computation. Used to aggregate many ZK proofs into one (proof aggregation).
 
@@ -613,7 +623,7 @@ ZK-rollups and ZK bridges are the primary scaling technologies for blockchain co
 
 \item \textbf{Developer Tooling:} Languages and frameworks (Circom, Noir, Leo, Zinc, Snarky/ Pickles, Halo 2) allow developers to write ZK circuits without understanding the underlying cryptography. The ZK developer ecosystem has grown from a handful of specialists to thousands of engineers.
 
-\item \textbf{Standardization:} The ZKProof standards effort (2018--) defines common terminology, security models, and interoperability formats. The R1CS/API standard (RICS) enables cross-platform proof generation and verification.
+\item \textbf{Standardization:} The ZKProof standards effort (2018--) works toward common terminology, security models, and interoperability guidance. Constraint formats such as R1CS and proof-system APIs can improve portability, but there is no single universal R1CS/API standard that makes arbitrary proof systems interoperable.
 
 \item \textbf{Industry Adoption Beyond Blockchain:} Major technology companies are investing in ZK technology. Meta explores ZK for private data sharing. Apple integrates ZK concepts in privacy-preserving ad attribution (Private Click Measurement). Google's Transparency Report uses ZK for private data verification. Intel and AMD explore ZK acceleration in CPUs and GPUs. These developments suggest ZK may become as fundamental as encryption in the digital infrastructure.
 
@@ -634,14 +644,14 @@ ZK-rollups and ZK bridges are the primary scaling technologies for blockchain co
 \section{Summary}
 \label{sec:zk:summary}
 
-This chapter developed the theory of zero-knowledge proofs, establishing that a prover can convince a verifier of the truth of a statement without revealing any information beyond the validity of the statement itself. The Goldwasser--Micali--Rackoff (GMR) framework (1985) was introduced, defining zero-knowledge via the simulation paradigm: a protocol is zero-knowledge if there exists a polynomial-time simulator that can produce transcripts indistinguishable from real interactions, without access to the prover's witness. The chapter proved that graph 3-coloring admits a computational zero-knowledge interactive proof (Goldreich, Micali, Wigderson 1986), and that every language in $\mathsf{NP}$ admits a zero-knowledge proof under standard cryptographic assumptions. Sigma protocols were formalized as three-move interactive proofs (commitment, challenge, response) with special soundness and special honest-verifier zero-knowledge, with the Schnorr identification protocol as the canonical example. The Fiat--Shamir heuristic was analyzed, showing how interactive proofs can be made non-interactive via hash functions in the random oracle model. The chapter examined zero-knowledge succinct non-interactive arguments of knowledge (zk-SNARKs), presenting the Groth16 construction (2010) based on bilinear pairings and quadratic arithmetic programs (QAPs), and the PLONK protocol (Gabizon, Williamson, Ciobotaru 2019) with a universal trusted setup. zk-STARKs (Ben-Sasson et al. 2018) were presented as transparent (no trusted setup), post-quantum-resistant alternatives based on collision-resistant hash functions and the FRI low-degree test. The chapter also discussed recursive zero-knowledge proofs (folding schemes such as Nova by Kothapalli and Setty 2021), zkEVMs, and the practical deployment of zero-knowledge proofs in blockchain scaling (ZK-rollups).
+This chapter developed the theory of zero-knowledge proofs, establishing the simulation-based notion that a verifier learns no efficiently extractable information beyond validity, under the chosen verifier model. The Goldwasser--Micali--Rackoff (GMR) framework (1985) was introduced, and graph 3-coloring was used as a canonical computational zero-knowledge protocol under suitable commitment assumptions. Every language in $\mathsf{NP}$ has a zero-knowledge proof under standard cryptographic assumptions, with the exact security and verifier model stated explicitly. Sigma protocols were formalized as three-move interactive proofs with special soundness and special honest-verifier zero-knowledge, with Schnorr as the canonical example. The Fiat--Shamir heuristic was analyzed in the random-oracle model. The chapter examined zk-SNARKs, including Groth16 and PLONK, and zk-STARKs as transparent hash-based systems whose post-quantum status depends on the underlying hash assumptions. It also discussed recursive proofs, zkEVMs, and practical ZK deployments.
 
 \section*{Key Takeaways}
 \begin{itemize}
 \item Zero-knowledge proofs are defined via the simulation paradigm: a protocol is zero-knowledge if a simulator can reproduce transcripts without access to the witness.
 \item Every $\mathsf{NP}$ language admits a zero-knowledge interactive proof under standard cryptographic assumptions (GMW 1986).
 \item Sigma protocols provide a general framework for constructing zero-knowledge proofs of knowledge, with special soundness and special honest-verifier zero-knowledge.
-\item zk-SNARKs (Groth16, PLONK) and zk-STARKs provide succinct, non-interactive zero-knowledge proofs with constant-time verification, differing in their trust assumptions and post-quantum security.
+\item zk-SNARKs (Groth16, PLONK) and zk-STARKs provide succinct non-interactive proof systems, with verification typically constant or polylogarithmic in the underlying computation depending on the construction and parameters. They differ in trust assumptions and in the assumptions supporting post-quantum security.
 \item Open problems include the construction of post-quantum zk-SNARKs without trusted setups, improving prover efficiency for practical deployment, and the theoretical understanding of zero-knowledge in the presence of correlated witnesses.
 \end{itemize}
 
@@ -759,8 +769,8 @@ Implement a proof aggregation scheme: given $n$ Groth16 proofs for the same circ
 \begin{tabularx}{\linewidth}{|l|X|}
 \hline
 \textbf{Year} & \textbf{Event} \\ \hline
-1982 & Goldwasser-Micali-Rackoff: Knowledge complexity, IP, ZK (STOC) \\\hline
-1985 & Goldreich-Micali-Wigderson: NP $\subseteq$ CZK (GMW) \\
+1985 & Goldwasser-Micali-Rackoff: Knowledge complexity, IP, and ZK (STOC) \\\hline
+1986--91 & Goldreich-Micali-Wigderson: zero knowledge for NP under one-way-function assumptions (GMW) \\
 \hline
 1985 & Goldwasser-Sipser: Public-coin IPs = Private-coin IPs \\
 \hline
@@ -792,9 +802,9 @@ Implement a proof aggregation scheme: given $n$ Groth16 proofs for the same circ
 \hline
 2013 & Ben-Sasson et al.: zk-SNARKs (Pinocchio) \\
 \hline
-2016 & Zcash: First production zk-SNARK deployment \\
+2016 & Zcash: Early widely deployed zk-SNARK system \\
 \hline
-2018 & Ben-Sasson et al.: zk-STARKs (transparent, post-quantum) \\
+2018 & Ben-Sasson et al.: zk-STARKs (transparent, hash-based; plausibly post-quantum under stated assumptions) \\
 \hline
 2018 & B\"unz et al.: Bulletproofs (range proofs, no trusted setup) \\
 \hline
@@ -820,15 +830,15 @@ Implement a proof aggregation scheme: given $n$ Groth16 proofs for the same circ
 \hline
 2023 & Burn-Buulet: Binius (binary-field ZK proofs) \\
 \hline
-2024 & ZK-rollups reach billions of txns across Ethereum \\
+2024 & ZK-rollup transaction volumes grow rapidly across Ethereum; figures should be checked against current network data \\
 \hline
 2024 & Aztec: Private smart contracts on Noir \\
 \hline
-2025 & ZK coprocessors in production (Aave, Uniswap) \\
+2025 & ZK coprocessor deployments and integrations continue to develop \\
 \hline
-2025 & zkEmail: Prove email ownership without revealing content \\
+2025 & zkEmail: Prove selected claims about email authenticity without revealing the full content \\
 \hline
-2026 & Type 1 zkEVMs in production; ZK hardware ASICs shipping \\
+2026 & Type 1 zkEVM and ZK-hardware deployments continue to develop \\
 \hline
 2026 & Folding-based L1 blockchains in testnet (Nexus, =nil;) \\
 \hline

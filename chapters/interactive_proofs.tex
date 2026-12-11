@@ -56,7 +56,7 @@ Before 1985, the notion of a ``proof'' was monolithic: a written document, check
 
 \item \textbf{Knowledge vs. Conviction:} Even if interaction could convince a verifier, what does the verifier \emph{learn}? In a static proof, the verifier learns the proof itself (and thus all the knowledge it contains). In an interactive proof, the verifier may be convinced without learning anything beyond the truth of the statement. This separation of \emph{conviction} from \emph{knowledge} was the key insight that enabled zero-knowledge proofs (Chapter 11), but it was not obvious that such a separation was possible.
 
-\item \textbf{The Collapse of the Polynomial Hierarchy:} In 1985, the polynomial hierarchy (PH) was believed to be the ``top'' of the verification landscape. NP was the first level, co-NP the second, and higher levels alternated quantifiers. The question was whether anything lay \emph{above} PH. Interactive proofs showed that the hierarchy collapses: IP contains the entire polynomial hierarchy ($AM \subseteq \Pi_2^P$, and $coNP \subseteq AM$ would collapse PH to its second level). This was unexpected: interaction was more powerful than alternation.
+\item \textbf{The Collapse of the Public-Coin Hierarchy:} Public-coin interactive proofs have a striking round collapse: for constant $k\ge2$, $AM[k]=AM[2]$. Also, $AM\subseteq\Pi_2^P$. Interactive proofs themselves satisfy $IP=PSPACE$ and therefore contain PH, but this does not show that PH collapses. A separate inclusion such as $coNP\subseteq AM$ would have major consequences and is not known in general.
 \end{enumerate}
 
 Before Goldwasser, Micali, and Rackoff, the standard model of verification was: prover sends certificate $\to$ verifier checks in polynomial time. This is NP. The question was: can we do \emph{better}? Can a verifier check something that requires more than polynomial-time static reasoning? The barrier was conceptual: everyone assumed that if a statement is true, there exists a static proof of polynomial size. Interactive proofs shattered this assumption by showing that the \emph{process} of verification --- not just its output --- can encode computational power.
@@ -90,11 +90,11 @@ PH was believed to be strictly contained in PSPACE (since each level adds an alt
 Key developments converging in the 1980s:
 
 \begin{itemize}
-\item \textbf{Goldwasser and Sipser (1986):} Private-coin vs. public-coin interactive proofs. They showed that private coins can be more powerful for certain tasks (set membership testing), but the difference was bounded.
+\item \textbf{Goldwasser and Sipser (1986):} Private-coin vs. public-coin interactive proofs. Their transformation shows that public-coin protocols can simulate private-coin protocols with polynomial overhead, establishing the relevant equivalence at the class level.
 
 \item \textbf{Babai (1985):} Introduced the Arthur-Merlin model formally. Showed that AM (public-coin) is contained in the second level of PH.
 
-\item \textbf{Goldwasser, Micali, and Rackoff (1985):} ``The Knowledge Complexity of Interactive Proof Systems.'' Defined interactive proofs, zero-knowledge proofs, and knowledge complexity. Showed that every NP statement has a zero-knowledge interactive proof (assuming one-way functions exist).
+\item \textbf{Goldwasser, Micali, and Rackoff (1985):} ``The Knowledge Complexity of Interactive Proof Systems.'' Defined interactive proofs, zero-knowledge proofs, and knowledge complexity, and gave foundational examples such as quadratic residuosity. The general theorem for every NP statement came later through GMW under one-way-function assumptions.
 
 \item \textbf{Babai and Moran (1988):} Showed that the Arthur-Merlin hierarchy collapses: for any constant $k \ge 2$, $AM[k] = AM[2]$. The public-coin hierarchy thus requires only two rounds.
 
@@ -103,7 +103,7 @@ Key developments converging in the 1980s:
 
 Cook and Levin (1971) showed that SAT is NP-complete: every problem in NP reduces to SAT. Interactive proofs generalize this reduction concept. Instead of reducing a problem to a single certificate, interaction reduces a problem to a \emph{protocol}. The prover's strategy in the protocol encodes the solution to the problem, and the verifier's random challenges test the consistency of that strategy. This is a form of reduction --- but instead of mapping instances to certificates, it maps instances to \emph{interactive strategies}.
 
-\begin{subsection}{Key Figures}
+\subsection{Key Figures}
 \begin{itemize}
 \item \textbf{Shafi Goldwasser (b. 1958):} Israeli-American computer scientist. Co-developer of interactive proofs, zero-knowledge proofs, and modern cryptography. Turing Award 2012 (with Silvio Micali). Her work on the knowledge complexity of proofs fundamentally reshaped the theory of verification.
 
@@ -111,11 +111,10 @@ Cook and Levin (1971) showed that SAT is NP-complete: every problem in NP reduce
 
 \item \textbf{Charles Rackoff (b. 1945):} Canadian mathematician. Co-developer of interactive proofs with Goldwasser and Micali. His work on the knowledge complexity of proofs laid the foundation for modern cryptographic protocols.
 
-\item \textbf{Adi Shamir (b. 1952):} Israeli cryptographer. Co-inventor of RSA (with Rivest and Adleman). Proved IP = PSPACE (1992), one of the most elegant results in complexity theory. Also co-inventor of the Shamir Secret Sharing scheme and the Lempel-Ziv-Welch compression algorithm.
+\item \textbf{Adi Shamir (b. 1952):} Israeli cryptographer. Co-inventor of RSA (with Rivest and Adleman). Proved $IP = PSPACE$ (1992), one of the most elegant results in complexity theory. He also invented Shamir's secret-sharing scheme and made major contributions to differential and other forms of cryptanalysis; Lempel--Ziv--Welch is a separate compression algorithm developed by Abraham Lempel, Jacob Ziv, and Terry Welch.
 
 \item \textbf{László Babai (b. 1950):} Hungarian-American computer scientist. Introduced the Arthur-Merlin model (1985) and, with Moran, the collapse theorem for the public-coin hierarchy. Co-proved $MIP = NEXP$ (with Fortnow and Lund, 1991). Also proved graph isomorphism is decidable in quasipolynomial time (2015).
 \end{itemize}
-\end{subsection}
 
 %======================================================================
 % SECTION 4: THE MENTAL LEAP
@@ -138,17 +137,17 @@ The constants $2/3$ and $1/3$ are arbitrary; they can be amplified to $1 - 2^{-n
 
 \textbf{The Insight:} The verifier's private randomness (messages chosen secretly) can largely be replaced by public randomness (messages chosen openly). The Arthur-Merlin model: Merlin sends a message, Arthur responds with a random challenge, Merlin responds again, and so on. The total number of rounds is polynomial, and the public coins are recorded for all to see.
 
-Result: $AM \subseteq \Pi_2^P$: the public-coin classes lie inside the second level of the polynomial hierarchy. For any constant $k \ge 2$, $AM[k] = AM[2]$. The hierarchy of public-coin protocols collapses to two rounds. This was surprising: private coins can be strictly more powerful for some tasks, but public coins capture essentially all the power for verification.
+Result: $AM \subseteq \Pi_2^P$: the public-coin classes lie inside the second level of the polynomial hierarchy. For any constant $k \ge 2$, $AM[k] = AM[2]$. The hierarchy of public-coin protocols collapses to two rounds at the complexity-class level. Public-coin and private-coin formulations can differ as concrete protocols, but the Goldwasser--Sipser transformation gives a class-level simulation with polynomial overhead.
 
-\textbf{Why this matters:} Public coins are more practical. In a public-coin protocol, anyone can verify the transcript of the interaction. In a private-coin protocol, only the participants can verify. The collapse to $AM[2]$ means that two rounds of public randomness suffice for essentially all verification tasks.
+\textbf{Why this matters:} Public coins make the verifier's challenges visible in the transcript, which can simplify transformations and auditing. The collapse to $AM[2]$ is a complexity-class theorem with polynomial overhead; it does not mean that every concrete protocol can be replaced by a two-message implementation without changing its security or efficiency properties.
 
 \textbf{The Insight:} A polynomial-time interactive verifier can check \emph{any} computation that fits in polynomial space. The proof uses \emph{arithmeticization}: encoding a PSPACE computation as a polynomial over a finite field, then using interactive techniques to verify the polynomial's value.
 
-Sketch: Let $M$ be a PSPACE machine. We want to verify that $M$ accepts the empty input. Define the polynomial:
+Schematic sketch: Let $M$ be a PSPACE machine. We want to verify that $M$ accepts the empty input. After encoding configurations and the local transition predicate as low-degree polynomials over a sufficiently large finite field, the arithmetization has the schematic form
 \[
 V(c) = \sum_{x_1} \sum_{x_2} \cdots \sum_{x_T} \text{Config}(0) \cdot \text{Transition}(c, \text{Config}(1)) \cdots \text{Transition}(T-1, \text{Config}(T))
 \]
-where $\text{Config}(t)$ is the configuration at time $t$, and $\text{Transition}$ checks that one configuration follows from the previous. The value $V(1)$ is 1 if and only if $M$ accepts. The prover and verifier interactively check that $V(1) = 1$ by evaluating the polynomial at random points, using the Schwartz-Zippel lemma to detect cheating.
+where $\text{Config}(t)$ and $\text{Transition}$ stand for encodings and low-degree extension polynomials, and the summation variables range over the encoded computation history. The final predicate is arranged so that its claimed value distinguishes acceptance from rejection; the displayed expression is not a literal full construction. The prover and verifier interactively check the resulting polynomial identity by evaluating at random points, using the Schwartz-Zippel lemma to detect cheating.
 
 This result showed that interaction is \emph{extremely} powerful: a weak verifier, through conversation with an unbounded prover, can verify computations that require polynomial space --- far beyond NP.
 
@@ -174,13 +173,13 @@ The class $\mathsf{IP}$ is the set of all languages with interactive proof syste
 \end{definition}
 
 \begin{theorem}[Probability Amplification]
-For any interactive proof system with completeness $1-\epsilon$ and soundness $\delta < 1-\epsilon$, repeating the protocol $k$ times (independently) yields completeness $1-\epsilon^k$ and soundness $1-(1-\delta)^k$. By choosing $k = O(n)$, we can achieve completeness $1 - 2^{-n}$ and soundness $2^{-n}$.
+For any interactive proof system with completeness $1-\epsilon$ and soundness $\delta$, where $\epsilon,\delta<1/2$, repeat the protocol independently and accept by majority. Chernoff bounds then make both the completeness error and soundness error exponentially small in the number of repetitions; choosing $k=O(n)$ gives errors at most $2^{-n}$, with constants depending on the original gap. (Accepting if any repetition accepts would give completeness $1-\epsilon^k$ but would make soundness worse, not better.)
 \end{theorem}
 
 \begin{theorem}[Public vs. Private Coins]
 For any constant $k \ge 2$, the $k$-round public-coin interactive proof system class $AM[k]$ satisfies $AM[k] = AM[2]$. That is, two rounds of public-coin interaction are as powerful as any number of rounds.
 
-Proof sketch: Given a $k$-round AM protocol, the verifier's messages are random coins. The prover's first message can be viewed as a function of the first coin. The verifier's second message is a coin. The prover's second message is a function of the first two coins. By averaging over the verifier's coins, the prover's strategy can be compressed into a two-round protocol.
+Proof sketch: The public-coin collapse is a nontrivial transformation, not merely an averaging argument. It uses amplification and a careful reformulation of the prover's strategy and verifier predicates so that the relevant acceptance probability can be tested with two public-coin rounds. The statement is given here as a theorem; the full proof is omitted.
 \end{theorem}
 
 \subsection{The Polynomial Hierarchy and AM}
@@ -198,11 +197,11 @@ $\mathsf{PH} = \bigcup_{k \ge 0} \Sigma_k^P$.
 \begin{theorem}[AM $\subseteq$ $\Pi_2^P$]
 For any constant number of rounds, the class $AM$ (public-coin interactive proofs) is contained in the second level of the polynomial hierarchy: $AM \subseteq \Pi_2^P$.
 
-Proof sketch: $x \in AM$ iff there exists a prover message $m$ such that the verifier accepts on at least a $2/3$ fraction of Arthur's coin tosses $r$. Writing this condition with alternating quantifiers --- an existential over the message $m$ followed by a ``majority'' universal over the coin set --- expresses membership in $AM$ as a $\Sigma_2^P$-type condition; since $AM = coAM$ by symmetry, this also gives $AM \subseteq \Pi_2^P$. (The stronger inclusion $AM \subseteq NP \cap coNP$ is not known.)
+Proof sketch: $x \in AM$ iff there exists a prover message $m$ such that the verifier accepts on at least a $2/3$ fraction of Arthur's coin tosses $r$. The majority condition is not literally a universal quantifier, so the informal quantifier description must be supplemented by amplification and an approximate-counting argument. The standard public-coin simulation yields $AM \subseteq \Pi_2^P$ (and the analogous statement for $coAM$); it does not rely on an asserted equality $AM=coAM$. The stronger inclusion $AM \subseteq NP \cap coNP$ is not known.
 \end{theorem}
 
 \begin{theorem}[Graph Non-Isomorphism is in IP]
-The Graph Non-Isomorphism (GNI) problem has an interactive proof. The protocol (Goldwasser-Sipser):
+The Graph Non-Isomorphism (GNI) problem has an interactive proof. The following is the basic private-coin protocol, due to Goldreich, Micali, and Wigderson:
 \begin{enumerate}
 \item Prover claims $G_0 \not\cong G_1$.
 \item Verifier picks $b \in \{0, 1\}$ uniformly at random.
@@ -210,7 +209,7 @@ The Graph Non-Isomorphism (GNI) problem has an interactive proof. The protocol (
 \item Prover identifies $b$ (which original graph was permuted).
 \item Verifier accepts if the prover's answer matches $b$.
 \end{enumerate}
-If $G_0 \not\cong G_1$, the prover can always determine which graph $H$ is isomorphic to (by exhaustive search), so succeeds with probability 1. If $G_0 \cong G_1$, then $H$ is equally likely to be a permuted $G_0$ or $G_1$, so the prover guesses correctly with probability $1/2$. Repeating $k$ times reduces error to $2^{-k}$.
+If $G_0 \not\cong G_1$, the prover can determine which graph $H$ is isomorphic to (by exhaustive search), so succeeds with probability 1. If $G_0 \cong G_1$, then $H$ has the same distribution for either hidden bit, so any prover guesses correctly with probability at most $1/2$. Repeating $k$ independent sessions reduces the soundness error to $2^{-k}$. Goldwasser--Sipser gives a separate public-coin transformation with polynomial overhead; this simple challenge protocol is private-coin.
 \end{theorem}
 
 \subsection{IP = PSPACE}
@@ -234,18 +233,18 @@ V(c) = \sum_{C_1} \sum_{C_2} \cdots \sum_{C_{T-1}} \text{Init}(C_0) \cdot \prod_
 \]
 where $\text{Init}$ checks that $C_0$ is the initial configuration, $\text{Trans}$ checks that each transition is valid, and $\text{Accept}$ checks that $C_T$ is accepting.
 
-\item \textbf{Interactive verification of polynomial evaluation:} The prover claims $V(1) = 1$. The verifier and prover interactively check this by:
+\item \textbf{Interactive verification of polynomial evaluation:} After a standard arithmetization and encoding over a sufficiently large field, the prover claims the value of a low-degree polynomial. The verifier and prover interactively check this by:
 \begin{enumerate}
 \item Verifier picks a random $r_1 \in \mathbb{F}_q$ and asks the prover to compute $V_1(r_1) = \sum_{C_1} \text{Init}(C_0) \cdot \text{Trans}(C_0, C_1) \cdot V'(r_1, C_1)$, where $V'$ is the remaining sum.
 \item Verifier checks that $V_1(r_1)$ satisfies the boundary conditions.
 \item Repeat for each variable, reducing the polynomial evaluation to a single bit.
 \end{enumerate}
 
-\item \textbf{Schwartz-Zippel Lemma:} If two polynomials of total degree $d$ agree on a randomly chosen point in $\mathbb{F}_q^n$, they agree everywhere with probability $1 - d/q$. By choosing $q$ large enough (polynomial in the input size), the verifier can detect any cheating prover with high probability.
+\item \textbf{Schwartz-Zippel Lemma:} If two distinct polynomials have total degree at most $d$, they agree at a uniformly random point in $\mathbb{F}_q^n$ with probability at most $d/q$. By choosing the field and degree-reduction parameters appropriately, the verifier can detect algebraic inconsistencies with high probability.
 \end{enumerate}
 \end{enumerate}
 
-The PCP theorem (Arora, Safra 1992; Arora, Lund, Motwani, Sudan, Szegedy 1992) states that every NP proof can be transformed into a ``probabilistically checkable proof'' where the verifier reads only $O(1)$ bits. The proof of PCP uses arithmeticization, the same technique as IP = PSPACE. This shows that the conceptual breakthrough of interactive proofs rippled outward: it gave rise to inapproximability results, hardness of approximation, and the modern theory of proof systems.
+The PCP theorem (Arora, Safra 1992; Arora, Lund, Motwani, Sudan, Szegedy 1992) states that every NP proof can be transformed into a ``probabilistically checkable proof'' where the verifier reads only $O(1)$ bits, with logarithmically many random bits under the standard formulation. Its proof uses several tools, including combinatorial constructions, low-degree testing, and algebraic techniques; it is related in spirit to the arithmeticization used for $IP=PSPACE$, but is not simply the same proof.
 
 Zero-knowledge proofs, introduced in the same paper as interactive proofs (Goldwasser, Micali, Rackoff 1985), are a refinement of the interactive proof model. A zero-knowledge proof convinces the verifier of a statement's truth without revealing \emph{anything beyond the truth of the statement}. The GMW protocol (Goldreich, Micali, Wigderson 1991) showed that every NP statement has a zero-knowledge interactive proof, assuming one-way functions exist. This connected interactive proofs to cryptography in a deep and unexpected way.
 
@@ -258,13 +257,13 @@ Zero-knowledge proofs, introduced in the same paper as interactive proofs (Goldw
 The introduction of interactive proofs had far-reaching consequences:
 
 \begin{enumerate}
-\item \textbf{Zero-Knowledge Proofs (GMR 1985):} Every NP statement has a zero-knowledge interactive proof (assuming one-way functions exist). This is the cornerstone of modern privacy-preserving cryptography: zk-SNARKs, zk-STARKs, and zero-knowledge rollups in blockchain all trace their lineage to GMR. The GMW protocol (Goldreich, Micali, Wigderson 1991) showed that zero-knowledge is universal for NP.
+\item \textbf{Zero-Knowledge Proofs (GMR 1985; GMW 1986, journal version 1991):} GMR introduced zero-knowledge proofs through landmark protocols such as quadratic residuosity. GMW later showed that every NP statement has a zero-knowledge interactive proof, assuming one-way functions exist. This is the cornerstone of modern privacy-preserving cryptography: zk-SNARKs, zk-STARKs, and zero-knowledge rollups all trace their lineage to this work.
 
 \item \textbf{IP = PSPACE (Shamir 1992):} Interactive proofs can verify any computation that fits in polynomial space. This collapsed the perceived gap between ``weak verifier + strong prover'' and ``strong verifier alone.'' It showed that interaction is not just a convenience but a computational resource of fundamental importance.
 
-\item \textbf{Hardness of Approximation (PCP Theorem):} The PCP theorem, which states that NP has proofs verifiable by reading $O(1)$ bits, was proved using techniques from interactive proofs. It implied that many optimization problems cannot be approximated within any constant factor unless P = NP. This launched the modern theory of inapproximability.
+\item \textbf{Hardness of Approximation (PCP Theorem):} The PCP theorem, which states that NP has proofs verifiable by reading $O(1)$ bits, was proved using techniques from interactive proofs. Combined with gap reductions, it yields specific constant-factor inapproximability results for many optimization problems unless P = NP; the factor and promise are problem-dependent. This launched the modern theory of inapproximability.
 
-\item \textbf{Cryptographic Protocols:} Interactive proofs underpin commitment schemes, oblivious transfer, secure multi-party computation, and verifiable computation. The Fiat-Shamir transform (1986) converts interactive proofs into non-interactive signatures, enabling digital signatures without a trusted dealer.
+\item \textbf{Cryptographic Protocols:} Interactive proofs underpin commitment schemes, oblivious transfer, secure multi-party computation, and verifiable computation. For suitable public-coin knowledge protocols, the Fiat--Shamir transform can yield non-interactive proofs or signatures in the random-oracle model, subject to protocol-specific assumptions.
 
 \item \textbf{Verifiable Computation:} A client with limited resources can outsource computation to a powerful server and verify the result with minimal effort. This is the foundation of modern cloud verification protocols and blockchain scalability solutions (rollups).
 
@@ -298,15 +297,15 @@ Interactive proofs challenged the classical notion of proof itself:
 Interactive proofs appear in many contemporary applications:
 
 \begin{itemize}
-\item \textbf{Blockchain Scalability:} zk-Rollups (Polygon zkEVM, StarkNet, zkSync) use zero-knowledge interactive proofs to compress thousands of transactions into a single proof verified on-chain. The underlying proof systems (STARKs, SNARKs) are direct descendants of the GMR interactive proof framework.
+\item \textbf{Blockchain Scalability:} zk-Rollups (Polygon zkEVM, StarkNet, zkSync) use succinct cryptographic proofs to let a chain verify batches of off-chain execution. Modern proofs are usually non-interactive or compiled from interactive protocols; STARKs and SNARKs are descendants of the broader interactive-proof and PCP/IOP tradition.
 
-\item \textbf{Verifiable Cloud Computing:} Protocols like Pinocchio, Sonic, and Marlin allow a client to outcompute to a server and verify the result with a short proof. These are practical instantiations of the IP = PSPACE insight: a weak verifier can trust a strong prover.
+\item \textbf{Verifiable Cloud Computing:} Protocols like Pinocchio, Sonic, and Marlin allow a client to outsource computation to a server and verify the result with a short proof. These systems are cryptographic proof systems inspired by interactive-proof theory; they are not direct practical implementations of the full $IP=PSPACE$ protocol.
 
-\item \textbf{Private Machine Learning:} Federated learning and secure inference use interactive proofs to verify model training without revealing training data. The knowledge complexity framework (GMR) provides the theoretical foundation for these protocols.
+\item \textbf{Private Machine Learning:} Some federated-learning and secure-inference systems combine commitments, MPC, ZK proofs, or verifiable computation to check selected claims about computation without exposing all inputs. The exact privacy and soundness guarantees depend on the protocol; GMR is historical foundation rather than a complete specification for these systems.
 
 \item \textbf{Formal Verification:} Proof assistants (Coq, Isabelle, Lean) generate certificates that can be checked by interactive protocols. The PCP theorem's influence extends to self-correction of programs and property testing.
 
-\item \textbf{Verifiable Delay Functions (VDFs):} VDFs combine interactive proof ideas with computational assumptions. A VDF produces an output that is hard to compute (requires sequential work) but easy to verify (one evaluation of a polynomial). This is used in Ethereum's beacon chain for randomness beacons and in proof-of-time systems.
+\item \textbf{Verifiable Delay Functions (VDFs):} VDFs combine sequential-work assumptions with succinct verification. A VDF produces an output that is hard to compute in parallel but easy to verify. They have been proposed for randomness beacons and are used in some proof-of-time systems; Ethereum's beacon-chain randomness is principally RANDAO-based and does not require a deployed VDF.
 
 \item \textbf{Machine Learning Verification:} Recent work uses interactive proofs to verify the correctness of neural network inferences. A service provider can prove to a client that a model's prediction is correct without revealing the model's weights or the input data.
 \end{itemize}
@@ -317,12 +316,12 @@ Interactive proofs appear in many contemporary applications:
 \section{Summary}
 \label{sec:ip:summary}
 
-This chapter developed the theory of interactive proof systems, demonstrating that interaction between a computationally bounded verifier and an all-powerful prover significantly expands the class of verifiable problems. The interactive proof system was formalized as a two-party protocol where a probabilistic polynomial-time verifier exchanges messages with an unbounded prover. The chapter proved that $\mathsf{NP} \subseteq \mathsf{IP}$ (trivially, the prover sends the NP certificate in a single round) and established that the Arthur--Merlin model (public-coin interactive proofs) is as powerful as the general model (Goldwasser--Sipser 1986): $\mathsf{AM} = \mathsf{IP}$ up to polynomial rounds. Graph Non-Isomorphism was shown to have an interactive proof, demonstrating that $\mathsf{coNP} \subseteq \mathsf{IP}$. The main result, $\mathsf{IP} = \mathsf{PSPACE}$ (Shamir 1992), was sketched: the inclusion $\mathsf{IP} \subseteq \mathsf{PSPACE}$ follows from a space-bounded simulation of the prover's message space, while $\mathsf{PSPACE} \subseteq \mathsf{IP}$ uses arithmeticization of quantified Boolean formulas (QBFs). The PCP theorem was discussed as a consequence of interactive proof techniques, establishing $\mathsf{NP} = \mathsf{PCP}(\log n, 1)$ and its implications for hardness of approximation. Multi-prover interactive proofs (MIP) were introduced, with the result $\mathsf{MIP} = \mathsf{NEXP}$ (Babai, Fortnow, Lund 1991). The chapter examined the connection between interactive proofs and zero-knowledge proofs, noting that the interactive proof for Graph Non-Isomorphism is inherently zero-knowledge.
+This chapter developed the theory of interactive proof systems, demonstrating that interaction between a computationally bounded verifier and an all-powerful prover significantly expands the class of verifiable problems. The interactive proof system was formalized as a two-party protocol where a probabilistic polynomial-time verifier exchanges messages with an unbounded prover. The chapter proved that $\mathsf{NP} \subseteq \mathsf{IP}$ (trivially, the prover sends the NP certificate in a single round) and explained the public-coin transformation: polynomial-round public-coin protocols capture IP, while standard Arthur--Merlin classes impose a constant-round restriction. Graph Non-Isomorphism was shown to have an interactive proof, demonstrating that $\mathsf{coNP} \subseteq \mathsf{IP}$. The main result, $\mathsf{IP} = \mathsf{PSPACE}$ (Shamir 1992), was sketched: the inclusion $\mathsf{IP} \subseteq \mathsf{PSPACE}$ follows from a space-bounded simulation of the prover's message space, while $\mathsf{PSPACE} \subseteq \mathsf{IP}$ uses arithmeticization of quantified Boolean formulas (QBFs). The PCP theorem was discussed as a consequence of interactive proof techniques, establishing $\mathsf{NP} = \mathsf{PCP}(\log n, O(1))$ with the usual polynomial-proof convention and its implications for hardness of approximation. Multi-prover interactive proofs (MIP) were introduced, with the result $\mathsf{MIP} = \mathsf{NEXP}$ (Babai, Fortnow, Lund 1991). The chapter examined the connection between interactive proofs and zero-knowledge proofs, noting that the interactive proof for Graph Non-Isomorphism is zero-knowledge under the appropriate verifier model.
 
 \section*{Key Takeaways}
 \begin{itemize}
 \item Interactive proofs allow a probabilistic polynomial-time verifier to check truths beyond $\mathsf{NP}$ through adaptive questioning of an unbounded prover.
-\item The Arthur--Merlin model (public-coin) is as powerful as general interactive proofs: $\mathsf{AM} = \mathsf{IP}$ up to polynomial rounds.
+\item Polynomial-round public-coin transformations capture IP; constant-round Arthur--Merlin classes are a distinct, more restricted part of the hierarchy.
 \item The sum-check protocol enables interactive proofs for $\#\mathsf{P}$-complete problems and is a key component of the $\mathsf{IP} = \mathsf{PSPACE}$ proof.
 \item Shamir's theorem ($\mathsf{IP} = \mathsf{PSPACE}$) demonstrates that interaction and randomness together yield verification power equivalent to polynomial space.
 \item Open problems include understanding the power of quantum interactive proofs ($\mathsf{QIP} = \mathsf{PSPACE}$, Jain, Ji, Upadhyay, and Watrous 2010), the relationship between interactive proofs and machine learning verification, and the practical efficiency of interactive proof systems for delegation of computation.
@@ -339,7 +338,7 @@ Show that any language in NP has an interactive proof system with a single round
 \end{exercise}
 
 \begin{exercise}[Basic]
-Prove that the soundness error of an interactive proof can be reduced from $1/3$ to $2^{-n}$ by repeating the protocol $O(n)$ times independently. Show that the completeness error decreases at the same rate.
+Prove that the soundness error of an interactive proof can be reduced from $1/3$ to $2^{-n}$ by repeating the protocol $O(n)$ times independently and accepting by majority. Show, using a concentration bound, that the completeness and soundness errors both decrease exponentially. Explain why accepting if any repetition accepts gives different bounds.
 \end{exercise}
 
 \begin{exercise}[Basic]
@@ -347,7 +346,7 @@ Construct an interactive proof for the language $L = \{ \langle G_0, G_1 \rangle
 \end{exercise}
 
 \begin{exercise}[Basic]
-Show that if a language $L$ has an interactive proof with completeness $1-\epsilon$ and soundness $\delta$, then repeating the protocol $k$ times yields completeness $1-\epsilon^k$ and soundness $1-(1-\delta)^k$. For $\epsilon = 1/3$ and $\delta = 1/3$, how many repetitions are needed to achieve completeness $1 - 2^{-100}$?
+Show that if a language $L$ has an interactive proof with completeness $1-\epsilon$ and soundness $\delta$, then repeating the protocol $k$ times and accepting if any repetition accepts yields completeness $1-\epsilon^k$ and soundness at most $k\delta$. For $\epsilon = 1/3$, how many repetitions are needed to achieve completeness $1 - 2^{-100}$? Compare this with majority repetition.
 \end{exercise}
 
 \begin{exercise}[Intermediate]
@@ -367,7 +366,7 @@ Prove that $IP \subseteq PSPACE$ by constructing a polynomial-space algorithm th
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-Construct an interactive proof for the language $L = \{ \langle G, k \rangle : \chi(G) \le k \}$ (graph $k$-colorability). Show that your protocol has completeness $1 - 1/2^n$ and soundness $1/2^n$.
+Construct an interactive proof for the language $L = \{ \langle G, k \rangle : \chi(G) \le k \}$ (graph $k$-colorability), or explain why the standard commitment-based protocol needs a computational assumption and sequential repetition. State the protocol's completeness and soundness before and after amplification; do not assume that the bounds $1-2^{-n}$ and $2^{-n}$ hold without proving the required gap.
 \end{exercise}
 
 \begin{exercise}[Challenge]
@@ -424,7 +423,7 @@ Implement a simple zero-knowledge proof for 3-Colorability. Test with graphs of 
 \item \textbf{1972:} Meyer and Stockmeyer define the polynomial hierarchy. Alternation of quantifiers is recognized as a computational resource.
 \item \textbf{1985:} Goldwasser, Micali, Rackoff publish ``The Knowledge Complexity of Interactive Proof Systems.'' Interactive proofs are defined. Zero-knowledge proofs are introduced.
 \item \textbf{1985:} Babai introduces the Arthur-Merlin model. Public-coin interaction is formalized.
-\item \textbf{1986:} Goldwasser and Sipser show that private coins can be more powerful than public coins for certain tasks.
+\item \textbf{1986:} Goldwasser and Sipser develop the private-coin to public-coin transformation, showing that public-coin protocols retain equivalent power with polynomial overhead.
 \item \textbf{1986:} Fiat and Shamir propose the transform converting interactive proofs to signatures.
 \item \textbf{1988:} Babai and Moran show IP $\subseteq$ PSPACE.
 \item \textbf{1987:} Boppana, H{\aa}stad, and Zachos prove that if coNP $\subseteq$ AM then the polynomial hierarchy collapses to its second level.

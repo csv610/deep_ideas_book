@@ -67,7 +67,7 @@ To appreciate the difficulty of Rice's insight, consider the state of knowledge 
 
 A skeptic in 1950 might have argued: ``But surely there are semantic properties that are decidable --- for instance, whether a program accepts an input of length exactly 42? We can just run it on all strings of length 42!'' The flaw, of course, is that running a program on all $256^{42}$ possible strings would not terminate if the program loops on any of them. The skeptic's mistake is assuming that ``running the program'' is the same as ``deciding the property.'' Rice's Theorem shows that this assumption is equivalent to solving the halting problem.
 
-Rice's Theorem also applies to complexity-theoretic properties. Deciding whether a program runs in polynomial time is a semantic property --- it depends on the resource usage of the computation, not the code. Rice tells us this is undecidable. This means that if $\mathsf{P} \neq \mathsf{NP}$, we cannot even \emph{algorithmically verify} that a program solves an $\mathsf{NP}$-complete problem in polynomial time, unless we accept the limitations that Rice imposes. This is one reason why the $\mathsf{P} \neq \mathsf{NP}$ question is so deep: proving that no polynomial-time algorithm exists for a problem is not just hard; it is embedded in a context where even \emph{recognizing} such algorithms is undecidable.
+Rice's theorem does not directly classify the running time of a particular machine: two machines can recognize the same language while having radically different runtimes, so runtime is not a semantic property in Rice's sense. It does apply to the language-level property ``the language recognized by this machine belongs to $\mathsf{P}$,'' which is non-trivial and therefore undecidable. Thus no general algorithm can inspect an arbitrary recognizer and decide whether its recognized language has a polynomial-time decider; this conclusion is about the language property, not about the machine's own step count.
 
 %======================================================================
 % SECTION 3: HISTORICAL CONTEXT
@@ -106,7 +106,7 @@ Timeline of undecidability results leading to Rice:
 \item \textbf{1960s:} Rogers --- \emph{Theory of Recursive Functions and Effective Computability} (standard reference that codified Rice's Theorem and its variants).
 \end{itemize}
 
-Rice's Theorem \emph{generalizes} the halting problem. The halting problem is the special case where $\mathcal{P} = \{ f \mid f(x) \text{ is defined} \}$ for a fixed input $x$. Rice shows this is not a special case at all --- it's the \emph{generic} case. Every non-trivial semantic property is at least as hard as the halting problem.
+Rice's Theorem \emph{generalizes} the halting problem. The halting problem is the special case where $\mathcal{P} = \{ f \mid f(x) \text{ is defined} \}$ for a fixed input $x$. Rice shows this is not a special case at all --- it is the \emph{generic} case. Every non-trivial semantic property is undecidable; more precisely, the standard construction gives a reduction from $\HALT$ to the property or to its complement, depending on which side contains the empty language.
 
 Rice's Theorem is sometimes called ``G\"odel's Theorem for programmers.'' G\"odel showed that any sufficiently powerful formal system cannot decide all arithmetic truths. Rice showed that any sufficiently powerful programming language cannot decide all semantic properties of its own programs. Both are limitative theorems: they draw boundaries around what formal methods can achieve.
 
@@ -126,7 +126,7 @@ The 1950s was a remarkable decade for logic and computability. Shannon's informa
 
 A semantic property of programs is a property of the \emph{function} they compute, not the \emph{code} they contain. Any non-trivial such property partitions the set of all computable functions into two non-empty classes. To decide the property, we must distinguish these classes. But we can \emph{reduce} the halting problem to this distinction: given a program $M$ and input $x$, construct a program $M'$ that behaves like a function in class $A$ if $M$ halts on $x$, and like a function in class $B$ otherwise. Deciding the property decides halting.
 
-The leap is recognizing that \emph{all} non-trivial semantic properties are ``equally hard'' --- they all sit at the same level of the arithmetical hierarchy ($\Sigma^0_1$ or $\Pi^0_1$ or higher). The proof doesn't care \emph{what} the property is --- only that it's non-trivial (true for some computable functions, false for others) and semantic (depends only on the function, not the code).
+The leap is recognizing that \emph{all} non-trivial semantic properties are undecidable, not that they all have the same logical complexity. Some index sets are r.e., some co-r.e., and others occur at higher levels of the arithmetical hierarchy. The proof does not care \emph{what} the property is --- only that it is non-trivial (true for some computable functions, false for others) and semantic (depends only on the function, not the code).
 
 To see the insight concretely, suppose we want to know whether a program $M$ halts on input $w$. Consider the property $\mathcal{P}$ = ``the language recognized by a TM contains the string `hello'.'' This is clearly semantic (it depends only on the language) and non-trivial (some TMs accept `hello', others don't). Now given $\langle M, w \rangle$, we construct a new TM $M_{M,w}$ as follows: on any input $x$, ignore $x$, simulate $M$ on $w$, and if $M$ halts, accept. Then $L(M_{M,w})$ is either empty (if $M$ does not halt on $w$) or $\Sigma^*$ (all strings, including `hello') if $M$ halts. Therefore, $M_{M,w}$ has property $\mathcal{P}$ iff $M$ halts on $w$. Deciding $\mathcal{P}$ would decide the halting problem.
 
@@ -183,7 +183,7 @@ A set $A \subseteq \mathbb{N}$ is \emph{many-one reducible} to $B \subseteq \mat
 \[
 n \in A \iff f(n) \in B
 \]
-If $B$ is decidable and $A \leq_m B$, then $A$ is decidable. Contrapositively, if $A$ is undecidable and $A \leq_m B$, then $B$ is undecidable. The proof of Rice's Theorem proceeds by showing $\HALT \leq_m I_\mathcal{P}$ for any non-trivial $\mathcal{P}$.
+If $B$ is decidable and $A \leq_m B$, then $A$ is decidable. Contrapositively, if $A$ is undecidable and $A \leq_m B$, then $B$ is undecidable. In Rice's theorem, depending on whether the empty language belongs to $\mathcal{P}$, the construction gives a reduction from $\HALT$ to $I_\mathcal{P}$ or from $\HALT$ to its complement; either possibility is enough to prove undecidability.
 \end{definition}
 
 \begin{definition}[The s-m-n Theorem]
@@ -202,42 +202,30 @@ Let $\mathcal{P}$ be a non-trivial semantic property of recursively enumerable l
 \end{theorem}
 
 \begin{proof}
-Since $\mathcal{P}$ is non-trivial, there exist TMs $M_{yes}$ and $M_{no}$ such that $L(M_{yes}) \in \mathcal{P}$ and $L(M_{no}) \notin \mathcal{P}$. We assume without loss of generality that $L(M_{no}) = \emptyset$; if not, we can modify the proof to handle the general case by swapping the roles or using a separate construction.
+Since $\mathcal{P}$ is non-trivial, there exist TMs $M_{yes}$ and $M_{no}$ such that $L(M_{yes}) \in \mathcal{P}$ and $L(M_{no}) \notin \mathcal{P}$. We must distinguish whether $\emptyset$ belongs to $\mathcal{P}$; non-triviality alone does not determine this.
 
-We reduce $\HALT$ to $I_\mathcal{P}$. Given $\langle M, w \rangle$, we construct a TM $M_{M,w}$ as follows:
+Given $\langle M, w \rangle$, construct a TM $M_{M,w}$ that, on input $x$, simulates $M$ on $w$ and, if that simulation halts, simulates $M_{yes}$ on $x$. If the simulation never halts, $M_{M,w}$ accepts nothing, so its language is $\emptyset$.
 
-\begin{enumerate}
-\item On input $x$:
-\item Simulate $M$ on $w$.
-\item If $M$ halts on $w$, simulate $M_{yes}$ on $x$ and output whatever $M_{yes}$ outputs.
-\item If $M$ loops on $w$, $M_{M,w}$ loops on all $x$ --- so $L(M_{M,w}) = \emptyset$.
-\end{enumerate}
+If $\emptyset \notin \mathcal{P}$, then $L(M_{M,w})\in\mathcal{P}$ exactly when $M$ halts on $w$, so this is a many-one reduction from $\HALT$ to $I_\mathcal{P}$. If $\emptyset\in\mathcal{P}$, instead construct the same conditional machine using $M_{no}$ after the simulation halts. Its language is $L(M_{no})\notin\mathcal{P}$ when $M$ halts and is $\emptyset\in\mathcal{P}$ when $M$ does not halt. Thus a decider for $I_\mathcal{P}$ would decide $\HALT$ by complementing its answer.
 
-Now analyze:
-
-\begin{itemize}
-\item If $M$ halts on $w$, then $L(M_{M,w}) = L(M_{yes}) \in \mathcal{P}$, so $\langle M_{M,w} \rangle \in I_\mathcal{P}$.
-\item If $M$ loops on $w$, then $L(M_{M,w}) = \emptyset = L(M_{no})$ (or some language not in $\mathcal{P}$). In any case, $L(M_{M,w}) \notin \mathcal{P}$, so $\langle M_{M,w} \rangle \notin I_\mathcal{P}$.
-\end{itemize}
-
-Thus $\langle M, w \rangle \in \HALT \iff \langle M_{M,w} \rangle \in I_\mathcal{P}$. Since $\HALT$ is undecidable, $I_\mathcal{P}$ is undecidable.
+In either case, if $I_\mathcal{P}$ were decidable, the halting problem would be decidable, a contradiction. Therefore $I_\mathcal{P}$ is undecidable.
 \end{proof}
 
 The proof highlights the central technique: the construction $M_{M,w}$ acts as a ``bridge'' that transforms a question about halting into a question about property $\mathcal{P}$. The key is that $M_{M,w}$'s semantics --- its input-output behavior --- depends entirely on whether $M$ halts on $w$, not on the syntactic details of $M$ or $w$.
 
-The TM $M_{M,w}$ constructed in the proof is a \emph{conditional} program: it first simulates $M$ on $w$, ignoring its own input $x$. Only if the simulation halts does it proceed to behave like $M_{yes}$. This means $M_{M,w}$ either computes the same function as $M_{yes}$ (if $M(w) \downarrow$) or computes the nowhere-defined function (if $M(w) \uparrow$). The correctness of the reduction depends on $M_{yes}$ and the nowhere-defined function belonging to different sides of the $\mathcal{P}$ partition, which is guaranteed by non-triviality.
+The TM $M_{M,w}$ constructed in the proof is a \emph{conditional} program: it first simulates $M$ on $w$, ignoring its own input $x$. Only if the simulation halts does it proceed to behave like the selected witness machine. The proof chooses $M_{yes}$ when $\emptyset\notin\mathcal{P}$ and $M_{no}$ when $\emptyset\in\mathcal{P}$, ensuring that the two possible languages lie on opposite sides of the property partition.
 
 We can also prove Rice's Theorem using the Kleene Recursion Theorem, which provides another perspective on why the theorem holds.
 
 \begin{proof}[Alternative proof using the Recursion Theorem]
-Assume for contradiction that $I_\mathcal{P}$ is decidable. Since $\mathcal{P}$ is non-trivial, there exist indices $a$ and $b$ such that $a \in I_\mathcal{P}$ and $b \notin I_\mathcal{P}$. By the s-m-n theorem, there is a total computable function $f$ such that for all $e, x$:
+Assume for contradiction that $I_\mathcal{P}$ is decidable. Since $\mathcal{P}$ is non-trivial, choose indices $a\in I_\mathcal{P}$ and $b\notin I_\mathcal{P}$. Under the decidability assumption, the following is a total computable function:
 \[
-\varphi_{f(e)}(x) = \begin{cases}
-\varphi_a(x) & \text{if } \varphi_e(e) \downarrow \\
-\varphi_b(x) & \text{if } \varphi_e(e) \uparrow
+f(e) = \begin{cases}
+b & \text{if } e \in I_\mathcal{P},\\
+a & \text{if } e \notin I_\mathcal{P}.
 \end{cases}
 \]
-But $f$ is computable and $I_\mathcal{P}$ is decidable by assumption, so the set $\{ e \mid f(e) \in I_\mathcal{P} \}$ is decidable. This set is exactly $\{ e \mid \varphi_e(e) \downarrow \}$, which is the halting set --- a contradiction.
+By the Recursion Theorem, there is an index $e$ with $\varphi_e=\varphi_{f(e)}$. Extensionality then gives $e\in I_\mathcal{P}$ iff $f(e)\in I_\mathcal{P}$. But the definition of $f$ makes $f(e)$ lie on the opposite side of the property from $e$, yielding a contradiction. Thus $I_\mathcal{P}$ is undecidable.
 \end{proof}
 
 This alternative proof shows how self-reference interacts with semantic properties. The function $f$ builds a program whose behavior depends on the halting of another program on its own index, creating a self-referential loop.
@@ -262,9 +250,9 @@ b & \text{if } e \in I_\mathcal{P}
 \]
 where $a \in I_\mathcal{P}$ and $b \notin I_\mathcal{P}$. If $I_\mathcal{P}$ were decidable, $f$ would be computable. By the Recursion Theorem, $f$ has a fixed point $e$: $\varphi_e = \varphi_{f(e)}$. But then $e \in I_\mathcal{P} \iff f(e) \in I_\mathcal{P}$. By construction, $f(e)$ belongs to the opposite side of $\mathcal{P}$ from $e$, so $e \in I_\mathcal{P} \iff e \notin I_\mathcal{P}$, a contradiction.
 
-The fixed-point perspective on Rice's Theorem reveals that undecidability is intimately connected to the impossibility of a global ``semantic equivalence test.'' If we could decide whether two programs compute the same function, we could decide any semantic property: a decision procedure for $I_\mathcal{P}$ would ask ``does $M$ compute the same function as a known $M_{yes}$?'' But the recursion theorem shows that this equivalence test is self-referentially unstable --- any attempt to define it creates a program that defeats it.
+The fixed-point perspective on Rice's Theorem reveals that undecidability is intimately connected to the impossibility of a global ``semantic equivalence test.'' If we could decide whether two programs compute the same function, we could decide equality to a particular known witness, but that alone would not decide every semantic property. Rice's theorem instead uses a conditional construction that switches between witnesses on opposite sides of the property; the recursion theorem gives a complementary self-referential explanation of why such global semantic analysis is unstable.
 
-The Recursion Theorem is also the foundation for understanding \emph{self-modifying code} and \emph{quines} (programs that output their own source code). A quine is a fixed point of the function that maps a program description to an output string. The existence of quines for any Turing-complete language follows from the Recursion Theorem. The connection to Rice's Theorem is that the existence of these fixed points --- programs that refer to themselves --- is what makes the index set structure so intricate. If programs could not self-refer, the arithmetical hierarchy would collapse and many semantic properties might become decidable.
+The Recursion Theorem is also the foundation for understanding \emph{self-referential programs} and \emph{quines} (programs that output their own source code). A quine is a fixed point of a suitable program-generation transformation, and quines can be constructed in any sufficiently expressive programming language. These fixed points help explain why index-set arguments are powerful; the stronger claim that removing self-reference would collapse the arithmetical hierarchy would require a separate formal model and is not needed here.
 
 A particularly elegant application of the Recursion Theorem to Rice-style results is the following: define $f(e)$ as the index of a program that behaves like program $e$ on all inputs except that it outputs a specific constant $c$ on input $0$. This is computable by the s-m-n theorem. If $\mathcal{P}$ were decidable, we could decide whether $\varphi_e(0) = c$ --- but this is the halting problem. The Recursion Theorem thus provides a general method for proving undecidability of questions about program behavior.
 
@@ -280,19 +268,15 @@ Let $\mathcal{P}$ be a non-trivial property of \emph{total} computable functions
 \end{theorem}
 
 \begin{proof}[Sketch]
-We reduce the totality problem (itself undecidable) to the property $\mathcal{P}$. Given $M$, construct $M'$ that on input $n$ simulates $M$ on all inputs $\leq n$ and outputs a fixed function from $\mathcal{P}$ if all simulations halt, otherwise loops. Then $M'$ is total iff $M$ is total, and we can use the non-triviality of $\mathcal{P}$ to create a reduction.
+We reduce the totality problem (itself undecidable) to the property. Choose a total computable witness $f_{yes}\in\mathcal{P}$. Given $M$, construct $M'$ that on input $n$ simulates $M$ on all inputs of length at most $n$ (under a fixed effective ordering); once those simulations halt, it outputs $f_{yes}(n)$. Then $M'$ is total exactly when $M$ is total. If $M$ is total, $M'$ computes $f_{yes}$ and belongs to the target index set; if $M$ is not total, $M'$ is not total and therefore is not in the set. Thus the target index set is undecidable. The reduction uses the convention in the theorem that non-total machines are excluded from the property.
 \end{proof}
 
 \begin{theorem}[Rice-Shapiro Theorem (1956)]
-A semantic property $\mathcal{P}$ of r.e. sets (or partial computable functions) is recursively enumerable (i.e., $I_\mathcal{P}$ is r.e.) iff $\mathcal{P}$ is \emph{compact}: for all r.e. sets $A$,
-\[
-A \in \mathcal{P} \iff \exists \text{ finite } F \subseteq A \text{ such that } F \in \mathcal{P}
-\]
-This characterizes which semantic properties are \emph{semi-decidable}.
+A semantic property $\mathcal{P}$ of r.e. sets (or partial computable functions) has an r.e. index set (i.e., $I_\mathcal{P}$ is r.e.) exactly when it is an effectively open, or \emph{compact}, property. In the language-set formulation, this means that membership is witnessed by finite positive information: for every r.e. set $A \in \mathcal{P}$ there is a finite $F \subseteq A$ such that every r.e. superset of $F$ belongs to $\mathcal{P}$, together with the required effective enumeration of such finite witnesses. The shorthand ``finite positive information witnesses membership'' is useful, but the upward-closure and effectiveness qualifications above are essential. This characterizes which semantic properties are \emph{semi-decidable}.
 \end{theorem}
 
 \begin{proof}[Sketch]
-($\Rightarrow$) If $I_\mathcal{P}$ is r.e., then there exists a Turing machine that enumerates all indices of programs whose languages belong to $\mathcal{P}$. By the way r.e. sets are built from finite approximations, any $A \in \mathcal{P}$ must have a finite subset $F$ that is also in $\mathcal{P}$, because the enumeration can only certify programs based on their finite behavior. Conversely ($\Leftarrow$), if $\mathcal{P}$ is compact, we can semi-decide membership in $I_\mathcal{P}$ by dovetailing through all finite subsets of a given language and checking if any finite subset $F$ satisfies $F \in \mathcal{P}$. If the program's language is infinite, this process may never terminate --- but if it does terminate, we know $L(M) \in \mathcal{P}$.
+($\Rightarrow$) If $I_\mathcal{P}$ is r.e., its accepting computation can be analyzed through finite stages, yielding finite positive witnesses and effective openness. Conversely ($\Leftarrow$), effective openness lets us enumerate candidate finite computation patterns and accept an index when an effective witness appears. If no witness appears, the semidecision procedure may run forever. The full proof is a finite-approximation argument; the effectiveness qualification is what makes the converse algorithmic.
 \end{proof}
 
 The Rice-Shapiro Theorem refines Rice's Theorem by telling us \emph{which} undecidable properties are semi-decidable (r.e.) and which are not. For example:
@@ -304,10 +288,10 @@ The Rice-Shapiro Theorem refines Rice's Theorem by telling us \emph{which} undec
 \end{itemize}
 
 \begin{theorem}[Myhill-Shepherdson Theorem (1955)]
-A function $F$ mapping partial computable functions to partial computable functions is \emph{recursively continuous} (i.e., computable on indices) iff it is \emph{extensional} (semantic) and \emph{continuous} (finite amounts of output depend only on finite amounts of input). More precisely, a total function $\Phi: \mathbb{N} \to \mathbb{N}$ is an \emph{index function} (computable and extensional) if and only if there exists a computable, monotone, continuous operator on partial functions that $\Phi$ represents.
+In the standard acceptable-numbering and domain-theoretic formulations, an operation on partial computable functions is computable exactly when it has an extensional, effectively continuous realization (equivalently, a computable monotone operator preserving directed suprema). ``Continuous'' means that each finite amount of output is determined by finite information about the input. The exact statement depends on the chosen representation and on whether one is discussing an index map or the induced operator on partial functions.
 \end{theorem}
 
-The Myhill-Shepherdson Theorem is a ``Rice's Theorem for functionals'' --- it characterizes which operations on programs (e.g., compilers, code transformers) can be computed without inspecting the code. A compiler, for instance, should map semantically equivalent programs to semantically equivalent outputs; the theorem tells us that any such semantic compiler must be continuous: the output for any input program can only depend on a finite amount of information about that program.
+The Myhill-Shepherdson Theorem is a ``Rice's Theorem for functionals'' --- it characterizes, subject to these representation assumptions, which operations on programs (e.g., compilers, code transformers) can be computed without inspecting the code. A compiler, for instance, should map semantically equivalent programs to semantically equivalent outputs; effective continuity says that each finite part of an output can depend only on finite information about the input program.
 
 The relationship between Rice-Shapiro and Myhill-Shepherdson is subtle but important. Rice-Shapiro tells us which properties of r.e. sets are semi-decidable: those that are compact (finite subsets determine membership). Myhill-Shepherdson tells us which operations \emph{on} partial functions are computable: those that are continuous (finite outputs depend on finite inputs). Both are manifestations of the same underlying principle: computable operations on infinite objects must be determined by finite approximations. This principle, known as \emph{effective continuity}, is a cornerstone of computable analysis and domain theory.
 
@@ -318,12 +302,10 @@ Let $\mathcal{C}$ be a non-trivial complexity class (e.g., $\mathsf{P}$, $\maths
 \end{theorem}
 
 \begin{proof}[Sketch]
-The proof mirrors the standard Rice reduction. Given $\langle M, w \rangle$, construct $M'$ that on input $x$ simulates $M$ on $w$ for $|x|$ steps. If $M$ halts within that bound, simulate a fixed machine $M_{\mathsf{P}}$ whose language is in $\mathsf{P}$; otherwise, reject. If $M$ halts on $w$, then for sufficiently long inputs $x$, $M'$ behaves like $M_{\mathsf{P}}$ (after a finite prefix), so $L(M') \in \mathsf{P}$ (since $\mathsf{P}$ is closed under finite variants). If $M$ does not halt on $w$, $M'$ rejects all inputs, so $L(M') = \emptyset \in \mathsf{P}$ as well --- wait, this shows both cases land in $\mathsf{P}$, which does not help. We need a more careful construction where the two outcomes land on opposite sides of the $\mathcal{C}$ boundary.
-
-A corrected construction: Let $M_{in}$ be a TM whose language is in $\mathcal{C}$ and $M_{out}$ be a TM whose language is not in $\mathcal{C}$. Given $\langle M, w \rangle$, build $M'$ that on input $x$ simulates $M$ on $w$ for $|x|$ steps. If $M$ halts within those $|x|$ steps, run $M_{in}$ on $x$; else, run $M_{out}$ on $x$. If $M$ halts on $w$ at all, it does so after some finite number $k$ of steps. Then for all $x$ with $|x| \geq k$, $M'$ behaves like $M_{in}$, so $L(M')$ differs from $L(M_{out})$ by at most finitely many strings. Since $\mathcal{C}$ is closed under finite variants, $L(M') \in \mathcal{C}$ iff $L(M_{in}) \in \mathcal{C}$, which is true. If $M$ never halts, then $M'$ always behaves like $M_{out}$, so $L(M') = L(M_{out}) \notin \mathcal{C}$. Thus $\HALT \leq_m I_\mathcal{C}$.
+Let $M_{in}$ recognize a language in $\mathcal{C}$ and let $M_{out}$ recognize a language outside $\mathcal{C}$. Given $\langle M,w\rangle$, build $M'$ that on input $x$ simulates $M$ on $w$ for $|x|$ steps. If $M$ halts within those steps, it runs $M_{in}$ on $x$; otherwise, it runs $M_{out}$ on $x$. If $M$ never halts, $L(M')=L(M_{out})\notin\mathcal{C}$. If $M$ halts after $k$ steps, then for all inputs of length at least $k$, $M'$ behaves like $M_{in}$, so its language differs from $L(M_{in})$ by only finitely many strings. Closure of $\mathcal{C}$ under finite variants gives $L(M')\in\mathcal{C}$. Thus $\HALT\leq_m I_\mathcal{C}$.
 \end{proof}
 
-This theorem has a devastating consequence: we cannot algorithmically determine the complexity class of an arbitrary program. ``Is this program in $\mathsf{P}$?'' is undecidable. ``Does this program run in polynomial space?'' is undecidable. ``Is this program's worst-case running time $O(n^2)$?'' is undecidable. This means that automatic complexity analysis --- determining the asymptotic resource usage of arbitrary code --- is fundamentally impossible. All practical complexity analysis tools (e.g., Loop bound analysis in compilers) must use conservative approximations.
+This theorem has a precise consequence: we cannot algorithmically determine whether the language recognized by an arbitrary program belongs to a non-trivial class such as $\mathsf{P}$. Questions about that particular machine's own running time or space usage are not semantic language properties and require separate undecidability arguments. More generally, exact automatic analysis of arbitrary code is severely limited, so practical complexity-analysis tools must use conservative approximations.
 
 \subsection{Index Sets and Their Properties}
 \label{sec:rice:indexsets}
@@ -343,7 +325,7 @@ The level of an index set in the arithmetical hierarchy corresponds to the compl
 \begin{itemize}
 \item ``$L(M) \neq \emptyset$'': $\exists x (M \text{ accepts } x)$ --- $\Sigma^0_1$.
 \item ``$L(M) = \emptyset$'': $\forall x (M \text{ does not accept } x)$ --- $\Pi^0_1$.
-\item ``$L(M)$ is infinite'': $\forall n \exists x > n (M \text{ accepts } x)$ --- $\Pi^0_2$ (or $\Sigma^0_2$ depending on the encoding).
+\item ``$L(M)$ is infinite'': $\forall n \exists x > n (M \text{ accepts } x)$ --- a $\Pi^0_2$ property (indeed, $\Pi^0_2$-complete for standard effective enumerations of r.e. languages).
 \item ``$L(M)$ is cofinite'': $\exists n \forall x > n (M \text{ accepts } x)$ --- $\Sigma^0_3$.
 \item ``$L(M)$ is recursive (decidable)'': $\exists e (\varphi_e \text{ is total and } \forall x (x \in L(M) \iff \varphi_e(x) = 1))$ --- $\Sigma^0_3$.
 \end{itemize}
@@ -361,7 +343,7 @@ Rice's Theorem places index sets in the arithmetical hierarchy. The arithmetical
 \item In general, $\Sigma^0_{n+1}$ = $\exists^\omega \Pi^0_n$ and $\Pi^0_{n+1} = \forall^\omega \Sigma^0_n$.
 \end{itemize}
 
-The level of an index set in this hierarchy tells us the minimal amount of ``oracle power'' needed to decide it. A $\Sigma^0_{n+1}$-complete set is exactly the halting problem relative to a $\Sigma^0_n$-complete oracle. We can classify common semantic properties:
+The level of an index set in this hierarchy tells us the minimal amount of ``oracle power'' needed to decide it. A $\Sigma^0_{n+1}$-complete set has the same many-one/Turing degree as a halting problem relative to a suitable $\Sigma^0_n$-complete oracle; this is a degree classification, not an assertion that all complete sets are literally the same set. We can classify common semantic properties:
 
 \begin{itemize}
 \item $\mathcal{P} =$ ``$L(M)$ is non-empty'' $\to$ $\Sigma^0_1$-complete (r.e., undecidable).
@@ -372,18 +354,18 @@ The level of an index set in this hierarchy tells us the minimal amount of ``ora
 \item $\mathcal{P} =$ ``$L(M)$ is recursive (decidable)'' $\to$ $\Sigma^0_3$-complete.
 \item $\mathcal{P} =$ ``$L(M)$ is regular'' $\to$ $\Sigma^0_3$-complete.
 \item $\mathcal{P} =$ ``$L(M)$ is context-free'' $\to$ $\Sigma^0_3$-complete (or $\Pi^0_3$ in some formulations; exact classification is subtle).
-\item $\mathcal{P} =$ ``$L(M)$ is a singleton'' $\to$ $\Pi^0_2$-complete.
+\item $\mathcal{P} =$ ``$L(M)$ is a singleton'' $\to$ a Boolean combination of $\Sigma^0_1$ properties (in particular, it is $\Delta^0_2$ and decidable relative to $\emptyset'$; it should not be called generically $\Sigma^0_2$-complete).
 \item $\mathcal{P} =$ ``$L(M)$ contains a specific string $w$'' $\to$ $\Sigma^0_1$-complete.
 \item $\mathcal{P} =$ ``$L(M)$ contains all palindromes'' $\to$ $\Pi^0_2$-complete.
 \end{itemize}
 
-The \emph{complexity} of the property determines its level in the hierarchy. Rice's Theorem is the base: \emph{all} non-trivial semantic properties are at least $\Sigma^0_1$-hard, meaning they are at least as hard as the halting problem. Some climb higher into the hierarchy, but none are decidable. This hierarchy is \emph{proper}: each level contains strictly harder problems than the levels below.
+The \emph{complexity} of the property determines its level in the hierarchy. Rice's Theorem is the base: every non-trivial semantic property is undecidable, and the property or its complement is hard for the halting problem under the standard reduction. Some index sets climb higher into the hierarchy, but none are decidable. This hierarchy is \emph{proper}: each level contains strictly harder problems than the levels below.
 
 The arithmetical hierarchy also has important closure properties. If a property $\mathcal{P}$ and its negation $\neg\mathcal{P}$ are both $\Sigma^0_1$, then $\mathcal{P}$ is $\Delta^0_1$, which is equivalent to being decidable. This means that for any non-trivial semantic property, at most one of $\mathcal{P}$ or $\neg\mathcal{P}$ can be semi-decidable. For most natural properties, neither is semi-decidable. For example, ``$L(M)$ is regular'' is $\Sigma^0_3$-complete, so neither it nor its negation is in $\Sigma^0_1 \cup \Pi^0_1$.
 
 To determine the level of a property in the arithmetical hierarchy, express the property as a quantified formula over natural numbers. The number of quantifier alternations determines the level. For example, ``$L(M)$ is non-empty'' becomes $\exists s (\text{accepts}(M, s))$ --- one existential quantifier, hence $\Sigma^0_1$. ``$L(M)$ is infinite'' becomes $\forall n \exists s > n (\text{accepts}(M, s))$ --- a $\forall\exists$ alternation, hence $\Pi^0_2$. The classification is not always unique: a property may have multiple definitions with different quantifier structures, and the lowest level is the ``true'' complexity.
 
-Post's Theorem (1948) connects the arithmetical hierarchy to the Turing jump: a set is $\Sigma^0_{n+1}$ iff it is recursively enumerable in $\emptyset^{(n)}$ (the $n$-th Turing jump of the empty set). Equivalently, $\Sigma^0_{n+1} = \Sigma^1_n$ where $\Sigma^1_n$ denotes enumeration relative to the $n$-th jump. This means: to semi-decide a $\Sigma^0_{n+1}$ property of programs, you need an oracle for $\emptyset^{(n)}$. For $\Sigma^0_1$ (like non-emptiness), the halting problem oracle suffices. For $\Sigma^0_2$ (like finiteness), you need $\emptyset''$, and so on.
+Post's Theorem (1948) connects the arithmetical hierarchy to the Turing jump: a set is $\Sigma^0_{n+1}$ iff it is recursively enumerable in $\emptyset^{(n)}$ (the $n$-th Turing jump of the empty set). This is a statement about relative enumeration, not the analytical-hierarchy notation $\Sigma^1_n$. Thus a $\Sigma^0_{n+1}$ property can be semi-decided with an oracle for $\emptyset^{(n)}$, while deciding an arbitrary such property generally requires the next jump $\emptyset^{(n+1)}$. For example, non-emptiness is semi-decidable without an oracle and decidable with $\emptyset'$, whereas finiteness is semi-decidable with $\emptyset'$ and generally requires $\emptyset''$ to decide.
 
 A striking consequence of the arithmetical hierarchy classification is that some properties of programs are \emph{more undecidable} than others. The halting problem is undecidable, but the set of indices of machines that accept infinite languages is strictly harder: it cannot be decided even with an oracle for the halting problem. This means there is an infinite hierarchy of undecidability, and semantic properties of programs populate its lower levels.
 
@@ -515,7 +497,7 @@ To ensure termination of the abstract computation on loops, abstract interpretat
 \end{itemize}
 
 \begin{itemize}
-\item \textbf{Astr\'ee} (Airbus): Verifies absence of runtime errors (division by zero, buffer overflow, floating-point overflow) in flight control software. Uses a combination of intervals, octagons, and decision diagrams. Analyzes 400,000+ lines of C in a few hours, with zero false negatives for its target properties.
+\item \textbf{Astr\'ee} (Airbus): Verifies absence of selected runtime errors (division by zero, buffer overflow, floating-point overflow) in specified flight-control software models. It uses a combination of intervals, octagons, and decision diagrams. Its soundness and coverage claims are relative to the supported language subset, annotations, abstractions, and target properties.
 \item \textbf{Facebook Infer}: Uses separation logic and bi-abduction to find memory safety bugs, resource leaks, and concurrency issues in Android/Java/C/Objective-C code. Deployed on every code change at Meta.
 \item \textbf{Polyspace} (MathWorks): Applies abstract interpretation to embedded C/C++ code to prove absence of critical runtime errors. Used in automotive, aerospace, and medical devices.
 \item \textbf{Frama-C}: An open-source framework for C code analysis. Combines abstract interpretation with value analysis, dependency analysis, and weakest-precondition verification.
@@ -553,7 +535,7 @@ The undecidability trilemma --- soundness, completeness, termination: pick at mo
 
 Each of these is a practical embodiment of Rice's Theorem: faced with an undecidable problem, the tool designer chooses which two of the three desiderata to satisfy.
 
-Another consequence worth highlighting is the \textbf{no-free-lunch theorem for test coverage criteria}. Statement coverage, branch coverage, path coverage, MC/DC coverage --- all are syntactic proxies for the semantic property ``have we tested the program thoroughly?'' Rice's Theorem tells us that no coverage criterion can guarantee that testing has covered all semantically relevant behaviors, because determining what constitutes ``semantically relevant'' is itself undecidable. The best we can do is to use coverage criteria as heuristics that correlate with --- but do not guarantee --- thorough testing.
+Another consequence worth highlighting is a fundamental limitation of test coverage criteria. Statement coverage, branch coverage, path coverage, and MC/DC coverage are syntactic proxies for the semantic question ``have we tested the program thoroughly?'' Rice's Theorem tells us that no such criterion can guarantee coverage of all semantically relevant behaviors for arbitrary programs. Coverage metrics remain useful heuristics, but they do not prove correctness or exhaustiveness.
 
 %======================================================================
 % SECTION 7: PHILOSOPHICAL SIGNIFICANCE
@@ -576,7 +558,7 @@ The Chinese Room thought experiment asks: if a person follows syntactic rules to
 
 \item \textbf{Undecidability Is Generic, Not Exceptional:} Before Rice, each undecidable problem was a surprise. After Rice, we understand that undecidability is the default for any non-trivial semantic question. This changes how we think about software: we should expect that most interesting questions about programs cannot be fully automated, and we should design methodologies (testing, verification, monitoring) that acknowledge this limitation rather than fighting it.
 
-\item \textbf{The Inevitability of False Positives and False Negatives:} Any automated system that claims to detect a semantic property (bugs, malware, plagiarism, security vulnerabilities) must have false positives and false negatives. Rice's Theorem proves this is not a limitation of current technology but a fundamental law. The goal is not to eliminate errors but to minimize them while satisfying the constraints of the application domain.
+\item \textbf{The Limits of Complete Detection:} An exact, terminating decider for a non-trivial semantic property cannot exist for the unrestricted Turing-machine model. A sound analyzer may therefore reject or report ``unknown'' on some safe programs, while a heuristic or incomplete analyzer may also produce false alarms or missed cases. Which error types occur depends on the tool's specification and guarantees; Rice's Theorem rules out universal exactness, not every particular sound or complete one-sided analysis.
 
 \item \textbf{The Church-Turing Thesis Meets Rice:} The Church-Turing thesis states that everything computable is computable by a Turing machine. Rice's Theorem says that for any non-trivial semantic property, the set of machines satisfying it is not computable. Together, they imply that the space of programs is not just large but \emph{structurally incomprehensible} by algorithmic means. Any complete understanding of programs requires going beyond computation.
 
@@ -606,17 +588,17 @@ The Chinese Room thought experiment asks: if a person follows syntactic rules to
 
 \item \textbf{AI Code Analysis:} LLMs (GitHub Copilot, CodeQL, DeepCode) predict bugs using statistical patterns learned from large code corpora. They approximate semantic properties by learning syntactic correlates. Rice's Theorem explains why they can never be perfect --- they are approximating an undecidable property with finite training data and finite computation.
 
-\item \textbf{Differential Privacy and Program Analysis:} Proving a program satisfies differential privacy is a semantic property --- undecidable by Rice's Theorem. Tools like LightDP, ShadowDP, and DP-Finder use type systems, logical relations, and SMT-based verification as conservative approximations.
+\item \textbf{Differential Privacy and Program Analysis:} For sufficiently expressive deterministic or probabilistic programming models, exact verification of a program's global differential-privacy behavior can admit Rice-style undecidability reductions. The classical Rice theorem does not apply automatically to every randomized language or privacy definition. Tools like LightDP, ShadowDP, and DP-Finder use type systems, logical relations, and SMT-based verification for restricted models and conservative approximations.
 
 \item \textbf{Program Synthesis:} Automatically generating a program that satisfies a given specification is the inverse of program analysis. If the specification is a semantic property, determining whether a synthesized program satisfies it is undecidable. This limits the scope of program synthesis to decidable fragments (syntax-guided synthesis, component-based synthesis with restricted specifications).
 
-\item \textbf{Bioinformatics and Systems Biology:} Rice's Theorem applies to models of computation in biology. For example, determining whether a gene regulatory network reaches a given state is undecidable for many formalisms (Petri nets, Boolean networks), and Rice-style arguments establish limits on what can be automatically verified about biological models.
+\item \textbf{Bioinformatics and Systems Biology:} Undecidability can arise when biological models are given Turing-complete or otherwise unbounded computational semantics. Finite Boolean networks and standard Petri-net reachability problems have different, often decidable, theories; the result depends on the formalism, bounds, and property being checked. Rice-style arguments apply only when the model supports the required program-simulation assumptions.
 
-\item \textbf{Computational Learning Theory:} The PAC (Probably Approximately Correct) learning framework asks whether a concept class is learnable from examples. Rice's Theorem implies that the set of concepts (languages) that can be learned from finite data is limited: any class that is not compact in the sense of Rice-Shapiro is not PAC-learnable. The index set perspective provides a bridge between computability theory and learning theory.
+\item \textbf{Computational Learning Theory:} PAC learning asks whether a specified concept class can be learned from examples under a distributional and error criterion. Rice's theorem is not, by itself, a PAC-learnability theorem: it concerns extensional index sets of programs, whereas PAC learnability depends on the representation, hypothesis class, sample distribution, and resource bounds. The two subjects are related but require separate hypotheses.
 
-\item \textbf{Compiler Correctness:} Proving that a compiler preserves the semantics of the source program is a semantic verification problem. Rice's Theorem implies that fully automatic compiler verification is impossible for Turing-complete languages. CompCert, the verified C compiler, uses a proof assistant (Coq) with human-provided proofs of semantic preservation for each compilation pass.
+\item \textbf{Compiler Correctness:} Proving that a compiler preserves the semantics of a source language is a semantic verification problem. Universal automatic verification for arbitrary Turing-complete languages and compilers is subject to undecidability, but specific compiler/language pairs can be verified by dedicated algorithms or proofs. CompCert uses Coq proofs of semantic preservation for its modeled language and compilation passes.
 
-\item \textbf{Software Watermarking and Obfuscation:} Determining whether one program is a copy or obfuscation of another is a semantic property (it depends on what the program computes, not its syntactic form). Rice's Theorem implies that no algorithm can perfectly detect software plagiarism. This is why watermarking schemes rely on statistical fingerprints and heuristics rather than perfect detection.
+\item \textbf{Software Watermarking and Obfuscation:} Some questions about behavioral equivalence or semantic similarity are undecidable for unrestricted programs, but ``copy,'' ``plagiarism,'' and ``obfuscation'' also depend on provenance, syntax, authorship, and policy. Rice's Theorem therefore does not by itself classify every plagiarism detector; practical systems combine provenance evidence, syntactic fingerprints, behavioral tests, and heuristics.
 
 \item \textbf{Human-in-the-Loop Verification:} Rice's Theorem provides a formal justification for the necessity of human guidance in program verification. Tools like Dafny, Why3, and Lean require user-provided invariants because the problem of automatically discovering invariants is undecidable. The human provides the creative insight; the machine checks the reasoning. This division of labor --- humans provide the creative leaps, machines verify the logical consequences --- is a direct consequence of the fundamental limits Rice's Theorem describes.
 
@@ -641,7 +623,7 @@ The Chinese Room thought experiment asks: if a person follows syntactic rules to
 \section{Summary}
 \label{sec:rice:summary}
 
-This chapter presented Rice's Theorem (1953), which establishes that every non-trivial semantic property of Turing machines is undecidable. A property is \emph{semantic} if it depends solely on the function computed by the machine (i.e., its input--output behavior), rather than on its syntactic description. A property is \emph{non-trivial} if it holds for some but not all computable functions. Rice's Theorem states that for any non-trivial semantic property $\mathcal{P}$, the index set $I_{\mathcal{P}} = \{ \langle M \rangle \mid L(M) \text{ has property } \mathcal{P} \}$ is undecidable. The proof proceeds by reduction from the halting problem: given a machine $M$ and input $w$, construct a machine $M'$ that, on any input, simulates $M$ on $w$ and, if $M$ halts, behaves according to the property $\mathcal{P}$. The chapter also discussed the Rice--Shapiro Theorem, which characterizes the r.e. semantic properties as those that are compact (a language has the property iff some finite sublanguage has it). The arithmetical hierarchy classification of index sets was explored: for example, the index set of total computable functions is $\Sigma^0_3$-complete, and the index set of cofinite languages is $\Sigma^0_3$-complete. The chapter examined the practical implications for static analysis and program verification, noting that Rice's Theorem necessitates the use of sound but incomplete approximations (abstract interpretation, type systems, model checking). The distinction between syntactic and semantic properties was emphasized as a fundamental axis in program analysis.
+This chapter presented Rice's Theorem (1953), which establishes that every non-trivial semantic property of Turing machines is undecidable. A property is \emph{semantic} if it depends solely on the function or language computed by the machine, rather than on its syntactic description. A property is \emph{non-trivial} if it holds for some but not all computable functions. Rice's Theorem states that for any such property $\mathcal{P}$, the index set $I_{\mathcal{P}} = \{ \langle M \rangle \mid L(M) \text{ has property } \mathcal{P} \}$ is undecidable; the reduction reaches the property or its complement according to the empty-language case. The chapter also discussed the Rice--Shapiro Theorem, whose precise formulation uses effectively open (compact) semantic properties witnessed by finite positive information. The arithmetical hierarchy classification of index sets was explored: for example, the index set of total computable functions is $\Pi^0_2$-complete, and the index set of cofinite languages is $\Sigma^0_3$-complete. The chapter examined the practical implications for static analysis and program verification, noting that Rice's Theorem necessitates the use of sound but incomplete approximations (abstract interpretation, type systems, model checking). The distinction between syntactic and semantic properties was emphasized as a fundamental axis in program analysis.
 
 \section*{Key Takeaways}
 \begin{itemize}

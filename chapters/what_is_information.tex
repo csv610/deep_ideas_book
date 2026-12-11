@@ -96,7 +96,7 @@ This leap had three revolutionary components:
 \[
 H(X) = -\sum_x p(x) \log p(x)
 \]
-This is the \emph{expected} number of bits needed to encode $X$. It is the unique measure satisfying: continuity (small changes in $p$ produce small changes in $H$), monotonicity (more outcomes $\to$ more entropy), and additivity (independent variables add).
+This is the entropy functional that governs the optimal asymptotic average length of lossless codes for an i.i.d. source: rates approach $H(X)$ bits per symbol, subject to the code model and vanishing-error/asymptotic qualifications. It is characterized, up to a constant factor set by the logarithm base, by continuity, symmetry, and the grouping (recursivity) property.
 
 Shannon derived this uniqueness property in Appendix 2 of his 1948 paper. He showed that any function satisfying: (1) $H(p_1,\dots,p_n)$ is continuous in the $p_i$, (2) $H(1/n,\dots,1/n)$ increases with $n$, (3) $H(p_1,\dots,p_n) = H(p_1+\dots+p_k, p_{k+1}+\dots+p_n) + (p_1+\dots+p_k)H(\frac{p_1}{p_1+\dots+p_k},\dots) + \dots$ must have the form $-K\sum p_i\log p_i$. The constant $K$ determines the unit — for $K=1$ with $\log_2$, we get bits.
 
@@ -107,7 +107,7 @@ C = \max_{p(x)} I(X;Y) = \max_{p(x)} [H(Y) - H(Y|X)]
 \textbf{Below $C$:} arbitrarily reliable communication is possible (with coding). \textbf{Above $C$:} impossible. This is the \emph{Channel Coding Theorem} — the central result of information theory.
 \end{enumerate}
 
-Engineers expected a tradeoff curve: more power $\to$ less errors, more bandwidth $\to$ more rate. Shannon proved there is a \emph{cliff}: a sharp threshold $C$. Below it, error $\to$ 0 exponentially with block length. Above it, error $\to$ 1. No gradual degradation. This was the first ``phase transition'' in engineering.
+Engineers expected a tradeoff curve: more power $\to$ fewer errors, more bandwidth $\to$ more rate. Shannon proved there is a sharp threshold $C$ for the standard memoryless-channel model. Below it, suitable codes can make error tend to zero under standard asymptotic hypotheses; above it, the strong converse says error tends to one for rates bounded away from capacity. Finite-blocklength systems still show a gradual reliability tradeoff.
 
 In 1928, Ralph Hartley had already proposed that information is $\log s^n = n\log s$ for $s$ symbols transmitted $n$ times. But Hartley assumed all symbols were equally likely — he had no notion of noise, no probability, and no way to handle unequal probabilities. Shannon generalized Hartley's formula by replacing the count of symbols with their probability: $H = -\sum p_i \log p_i$. This one change — from counting to expectation — unlocked everything.
 
@@ -121,11 +121,11 @@ In 1928, Ralph Hartley had already proposed that information is $\log s^n = n\lo
 \label{sec:information:entropy}
 
 \begin{definition}[Entropy]
-For a discrete random variable $X \sim p(x)$:
+For a discrete random variable $X \sim p(x)$ on a finite alphabet (or whenever the sum is finite):
 \[
 H(X) = -\sum_{x \in \mathcal{X}} p(x) \log_2 p(x) \quad \text{(units: bits)}
 \]
-For continuous $X$ with density $f(x)$: differential entropy $h(X) = -\int f(x) \log f(x) dx$.
+For continuous $X$ with density $f(x)$: differential entropy $h(X) = -\int f(x) \log_2 f(x)\,dx$ when the integral is well-defined.
 \end{definition}
 
 The logarithm base determines the unit: base 2 gives bits, base $e$ gives nats, base 10 gives dits (decimal digits). In almost all theoretical work, we use bits.
@@ -145,7 +145,7 @@ This function — the \emph{binary entropy function} — is symmetric about $p=1
 \item $H(X) \le \log |\mathcal{X}|$, with equality iff $X$ is uniform.
 \item $H(X,Y) = H(X) + H(Y|X) = H(Y) + H(X|Y)$ (chain rule).
 \item $H(X|Y) \le H(X)$, equality iff $X \perp Y$.
-\item $H(f(X)) \le H(X)$ for any function $f$ (processing reduces entropy).
+\item For a discrete random variable $X$ and deterministic function $f$, $H(f(X)) \le H(X)$ (processing cannot increase discrete entropy).
 \end{enumerate}
 \end{theorem}
 
@@ -200,7 +200,7 @@ where $D(p\|q) = \sum p\log(p/q)$ is the Kullback--Leibler divergence. Equality 
 The AEP is the information-theoretic analog of the law of large numbers. It states that for i.i.d.\ sequences, the log-probability of a sequence converges to the entropy.
 
 \begin{theorem}[Asymptotic Equipartition Property]
-Let $X_1,X_2,\dots,X_n$ be i.i.d.\ $\sim p(x)$. Then:
+Let $X_1,X_2,\dots,X_n$ be i.i.d.\ on a finite alphabet with law $p(x)$. Interpret the logarithm only on the support of $p$ (zero-probability symbols never occur). Then:
 \[
 -\frac{1}{n}\log p(X_1,\dots,X_n) \xrightarrow{p} H(X)
 \]
@@ -252,7 +252,7 @@ For a convex function $f$, $f(\mathbb{E}[X]) \le \mathbb{E}[f(X)]$. For a concav
 \end{theorem}
 
 \begin{proof}[Proof that Entropy Is Concave]
-The function $f(p) = -p\log p$ is concave in $p$ (its second derivative is $-1/(p\ln 2) < 0$). Entropy is the sum of concave functions, hence concave. This means mixing distributions reduces entropy: $H(\lambda p + (1-\lambda)q) \ge \lambda H(p) + (1-\lambda)H(q)$. Concavity of entropy is crucial for channel capacity — the maximum over $p(x)$ of $I(X;Y)$ is achieved at an extreme point of the input distribution simplex, and the capacity function is concave in the input distribution.
+The function $f(p) = -p\log p$ is concave in $p$ (its second derivative is $-1/(p\ln 2) < 0$). Entropy is the sum of concave functions, hence concave. This means mixing distributions does not reduce entropy: $H(\lambda p + (1-\lambda)q) \ge \lambda H(p) + (1-\lambda)H(q)$. Concavity is crucial for channel capacity; the capacity maximizer need not be an extreme point, and symmetry often makes the uniform distribution optimal.
 \end{proof}
 
 \begin{theorem}[Log-Sum Inequality]
@@ -290,7 +290,7 @@ For a stationary ergodic source $\{X_n\}$:
 where $H(\mathcal{X})$ is the entropy rate of the source.
 \end{theorem}
 
-This extends the AEP far beyond i.i.d.\ sources to Markov chains, hidden Markov models, and any stationary ergodic process. It justifies the typical set approach for all realistic sources.
+This extends the AEP far beyond i.i.d.\ sources to stationary ergodic processes, including finite-state Markov sources under the usual hypotheses. It supports typical-set reasoning for such sources, but not automatically for every practical or non-ergodic source.
 
 The typical set has three key implications:
 \begin{enumerate}
@@ -318,7 +318,7 @@ I(X;Y,Z) = I(X;Y) + I(X;Z|Y) = I(X;Z) + I(X;Y|Z).
 Since $X \to Y \to Z$, we have $I(X;Z|Y)=0$ (conditioned on $Y$, $Z$ is independent of $X$). And $I(X;Y|Z) \ge 0$. Therefore $I(X;Y) = I(X;Z) + I(X;Y|Z) \ge I(X;Z)$.
 \end{proof}
 
-The data processing inequality is one of the most important results in information theory. It says: no amount of clever processing can increase the information about $X$ beyond what $Y$ provides. Processing can only destroy information, never create it. This has profound implications for statistics (you cannot extract more information from data than the data contains), machine learning (the information bottleneck), and cryptography (ciphertext cannot contain more information about the plaintext than the key).
+The data processing inequality is one of the most important results in information theory. It says: no amount of processing of an observation $Y$ can increase the information that observation carries about $X$. Processing can discard information, but the comparison must use the same Markov chain and observation; it does not say that ciphertext leakage is bounded by the mutual information in a secret key. Cryptographic claims such as perfect secrecy require their own joint-distribution and key-independence hypotheses.
 
 \subsection{Joint Typicality}
 \label{sec:information:jointtypicality}
@@ -354,31 +354,32 @@ The third property is crucial: the probability that two independent sequences ar
 \subsection{Differential Entropy}
 \label{sec:information:differential}
 
-For continuous random variables, the discrete entropy formula diverges (as the bin width goes to zero), but the differential entropy provides a useful analog.
+For continuous random variables, the discrete entropy formula depends on the quantization resolution (and diverges as the bin width goes to zero), but differential entropy provides a useful, unit-dependent analogue.
 
 \begin{definition}[Differential Entropy]
 For a continuous random variable $X$ with density $f(x)$:
 \[
-h(X) = -\int_{-\infty}^{\infty} f(x) \log f(x) \, dx.
+h(X) = -\int_{-\infty}^{\infty} f(x) \log_2 f(x) \, dx.
 \]
 \end{definition}
 
 \begin{theorem}[Properties of Differential Entropy]
+For random variables and densities for which the displayed quantities are finite, and for $a\ne0$:
 \begin{enumerate}
 \item $h(X)$ can be negative (unlike discrete entropy). For example, a uniform distribution on $[0,1]$ has $h(X)=0$; on $[0,a]$ it has $h(X)=\log a$.
 \item $h(X+c) = h(X)$ (translation invariance).
-\item $h(aX) = h(X) + \log|a|$ (scaling property).
-\item For Gaussian $X \sim \mathcal{N}(\mu,\sigma^2)$: $h(X) = \frac{1}{2}\log(2\pi e \sigma^2)$.
-\item The Gaussian maximizes differential entropy for a given variance: $h(X) \le \frac{1}{2}\log(2\pi e \sigma^2)$.
+\item $h(aX) = h(X) + \log_2|a|$ (scaling property).
+\item For Gaussian $X \sim \mathcal{N}(\mu,\sigma^2)$ with $\sigma^2>0$: $h(X) = \frac{1}{2}\log_2(2\pi e \sigma^2)$.
+\item The Gaussian maximizes differential entropy for a given variance: $h(X) \le \frac{1}{2}\log_2(2\pi e \sigma^2)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}[Gaussian Maximizes Entropy]
 Let $g(x)$ be Gaussian density $\mathcal{N}(\mu,\sigma^2)$ and $f(x)$ any density with variance $\sigma^2$. Then:
 \[
-0 \le D(f\|g) = \int f \log \frac{f}{g} = -h(f) - \int f \log g
+0 \le D(f\|g) = \int f \log_2 \frac{f}{g} = -h(f) - \int f \log_2 g
 \]
-Since $\log g(x) = -\frac{1}{2}\log(2\pi\sigma^2) - \frac{(x-\mu)^2}{2\sigma^2}$, we have $-\int f\log g = \frac{1}{2}\log(2\pi\sigma^2) + \frac{1}{2\sigma^2}\mathbb{E}_f[(X-\mu)^2] = \frac{1}{2}\log(2\pi\sigma^2) + \frac{1}{2}$. Therefore $h(f) \le \frac{1}{2}\log(2\pi e\sigma^2) = h(g)$.
+Since $\log_2 g(x) = -\frac{1}{2}\log_2(2\pi\sigma^2) - \frac{(x-\mu)^2}{2\sigma^2\ln 2}$, we have $-\int f\log_2 g = \frac{1}{2}\log_2(2\pi\sigma^2) + \frac{1}{2\ln 2}$. Therefore $h(f) \le \frac{1}{2}\log_2(2\pi e\sigma^2) = h(g)$.
 \end{proof}
 
 \subsection{Source Coding Theorem (Compression)}
@@ -406,22 +407,22 @@ $H(X)$ is the \emph{fundamental limit of lossless compression}.
 \end{theorem}
 
 \begin{proof}[Proof of Achievability]
-Fix $\epsilon > 0$. Let $A_\epsilon^{(n)}$ be the typical set. For $n$ large enough, $\Pr(A_\epsilon^{(n)}) > 1-\epsilon$ and $|A_\epsilon^{(n)}| \le 2^{n(H+\epsilon)}$.
+Fix a target $\epsilon > 0$. Choose a typicality parameter $\delta>0$ so small that $\delta(1+\log_2|\mathcal{X}|)<\epsilon/2$. Let $A_\delta^{(n)}$ be the typical set. For $n$ large enough, $\Pr(A_\delta^{(n)}) > 1-\delta$ and $|A_\delta^{(n)}| \le 2^{n(H+\delta)}$.
 
 Encoding scheme:
 \begin{enumerate}
-\item Enumerate the sequences in $A_\epsilon^{(n)}$ using $\lceil n(H+\epsilon)\rceil$ bits.
-\item Use a prefix (e.g., all 1's of length $\lceil n(H+\epsilon)\rceil+1$) followed by the raw $n\log|\mathcal{X}|$ bits for sequences outside $A_\epsilon^{(n)}$.
+\item Encode a typical sequence using a leading $0$ followed by its index in $A_\delta^{(n)}$, padded to $\lceil n(H+\delta)\rceil$ bits.
+\item Encode a non-typical sequence using a leading $1$ followed by a fixed-length raw representation of $\lceil n\log_2|\mathcal{X}|\rceil$ bits (with a standard finite-alphabet encoding).
 \end{enumerate}
 
 Expected length per symbol:
 \[
-\frac{1}{n}\mathbb{E}[\ell] \le \frac{1}{n}\left[(1-\epsilon)n(H+\epsilon) + \epsilon(n\log|\mathcal{X}| + n(H+\epsilon)+1)\right]
+\frac{1}{n}\mathbb{E}[\ell] \le \frac{1}{n}\left[(1-\delta)(1+n(H+\delta)) + \delta(1+\lceil n\log_2|\mathcal{X}|\rceil)\right]
 \]
 \[
-= H + \epsilon + \epsilon\log|\mathcal{X}| + \frac{\epsilon}{n}(H+\epsilon) + \frac{1}{n}
+\le H+\delta(1+\log_2|\mathcal{X}|)+\frac{1}{n}
 \]
-which approaches $H + \epsilon'$ for some $\epsilon' \to 0$ as $\epsilon \to 0$ and $n \to \infty$.
+which is below $H+\epsilon$ for sufficiently large $n$ by the choice of $\delta$.
 \end{proof}
 
 \begin{proof}[Proof of Converse]
@@ -429,11 +430,14 @@ Any uniquely decodable code must satisfy the Kraft inequality. By the Gibbs ineq
 \[
 L^* \ge -\sum_x p(x)\log p(x) = H(X).
 \]
-Specifically, for any prefix code with lengths $\ell_x$, let $r_x = 2^{-\ell_x}/\sum 2^{-\ell_x}$. Then:
+Specifically, for any prefix code with lengths $\ell_x$, let
+$s=\sum_x2^{-\ell_x}\le 1$ and $r_x=2^{-\ell_x}/s$. Then:
 \[
-\mathbb{E}[\ell] - H(X) = \sum_x p(x)\log\frac{p(x)}{2^{-\ell_x}} \ge 0
+\mathbb{E}[\ell] - H(X)
+=D(p\|r)-\log s \ge 0.
 \]
-by the non-negativity of KL divergence. Equality requires $p(x) = 2^{-\ell_x}$, i.e., the optimal code assigns lengths $\ell_x = -\log p(x)$ — which is only achievable when these are integers.
+Here both terms on the right are non-negative. Equality requires
+$s=1$ and $p(x)=2^{-\ell_x}$, i.e., the ideal lengths must be integers.
 \end{proof}
 
 The Huffman coding algorithm achieves the optimal prefix code for any finite distribution, with expected length satisfying $H(X) \le L_{\text{Huffman}} < H(X) + 1$. By coding blocks of $n$ symbols, the overhead per symbol approaches $1/n$, giving the source coding theorem.
@@ -452,14 +456,16 @@ C = \max_{p(x)} I(X;Y)
 \end{definition}
 
 \begin{theorem}[Shannon's Channel Coding Theorem (1948)]
-For a DMC with capacity $C$:
+For a fixed finite-alphabet DMC with capacity $C$, and a sequence of block codes under the usual average-error criterion:
 \begin{enumerate}
 \item \textbf{Achievability:} For any $R < C$ and $\epsilon > 0$, there exists a block code of rate $R$ with error probability $< \epsilon$ for sufficiently large block length $n$.
-\item \textbf{Converse:} For any code with rate $R > C$, the error probability is bounded away from 0 (in fact $\to 1$ as $n \to \infty$).
+\item \textbf{Converse:} For any fixed rate $R > C$ (equivalently, rates bounded away from $C$), the error probability tends to $1$ as $n \to \infty$ under the strong converse. The exact statement depends on the error criterion and channel model.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Detailed Achievability Proof (Random Coding)]
+\textbf{Achievability sketch:} The random-coding argument generates codewords independently from $p^*(x^n)$ and uses joint-typicality decoding. The transmitted codeword is jointly typical with the channel output with probability tending to one, while each of the other $2^{nR}-1$ codewords is independently jointly typical with probability at most $2^{-n(I(X;Y)-o(1))}$. Since $R<C=I_{p^*}(X;Y)$, the union bound makes the average error tend to zero; hence at least one deterministic codebook has the claimed performance. The remaining calculation gives the converse.
+
+\begin{proof}[Achievability via random coding]
 Let $p^*(x)$ be the distribution that achieves the capacity $C = I(X;Y)$. Fix $R < C$ and $\epsilon > 0$.
 
 \textbf{Random codebook generation:} Generate $M = 2^{nR}$ codewords, each independently according to $p^*(x^n) = \prod_{i=1}^n p^*(x_i)$. Label them $\mathbf{X}(1), \dots, \mathbf{X}(M)$. Reveal the codebook to both encoder and decoder.
@@ -489,7 +495,7 @@ If $R < C$, choose $\epsilon < (C-R)/3$ so that $C-R-3\epsilon > 0$. Then $\Pr(\
 Since the expected error probability over random codebooks goes to zero, there must exist at least one deterministic codebook with error probability $< \epsilon$ for sufficiently large $n$.
 \end{proof}
 
-\begin{proof}[Converse Proof (Fano's Inequality)]
+\begin{proof}[Converse via Fano's inequality]
 Let $W$ be uniformly distributed over $\{1,\dots,2^{nR}\}$, sent over $n$ uses of the DMC. Let $\hat{W}$ be the decoder's estimate. Define $P_e = \Pr(W \neq \hat{W})$.
 
 By Fano's inequality (proved below):
@@ -582,7 +588,7 @@ The capacity is $C = 1 - \epsilon$. Each bit is either received perfectly (with 
 \label{sec:information:continuous}
 
 \begin{theorem}[Bandlimited AWGN Channel Capacity]
-Channel: $Y = X + Z$, $Z \sim \mathcal{N}(0, N_0/2)$, bandwidth $W$, power constraint $\mathbb{E}[X^2] \le P$.
+Channel: $Y = X + Z$, with two-sided noise PSD $N_0/2$, bandwidth $W$, and total average signal power $P$.
 \[
 C = W \log_2 \left( 1 + \frac{P}{N_0 W} \right) \quad \text{bits/second}
 \]
@@ -591,20 +597,20 @@ C = W \log_2 \left( 1 + \frac{P}{N_0 W} \right) \quad \text{bits/second}
 \begin{proof}[Derivation]
 By the Nyquist--Shannon sampling theorem, a signal of bandwidth $W$ can be represented by $2W$ samples per second. The channel becomes a set of $2W$ independent AWGN channels per second, each with noise variance $N_0/2$.
 
-For a single AWGN channel use with input $X$, output $Y = X+Z$, $Z \sim \mathcal{N}(0,\sigma^2)$ and power constraint $\mathbb{E}[X^2] \le P$:
+For one real degree of freedom with input $X$, output $Y=X+Z$, and noise variance $\sigma^2=N_0/2$, the signal power per degree of freedom is $P/(2W)$:
 \[
-C_{\text{single}} = \max_{p(x):\mathbb{E}[X^2]\le P} I(X;Y).
+C_{\text{single}} = \max_{p(x):\mathbb{E}[X^2]\le P/(2W)} I(X;Y).
 \]
 
 We compute $I(X;Y) = h(Y) - h(Y|X) = h(Y) - h(Z) = h(Y) - \frac{1}{2}\log(2\pi e \sigma^2)$.
-To maximize $h(Y)$, note that $Y = X+Z$ has variance $\text{Var}(Y) = \text{Var}(X) + \text{Var}(Z) \le P + \sigma^2$. Since the Gaussian maximizes entropy for a given variance, $h(Y) \le \frac{1}{2}\log(2\pi e (P+\sigma^2))$, achieved when $X$ is Gaussian. Therefore:
+To maximize $h(Y)$, note that $Y=X+Z$ has variance at most $P/(2W)+\sigma^2$. Since the Gaussian maximizes entropy for a given variance, $h(Y) \le \frac{1}{2}\log(2\pi e (P/(2W)+\sigma^2))$, achieved when $X$ is Gaussian. Therefore:
 \[
-C_{\text{single}} = \frac{1}{2}\log\left(1 + \frac{P}{\sigma^2}\right) \quad \text{bits per channel use}.
+C_{\text{single}} = \frac{1}{2}\log_2\left(1 + \frac{P/(2W)}{\sigma^2}\right) \quad \text{bits per real degree of freedom}.
 \]
 
 Substituting $\sigma^2 = N_0/2$ and multiplying by $2W$ samples/second:
 \[
-C = 2W \cdot \frac{1}{2} \log\left(1 + \frac{P}{N_0/2}\right) = W \log_2\left(1 + \frac{P}{N_0 W}\right).
+C = 2W \cdot \frac{1}{2} \log_2\left(1 + \frac{P/(2W)}{N_0/2}\right) = W \log_2\left(1 + \frac{P}{N_0 W}\right).
 \]
 \end{proof}
 
@@ -630,20 +636,20 @@ $R(D)$ is the minimum rate needed to achieve average distortion $\le D$.
 \end{definition}
 
 \begin{theorem}[Rate-Distortion Theorem (Shannon 1959)]
-For an i.i.d.\ source with distribution $p(x)$ and bounded distortion measure, $R(D)$ is the fundamental limit: for any $R > R(D)$, there exists a code with rate $R$ and distortion $\le D$; for $R < R(D)$, no code can achieve distortion $\le D$.
+For an i.i.d.\ source with distribution $p(x)$ and under the standard regularity assumptions on the source and distortion measure, $R(D)$ is the fundamental limit: for any $R > R(D)$, there exists a sequence of codes with rate approaching $R$ and average distortion at most $D$; for $R < R(D)$, no such asymptotic code sequence can achieve average distortion at most $D$.
 \end{theorem}
 
 \begin{example}[Gaussian Source, Squared Error]
 For $X \sim \mathcal{N}(0,\sigma^2)$ with squared error distortion $d(x,\hat{x}) = (x-\hat{x})^2$:
 \[
-R(D) = \frac{1}{2}\log_2\left(\frac{\sigma^2}{D}\right) \quad \text{for } 0 \le D \le \sigma^2,
+R(D) = \frac{1}{2}\log_2\left(\frac{\sigma^2}{D}\right) \quad \text{for } 0 < D < \sigma^2,
 \]
-and $R(D)=0$ for $D > \sigma^2$. This is the Shannon lower bound for continuous sources, achieved by Gaussian codebooks.
+and $R(D)=0$ for $D \ge \sigma^2$, with $R(0)=+\infty$ for exact reconstruction of a continuous Gaussian source. The formula is achieved by the Gaussian test channel; asymptotically good operational codes can approach it (for example, with suitable random or structured constructions), subject to the usual blocklength and distortion conventions.
 \end{example}
 
 Rate-distortion theory is the foundation of lossy compression: JPEG (image), MP3 (audio), H.264/HEVC (video), and deep learning-based compression all operate in the rate-distortion framework.
 
-Computing $R(D)$ or $C = \max_{p(x)} I(X;Y)$ requires solving a convex optimization problem. The Blahut--Arimoto algorithm (1972) provides an iterative method that is guaranteed to converge to the optimal solution. It alternates between updating the conditional distribution $p(y|x)$ and the marginal distribution $p(x)$, using the fact that the mutual information is convex in one argument and concave in the other. The algorithm is widely used in practice to compute channel capacities and rate-distortion functions numerically.
+Computing $R(D)$ or $C = \max_{p(x)} I(X;Y)$ can be formulated as a convex-analytic optimization problem. The Blahut--Arimoto algorithm (1972) provides an iterative method that converges to the optimum under its standard finite-alphabet assumptions. It alternates between distribution updates using the convexity and concavity properties of mutual information. The algorithm is widely used to compute channel capacities and rate-distortion functions numerically.
 
 \begin{example}[Reverse Water-Filling]
 For a Gaussian vector source $\mathbf{X} \sim \mathcal{N}(0,\Sigma)$ with squared error distortion, the optimal rate allocation follows a reverse water-filling rule: allocate bits to components proportional to $\max(0, \frac{1}{2}\log(\lambda_i/\theta))$, where $\lambda_i$ are the eigenvalues of $\Sigma$ and $\theta$ is chosen to satisfy the distortion constraint. Components with $\lambda_i < \theta$ receive zero bits (their contribution is below the noise floor). This is the information-theoretic justification for transform coding (DCT in JPEG, wavelet transforms in JPEG2000).
@@ -656,23 +662,23 @@ For a Gaussian vector source $\mathbf{X} \sim \mathcal{N}(0,\Sigma)$ with square
 \label{sec:information:consequences}
 
 \begin{enumerate}
-\item \textbf{Error-Correcting Codes (Chapter 6):} Shannon's theorem proved codes \emph{exist} but didn't construct them. The 50-year quest for practical codes (Hamming, Reed-Solomon, Turbo, LDPC, Polar) was driven by the promise of approaching $C$. Today, LDPC codes operate within 0.1 dB of the Shannon limit in 5G and satellite communications.
+\item \textbf{Error-Correcting Codes (Chapter 6):} Shannon's theorem proved codes \emph{exist} but didn't construct them. The 50-year quest for practical codes (Hamming, Reed-Solomon, Turbo, LDPC, Polar) was driven by the promise of approaching $C$. Modern LDPC deployments can operate close to the Shannon limit under specified channel, blocklength, decoder, and target-error assumptions; the exact gap is not universal.
 
-\item \textbf{Data Compression (ZIP, JPEG, MP3, H.264):} Source coding theorem $\to$ Huffman, Arithmetic, LZ77/78, DCT, perceptual coding. All practical compressors aim for $H(X)$. Modern compressors like ZSTD, Brotli, and WebP combine multiple techniques, achieving near-optimal compression for natural language and images.
+\item \textbf{Data Compression (ZIP, JPEG, MP3, H.264):} Source coding theorem $\to$ Huffman, arithmetic, LZ77/78, DCT, and perceptual coding. Practical compressors exploit assumptions about particular source distributions; they are not uniformly optimal, though modern tools such as ZSTD, Brotli, and WebP can perform well on their intended data.
 
-\item \textbf{Digital Communication (Modems, WiFi, 4G/5G, Satellite):} Every modern modem uses Shannon's framework: modulation + coding $\to$ spectral efficiency approaching $C$. The V.34 telephone modem (1994) operated within 1 dB of the Shannon limit for telephone lines. 5G NR uses adaptive modulation and coding (AMC) to track the instantaneous channel capacity.
+\item \textbf{Digital Communication (Modems, WiFi, 4G/5G, Satellite):} Modern modems use Shannon's framework: modulation and coding target spectral efficiencies constrained by channel capacity. Historical modem designs such as V.34 were engineered close to relevant telephone-line limits under specified channel and error-rate assumptions. 5G NR uses adaptive modulation and coding (AMC) to respond to changing channel conditions.
 
 \item \textbf{CDMA and Spread Spectrum:} Qualcomm's CDMA systems (IS-95, 3G) use spreading codes to share bandwidth — the information-theoretic insight that many users can share a channel if their codes are nearly orthogonal. This traces directly to Shannon's work on multiple-access channels.
 
 \item \textbf{OFDM and 4G/5G:} Orthogonal Frequency Division Multiplexing (OFDM) divides bandwidth into many narrow subcarriers, each approaching its own Shannon capacity. This is used in WiFi (802.11a/g/n/ac/ax), LTE, and 5G NR.
 
-\item \textbf{Cryptography:} Perfect secrecy (Shannon 1949): $I(M;C) = 0$ (ciphertext reveals nothing about message). Requires key entropy $\ge$ message entropy (one-time pad). Shannon's framework also underlies modern computational security: a cipher is secure if no polynomial-time adversary can distinguish the ciphertext distribution from uniform.
+\item \textbf{Cryptography:} Perfect secrecy (Shannon 1949) means $I(M;C) = 0$ (the ciphertext reveals no information about the message under the stated message and key distributions). For arbitrary messages, a one-time pad needs key material at least as long as the message and must not reuse it; entropy inequalities alone do not replace the full independence and support conditions. Shannon's framework also underlies modern computational security, whose exact indistinguishability game must be specified.
 
-\item \textbf{Statistical Inference / Machine Learning:} Minimum Description Length (MDL), Bayesian inference, variational inference — all use entropy/mutual information as optimization objectives. The Information Bottleneck method frames representation learning as a rate-distortion problem. The ELBO in variational autoencoders is a mutual information lower bound.
+\item \textbf{Statistical Inference / Machine Learning:} Minimum Description Length (MDL), Bayesian inference, and variational inference use entropy or mutual information in various objectives. The Information Bottleneck method resembles a rate-distortion tradeoff. The ELBO in a variational autoencoder is a lower bound on the log marginal likelihood; it can be related to mutual information under additional decompositions, but is not generally itself a mutual-information lower bound.
 
-\item \textbf{Biology:} DNA as information storage (Watson-Crick 1953, Shannon-inspired). Neural coding: how many bits does a spike train carry? The genetic code's 4-letter alphabet and redundancy (codons) can be analyzed with Shannon's tools. The human genome is approximately 750 MB of unique information.
+\item \textbf{Biology:} DNA as information storage (Watson--Crick 1953, analyzed using information-theoretic tools). Neural coding asks how many bits a spike train carries. The genetic code's four-letter alphabet and codon degeneracy can be analyzed with Shannon's tools. Any estimate of the genome's ``unique information'' depends on the reference, representation, and definition of uniqueness; it should not be identified with a single universal byte count.
 
-\item \textbf{Physics:} Black hole entropy (Bekenstein-Hawking 1973): $S = k A/4 \ell_P^2$. Information is physical (Landauer 1961: erasing 1 bit costs $kT \ln 2$ energy). The holographic principle posits that the information content of a volume of space is bounded by its surface area.
+\item \textbf{Physics:} Black hole entropy (Bekenstein--Hawking 1973) is $S = k_B A/(4\ell_P^2)$. Information is physical (Landauer 1961: ideally erasing one bit dissipates at least $k_B T \ln 2$ of heat in the standard thermodynamic setting). The holographic principle conjectures an area-based bound on the information associated with a region under appropriate gravitational assumptions.
 
 \item \textbf{Search Engines and Indexing:} Inverted index and TF-IDF weighting are built on information-theoretic principles. TF-IDF weighting uses entropy to measure term importance. Index compression (varint, delta encoding, PForDelta) directly applies Shannon's source coding theorem.
 
@@ -693,7 +699,7 @@ Moore's Law was about transistor count doubling every two years. But without Sha
 
 \item \textbf{Uncertainty Is Quantifiable:} Before Shannon, uncertainty was vague. After Shannon, uncertainty = entropy, measured in bits. This turned epistemology into a quantitative science. Questions like ``how much do we know about X?'' can be answered precisely.
 
-\item \textbf{Reliability Requires Redundancy:} The channel coding theorem says: to communicate reliably over noise, you \emph{must} add redundancy (coding). Perfect efficiency (rate = capacity) requires infinite block length. Engineering is the art of finite-block-length tradeoffs. This is deeply connected to the concept of error correction in evolution (DNA repair, immune system diversity).
+\item \textbf{Reliability Requires Redundancy:} The channel coding theorem says: to communicate reliably over a noisy channel, rates below capacity can be achieved with suitable coding and growing block length. Exact operation at the capacity boundary is an asymptotic limit, and zero-error capacity depends on the channel: some noisy channels have positive zero-error capacity while others do not. Engineering is the art of finite-blocklength tradeoffs. This is deeply connected to the concept of error correction in evolution (DNA repair, immune system diversity).
 
 \item \textbf{The Bit as Universal Currency:} Any message — text, image, sound, video, DNA, quantum state — can be measured in bits. The bit is the universal unit of information, independent of medium. This unification enabled the digital revolution. A JPEG image, an MP3 file, and a Word document are all ultimately sequences of bits — their differences are in the coding, not the medium.
 
@@ -711,13 +717,13 @@ Moore's Law was about transistor count doubling every two years. But without Sha
 \begin{itemize}
 \item \textbf{5G/6G Wireless:} Polar codes (5G control channel), LDPC (5G data), massive MIMO — all pushing spectral efficiency toward Shannon limit. 6G research targets terahertz frequencies and molecular communication, extending Shannon's framework to new physical regimes.
 
-\item \textbf{Data Centers / Cloud Storage:} Erasure coding (Reed-Solomon, LRC, XOR codes) for fault tolerance. Compression (ZSTD, Snappy, LZ4) for bandwidth/storage savings. Facebook's Warm Storage uses LRC codes to achieve storage efficiency within 1\% of the information-theoretic optimum.
+\item \textbf{Data Centers / Cloud Storage:} Erasure coding (Reed-Solomon, LRC, XOR codes) for fault tolerance, and compression (ZSTD, Snappy, LZ4) for bandwidth/storage savings. Production LRC deployments illustrate tradeoffs among redundancy, repair traffic, locality, and durability; their efficiency is workload- and fault-model-dependent rather than a universal fixed percentage from the information-theoretic optimum.
 
-\item \textbf{Deep Learning:} Information bottleneck (Tishby 2015): $I(X;T) - \beta I(T;Y)$ as training objective. Mutual information neural estimation (MINE). Variational autoencoders (ELBO = mutual information). The wide success of deep learning has prompted attempts to explain generalization, representation, and optimization through information-theoretic lenses.
+\item \textbf{Deep Learning:} Information bottleneck (Tishby 2015): $I(X;T) - \beta I(T;Y)$ as a conceptual objective. Mutual information neural estimation (MINE). Variational autoencoders optimize an ELBO, a likelihood lower bound that can be decomposed into information-theoretic terms but is not simply equal to mutual information. The wide success of deep learning has prompted attempts to explain generalization, representation, and optimization through information-theoretic lenses.
 
 \item \textbf{Federated Learning:} Communication-efficient training of models across distributed devices, minimizing the total bits exchanged. Techniques like gradient compression, quantization, and sparsification are direct applications of rate-distortion theory.
 
-\item \textbf{Quantum Information:} Von Neumann entropy $S(\rho) = -\mathrm{Tr}(\rho \log \rho)$. Quantum channel capacity, Holevo bound, quantum error correction (Shor 1995). Quantum Shannon theory. The quantum bit (qubit) carries up to 2 bits of classical information per qubit (Holevo's theorem: $\chi \le 1$ qubit carries at most 1 bit of classical information when measured).
+\item \textbf{Quantum Information:} Von Neumann entropy $S(\rho) = -\mathrm{Tr}(\rho \log \rho)$. Quantum channel capacity, the Holevo bound, and quantum error correction (Shor 1995) extend the theory. Without shared entanglement, the accessible classical information from a single qubit is bounded by one bit in the standard Holevo setting; with prior entanglement, superdense coding can transmit up to two classical bits per transmitted qubit, using an additional shared resource.
 
 \item \textbf{Blockchain:} Proof-of-work as ``burning bits'' (energy $\to$ entropy). Information-theoretic security in MPC, secret sharing (Shamir 1979), and verifiable random functions (VRFs).
 
@@ -725,7 +731,7 @@ Moore's Law was about transistor count doubling every two years. But without Sha
 
 \item \textbf{Bioinformatics:} Sequence alignment, motif discovery, phylogenetic trees — all use information-theoretic scores (e.g., position-weight matrices, information content of binding sites). The ``conservation'' of a DNA or protein position is measured by its entropy across species.
 
-\item \textbf{Privacy and Anonymization:} Differential privacy (Dwork 2006) uses information-theoretic ideas — the privacy loss $\epsilon$ bounds the information leakage about an individual. $k$-anonymity, l-diversity, and other privacy models can be understood in terms of mutual information between database and query output.
+\item \textbf{Privacy and Anonymization:} Differential privacy (Dwork 2006) uses a likelihood-ratio privacy-loss bound: neighboring datasets induce output distributions whose probabilities differ by at most a multiplicative factor controlled by $\epsilon$ (and any $\delta$ term). This is not by itself a universal mutual-information bound; leakage also depends on the prior and query mechanism. $k$-anonymity, l-diversity, and related models can be compared with information-theoretic notions, but are not equivalent to differential privacy.
 
 \item \textbf{Semantic Communication:} Recent work (2020s) revisits Shannon's decision to discard meaning, asking whether task-aware compression can go beyond Shannon limits by exploiting the \emph{meaning} of messages for a specific task. This ``semantic communication'' framework integrates information theory with deep learning and natural language understanding.
 
@@ -737,7 +743,7 @@ Moore's Law was about transistor count doubling every two years. But without Sha
 \item Chapter 6 (Error Correction): The direct consequence of Channel Coding Theorem.
 \item Chapter 7 (Kolmogorov): Algorithmic entropy vs. Shannon entropy.
 \item Chapter 10 (Cryptography): Perfect secrecy = zero mutual information.
-\item Chapter 11 (Zero Knowledge): Proving knowledge without revealing information (mutual information with verifier = 0).
+\item Chapter 11 (Zero Knowledge): Proving knowledge without revealing the witness under a simulation-based definition; this is stronger and more precise than simply asserting that a transcript has zero mutual information with the verifier.
 \item Quantum Computing: Von Neumann entropy, quantum channel capacity.
 \end{itemize}
 
@@ -747,7 +753,7 @@ Moore's Law was about transistor count doubling every two years. But without Sha
 \section{Summary}
 \label{sec:information:summary}
 
-This chapter developed Shannon's mathematical theory of information, establishing the quantitative foundations for communication and data compression. The chapter defined Shannon entropy $H(X) = -\sum_x p(x) \log p(x)$ as the fundamental measure of uncertainty in a random variable, and proved its key properties: non-negativity, concavity, and the chain rule $H(X,Y) = H(X) + H(Y|X)$. Mutual information $I(X;Y) = H(X) - H(X|Y)$ was introduced as a measure of statistical dependence, and the data processing inequality was established: for any Markov chain $X \to Y \to Z$, $I(X;Y) \geq I(X;Z)$. The source coding theorem was proven, showing that the minimum average code length per symbol for lossless compression equals the entropy $H(X)$, with Huffman coding achieving within one bit of optimality. The channel coding theorem established that reliable communication at any rate $R < C$ is possible over a discrete memoryless channel, where $C = \max_{p(x)} I(X;Y)$ is the channel capacity. The proof employed the random coding argument, showing that the average error probability over an ensemble of random codes decays exponentially with block length. Fano's inequality was derived as a key tool in the converse proof. The chapter also discussed the Shannon--Hartley theorem for bandlimited AWGN channels, rate--distortion theory for lossy compression, and the asymptotic equipartition property (AEP) characterizing the typical set.
+This chapter developed Shannon's mathematical theory of information, establishing the quantitative foundations for communication and data compression. The chapter defined Shannon entropy $H(X) = -\sum_x p(x) \log p(x)$ as the fundamental measure of uncertainty in a random variable, and proved its key properties: non-negativity, concavity, and the chain rule $H(X,Y) = H(X) + H(Y|X)$. Mutual information $I(X;Y) = H(X) - H(X|Y)$ was introduced as a measure of statistical dependence, and the data processing inequality was established: for any Markov chain $X \to Y \to Z$, $I(X;Y) \geq I(X;Z)$. The source coding theorem was proven, showing that the optimal asymptotic average code length per symbol for lossless compression approaches the entropy $H(X)$, with Huffman coding achieving within one bit for a known finite distribution. The channel coding theorem established that reliable communication at any rate $R < C$ is possible over a discrete memoryless channel, where $C = \max_{p(x)} I(X;Y)$ is the channel capacity. The proof employed the random coding argument, showing that the average error probability over an ensemble of random codes decays exponentially with block length. Fano's inequality was derived as a key tool in the converse proof. The chapter also discussed the Shannon--Hartley theorem for bandlimited AWGN channels, rate--distortion theory for lossy compression, and the asymptotic equipartition property (AEP) characterizing the typical set.
 
 \section*{Key Takeaways}
 \begin{itemize}
@@ -795,7 +801,7 @@ Prove the data processing inequality: if $X \to Y \to Z$ is a Markov chain, then
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-Show that for any random variable $X$, the entropy satisfies $H(X) = \lim_{n\to\infty} \frac{1}{n} \log |A_\epsilon^{(n)}|$, where $A_\epsilon^{(n)}$ is the typical set. Interpret this as the ``growth rate'' of the number of typical sequences.
+Show the typical-set bounds for an i.i.d. random variable $X$: for every fixed sufficiently small $\epsilon>0$, the typical-set size is eventually between $2^{n(H(X)-\epsilon)}$ and $2^{n(H(X)+\epsilon)}$, and hence $\lim_{\epsilon\to0}\lim_{n\to\infty}n^{-1}\log|A_\epsilon^{(n)}|=H(X)$ under the standard typical-set definition. Interpret this as the growth rate of the number of typical sequences.
 \end{exercise}
 
 \begin{exercise}[Intermediate]
@@ -827,7 +833,7 @@ Derive the channel capacity for a $q$-ary symmetric channel (input/output alphab
 \end{exercise}
 
 \begin{exercise}[Computational]
-Implement Huffman coding and Arithmetic coding. Compress a text file (e.g., Project Gutenberg book). Compare achieved rate to empirical entropy. \url{https://github.com/...}
+Implement Huffman coding and arithmetic coding. Compress a text file (e.g., a public-domain Project Gutenberg work) and compare the achieved rate with its empirical entropy. Use the current documentation for any implementation library you select.
 \end{exercise}
 
 \begin{exercise}[Computational]
@@ -862,15 +868,15 @@ Download a large text file (e.g., a Wikipedia dump or Project Gutenberg book). C
 1943 & Shannon meets Turing at Bell Labs (cryptography) \\ \hline
 1948 & Shannon: ``A Mathematical Theory of Communication'' (two parts) \\ \hline
 1949 & Shannon: ``Communication Theory of Secrecy Systems'' (perfect secrecy) \\ \hline
-1950 & Hamming: First error-correcting codes (Hamming codes) \\ \hline
+1950 & Hamming: Hamming codes and practical single-error correction \\ \hline
 1959 & Shannon: ``Coding Theorems for a Discrete Source with a Fidelity Criterion'' (rate-distortion) \\ \hline
 1960 & Reed-Solomon codes \\ \hline
 1961 & Landauer: ``Irreversibility and Heat Generation in Computing'' \\ \hline
-1973 & Bekenstein-Hawking: Black hole entropy $S = A/4$ \\ \hline
+1973--74 & Bekenstein and Hawking: black-hole entropy and radiation, with $S = A/4$ in natural units \\ \hline
 1993 & Berrou, Glavieux, Thitimajshima: Turbo codes (near-capacity) \\ \hline
 1999 & Tishby: Information Bottleneck \\ \hline
 2001 & Claude Shannon dies at age 84 \\ \hline
-2009 & Arıkan: Polar codes (first provably capacity-achieving for symmetric channels) \\ \hline
+2009 & Arıkan: Polar codes (explicit asymptotic capacity theorem for important symmetric channels) \\ \hline
 2015 & Deep learning meets information theory (Information Bottleneck for DNNs) \\ \hline
 2016 & DeepMind's AlphaGo uses Monte Carlo tree search and neural networks — a ``Shannon-style'' search (Shannon wrote an early chess program paper in 1950) \\ \hline
 \end{tabularx}

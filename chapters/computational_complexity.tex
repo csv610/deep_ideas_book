@@ -87,7 +87,7 @@ Hartmanis-Stearns used \emph{multitape Turing machines} as the cost model. The \
 
 \emph{Polynomial time} ($n^{O(1)}$) is the correct mathematical formalization of ``tractable,'' ``feasible,'' ``efficiently computable.''
 
-This is not obvious: why not $n \log n$? Why not $2^{\sqrt{n}}$? Why not $n^{100}$? The answer: \textbf{polynomials are closed under composition}. If subroutine A runs in $p(n)$ and calls subroutine B running in $q(n)$, the total is $p(q(n))$ — still polynomial. This \emph{modularity} makes polynomial time the only complexity class that supports abstraction and composition — the essence of engineering.
+This is not obvious: why not $n \log n$? Why not $2^{\sqrt{n}}$? Why not $n^{100}$? One important reason is that \textbf{polynomials are closed under composition}. If subroutine A runs in $p(n)$ and calls subroutine B running in $q(n)$, the total is $p(q(n))$ — still polynomial. This closure gives polynomial time a particularly useful form of modularity; it is a robustness and modeling choice, not a theorem that no other class supports composition.
 
 The second leap (Cook 1971, Levin 1973, Karp 1972):
 
@@ -109,7 +109,7 @@ Consider three algorithms for a problem:
 \text{Alg 2:} &\quad 2^{\sqrt{n}} \text{ steps} \\
 \text{Alg 3:} &\quad 2^n \text{ steps}
 \end{align*}
-At $n = 10^6$, Alg 1 takes $10^{18}$ steps ($\approx 30$ years at 1 GHz). Alg 2 takes $2^{1000} \approx 10^{301}$ steps — physically impossible. But Alg 1 can be combined with other poly-time subroutines and remain polynomial; Alg 2 cannot. The boundary is not about absolute speed but about \emph{composability}: polynomial time is the only class closed under polynomial reductions.
+At $n = 10^6$, Alg 1 takes $10^{18}$ steps ($\approx 30$ years at 1 GHz). Alg 2 takes $2^{1000} \approx 10^{301}$ steps — physically impossible. But Alg 1 can be combined with other poly-time subroutines and remain polynomial; Alg 2 cannot. The boundary is not about absolute speed but about a useful combination of asymptotic growth, closure under composition, and machine-model robustness.
 \end{example}
 
 \begin{example}[A Concrete Reduction: Independent Set $\le_p$ Vertex Cover]
@@ -165,27 +165,30 @@ The Polynomial Hierarchy $\mathsf{PH} = \bigcup_{i \ge 0} \Sigma_i^{\mathsf{P}}$
 The hierarchy theorems were the first — and remain among the only — unconditional separations of complexity classes. They use \emph{diagonalization}, a technique inherited from computability theory (Chapter 2).
 
 \begin{theorem}[Time Hierarchy Theorem (Hartmanis-Stearns 1965)]
-If $t_1(n) \log t_1(n) = o(t_2(n))$, then $\mathsf{DTIME}(t_1(n)) \subsetneq \mathsf{DTIME}(t_2(n))$.
+For time-constructible functions $t_1,t_2$ with $t_1(n) \ge n$ and $t_1(n)\log t_1(n)=o(t_2(n))$, $\mathsf{DTIME}(t_1(n)) \subsetneq \mathsf{DTIME}(t_2(n))$.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}[Proof sketch]
 We construct a Turing machine $D$ that decides a language $L(D)$ in $\mathsf{DTIME}(t_2)$ but not in $\mathsf{DTIME}(t_1)$. 
 
 $D$ operates as follows on input $x$ of length $n = |x|$:
 \begin{enumerate}
 \item Interpret $x$ as $\langle M \rangle 10^k$ where $M$ is a TM description (if $x$ is not of this form, reject). Let $m$ be the length of $\langle M \rangle$.
 \item Compute $t_2(n)$. Initialize a counter to $t_2(n)$.
-\item Simulate $M$ on input $\langle M \rangle$ while decrementing the counter. If the counter reaches 0 before $M$ halts, reject.
+\item Simulate $M$ on the same input $x$ while decrementing the counter. If the counter reaches 0 before $M$ halts, reject.
 \item If $M$ halts and accepts, \emph{reject}; if $M$ halts and rejects, \emph{accept}.
 \end{enumerate}
 
-\textbf{Correctness:} $D$ always halts within $O(t_2(n))$ steps because the counter enforces the bound. If $M$ runs in $t_1(n)$ time, then for sufficiently large $n$ (where $t_2(n) > t_1(m) \log t_1(m)$), the simulation completes, and $D$ flips $M$'s answer. Thus $L(D) \neq L(M)$ for any $M$ running in $t_1$ time. Therefore $L(D) \notin \mathsf{DTIME}(t_1)$.
+\textbf{Correctness:} $D$ always halts within $O(t_2(n))$ steps because the counter enforces the bound. If $M$ runs in $t_1(n)$ time, then for sufficiently large encoded inputs $x$ the simulation completes, and $D$ flips $M$'s answer on that same input $x$. Thus $L(D) \neq L(M)$ for any $M$ running in $t_1$ time. Therefore $L(D) \notin \mathsf{DTIME}(t_1)$.
 
-\textbf{Time analysis:} Simulating $M$ for $t$ steps on a multitape TM takes $O(t \log t)$ steps (due to the overhead of simulating $M$'s tape layout and state transitions). Since $t_1(n) \log t_1(n) = o(t_2(n))$, for large $n$ we have $t_1(m) \log t_1(m) \le t_2(n)$, and $D$ runs in $O(t_2(n))$ time overall. So $L(D) \in \mathsf{DTIME}(t_2)$.
+\textbf{Time analysis:} Simulating $M$ for $t$ steps on a multitape TM takes $O(t \log t)$ steps (due to the overhead of simulating $M$'s tape layout and state transitions). Since $t_1(n) \log t_1(n) = o(t_2(n))$, for large $n$ we have $t_1(n) \log t_1(n) \le t_2(n)$, and $D$ runs in $O(t_2(n))$ time overall. So $L(D) \in \mathsf{DTIME}(t_2)$.
+The standard diagonal construction also requires a fixed effective encoding of machines and a time-constructible bound so that the counter can be implemented within the stated budget; those routine coding details are suppressed here.
 \end{proof}
 
 \begin{corollary}
-$\mathsf{P} \subsetneq \mathsf{EXP}$. (Take $t_1 = n^k$, $t_2 = 2^n$.)
+$\mathsf{P} \subsetneq \mathsf{EXP}$. Apply the time hierarchy theorem with
+$t_1(n)=n^{\log n}$ and $t_2(n)=2^n$: every polynomial is eventually
+bounded by $t_1$, while $t_1(n)\log t_1(n)=o(2^n)$.
 \end{corollary}
 
 \begin{corollary}
@@ -193,21 +196,25 @@ $\mathsf{DTIME}(n) \subsetneq \mathsf{DTIME}(n^2) \subsetneq \mathsf{DTIME}(n^3)
 \end{corollary}
 
 \begin{theorem}[Space Hierarchy Theorem]
-If $s_1(n) = o(s_2(n))$, then $\mathsf{DSPACE}(s_1(n)) \subsetneq \mathsf{DSPACE}(s_2(n))$.
+For space-constructible functions $s_1,s_2$ with $s_1(n) \ge \log n$ and $s_1(n)=o(s_2(n))$, $\mathsf{DSPACE}(s_1(n)) \subsetneq \mathsf{DSPACE}(s_2(n))$.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}[Proof sketch]
 The construction is similar to the time hierarchy, but space is easier: we do not need the $\log$ factor. Construct a machine $D$ that on input $x = \langle M \rangle 10^k$:
 \begin{enumerate}
-\item Simulates $M$ on $\langle M \rangle$, keeping a counter of space used.
+\item Simulates $M$ on the same input $x$, keeping a counter of space used.
 \item If the simulation would exceed $s_2(n)$ space, reject.
 \item If $M$ halts, flip the answer.
+\item If the simulation has made more than the number of configurations possible within the $s_2(n)$-space bound without halting, reject. A repeated configuration would otherwise make the simulation loop forever; the configuration counter needs only $O(s_2(n))$ bits because the number of configurations is $2^{O(s_2(n))}$.
 \end{enumerate}
-The simulation overhead for space is a constant factor ($M$'s tape alphabet may need encoding). Since $s_1 = o(s_2)$, for large enough $n$ the simulation fits within $s_2(n)$. Thus $L(D) \in \mathsf{DSPACE}(s_2)$ but $L(D) \notin \mathsf{DSPACE}(s_1)$.
+The simulation overhead for space is a constant factor ($M$'s tape alphabet may need encoding). Since $s_1 = o(s_2)$, for large enough $n$ the simulation of any machine using $s_1(n)$ space fits within $s_2(n)$. Thus $D$ always halts and $L(D) \in \mathsf{DSPACE}(s_2)$; on the padded encodings of any decider using $s_1$ space, it flips the answer, so $L(D) \notin \mathsf{DSPACE}(s_1)$.
+The usual construction uses a fixed machine encoding and a space-constructible bound; these details ensure that the counter and simulation overhead fit within $O(s_2(n))$ space.
 \end{proof}
 
 \begin{corollary}
-$\mathsf{L} \subsetneq \mathsf{PSPACE}$ and $\mathsf{PSPACE} \subsetneq \mathsf{EXP}$. Hierarchy theorems give us these separations unconditionally — a rare gift in complexity theory.
+$\mathsf{L} \subsetneq \mathsf{PSPACE}$ and $\mathsf{PSPACE} \subseteq \mathsf{EXP}$. The strict separation
+$\mathsf{PSPACE}\subsetneq\mathsf{EXP}$ is not currently known; the unconditional
+space-hierarchy separation is $\mathsf{PSPACE}\subsetneq\mathsf{EXPSPACE}$.
 \end{corollary}
 
 \begin{theorem}[Savitch's Theorem (1970)]
@@ -268,24 +275,11 @@ If $\mathsf{P} \neq \mathsf{NP}$, then there exist problems in $\mathsf{NP} \set
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-The proof constructs a language $L$ by a stage-wise diagonalization. Let $f(n) = n^{\log n}$ (or any function that grows faster than any polynomial but slower than exponentials). Define an NP problem:
-\[
-\text{SAT-HALT} = \{ \phi 10^{f(|\phi|)} \mid \phi \in \text{SAT} \}
-\]
-where the padding $10^{f(|\phi|)}$ ensures the input length is stretched. 
-
-We need to ensure SAT-HALT is:
-\begin{itemize}
-\item In NP: The verifier strips the padding and checks $\phi$ is satisfiable.
-\item Not in P: If it were in P, we could solve SAT in $O(p(f(n)))$ time — but since $f$ grows super-polynomially, this would put SAT in P, contradicting $\mathsf{P} \neq \mathsf{NP}$.
-\item Not NP-complete: Any polynomial-time reduction from SAT to SAT-HALT would have to deal with the padding — the output size must be polynomial in the input. The super-polynomial padding prevents this, because the reduction cannot ``stretch'' the input enough to simulate the padding requirement.
-\end{itemize}
-
-The actual construction uses a delicate \emph{delayed diagonalization}: we define a language that alternates between behaving like SAT and like a polynomial-time language, with the switch points determined by a function $g(n)$ that grows slowly enough to keep the problem out of P but fast enough to prevent NP-completeness.
+Ladner's proof is a genuine delayed diagonalization; a simple padded copy of SAT is not sufficient. Padding can make the encoded problem easier, so it cannot by itself establish either non-membership in P or non-completeness. The construction builds a language in NP in stages, while diagonalizing against every polynomial-time decider and every proposed polynomial-time reduction from SAT, using a computable schedule of requirements. At lengths reserved for a requirement, the language is made to disagree with the corresponding decider or to defeat the corresponding reduction; between those lengths it is defined by a controlled SAT-like computation. The schedule keeps verification polynomial-time while ensuring that every requirement is eventually met. Under $\mathsf{P}\ne\mathsf{NP}$, the resulting language is in $\mathsf{NP}\setminus\mathsf{P}$ and is not NP-complete.
 \end{proof}
 
 \begin{remark}[NP-Intermediate Candidates]
-If $\mathsf{P} \neq \mathsf{NP}$, then Ladner's theorem guarantees a rich hierarchy within NP. Leading candidates for NP-intermediate status include: Graph Isomorphism, Factoring, the Shortest Vector Problem (SVP) in lattices, and the Minimum Circuit Size Problem (MCSP). None is known to be in P or NP-complete.
+If $\mathsf{P} \neq \mathsf{NP}$, then Ladner's theorem guarantees at least one language in $\mathsf{NP}\setminus\mathsf{P}$ that is not NP-complete; it does not by itself establish a ``rich hierarchy'' of such languages. Leading candidates for NP-intermediate status include: Graph Isomorphism, Factoring, the Shortest Vector Problem (SVP) in lattices, and the Minimum Circuit Size Problem (MCSP). None is known to be in P or NP-complete.
 \end{remark}
 
 \begin{theorem}[Relativization (Baker-Gill-Solovay 1975)]
@@ -305,7 +299,7 @@ For $A$, take a PSPACE-complete language. Then $\mathsf{NP}^A \subseteq \mathsf{
 
 This makes P, BPP, etc. \emph{physically} meaningful — not just TM artifacts. Quantum computers challenge this (BQP $\not\subseteq$ BPP?).
 
-The invariance thesis states that all ``reasonable'' sequential models (RAM machines, pointer machines, $\lambda$-calculus, cellular automata) simulate each other with polynomial overhead. For example, Hennie and Stearns (1966) showed that any $k$-tape Turing machine can be simulated by a two-tape machine in $O(n \log n)$ time, and RAM machines simulate Turing machines with polynomial overhead (Pippenger and Fischer 1979 refined the associated time--reversal tradeoffs). This robustness justifies P as a model-independent class.
+The invariance thesis states that all ``reasonable'' sequential models (RAM machines, pointer machines, $\lambda$-calculus, cellular automata) simulate each other with polynomial overhead. For example, Hennie and Stearns (1966) showed that a $k$-tape Turing machine running for $T(n)$ steps can be simulated by a two-tape machine in $O(T(n)\log T(n))$ time under the standard tape conventions; the bound is not $O(n\log n)$ independent of the simulated running time. RAM machines likewise simulate Turing machines with polynomial overhead (Pippenger and Fischer 1979 refined the associated time--reversal tradeoffs). This robustness justifies P as a model-independent class.
 
 \subsection{Circuit Complexity and Non-Uniform Models}
 \label{sec:complexity:circuits}
@@ -332,11 +326,11 @@ The proof uses the \emph{switching lemma}: any depth-2 circuit (a CNF or DNF) ca
 
 \textbf{Step 1:} Randomly restrict variables: for each variable independently, set it to 0 or 1 with probability $p$, leave it free with probability $1-2p$. 
 
-\textbf{Step 2:} The switching lemma guarantees that a CNF of width $w$ becomes a DNF of width $w$ with high probability after restriction. By applying this bottom-up through the circuit, we reduce each layer.
+\textbf{Step 2:} The switching lemma says that, with high probability under a suitable restriction, a width-$w$ CNF (or DNF) has a shallow decision-tree representation. Applying this conversion bottom-up through the circuit reduces each layer to a bounded-depth decision tree; it does not literally assert that every restricted CNF becomes a DNF of the same width.
 
 \textbf{Step 3:} After $d-1$ applications, the circuit collapses to a function depending on at most $O(\log n)$ variables — a constant function relative to the number of remaining free variables.
 
-\textbf{Step 4:} But parity of $n$ bits, after a random restriction leaving $m$ free variables, is still parity on $m$ bits (uniformly random). Parity on $m$ variables depends on all $m$ of them. So for a circuit to compute parity, it must have depth at least $\Omega(\log n / \log \log n)$ or exponential size.
+\textbf{Step 4:} But parity of $n$ bits, after a random restriction leaving $m$ free variables, is still parity on $m$ bits. Parity on $m$ variables depends on all $m$ of them, whereas the restricted small-depth circuit has collapsed to a function depending on too little information. The quantitative switching-lemma calculation yields the stated exponential-size lower bound for each fixed depth; informal depth--size tradeoffs should not be read off from this sketch without the parameter calculation.
 
 The tight lower bound, due to H{\aa}stad: any depth-$d$ circuit for parity has size $\exp(\Omega(n^{1/(d-1)}))$.
 \end{proof}
@@ -346,11 +340,11 @@ Parity is the function $\text{XOR}(x_1, \dots, x_n) = 1$ iff an odd number of in
 \end{example}
 
 \begin{theorem}[Razborov-Smolensky 1987]
-MOD$_p$ gates cannot compute MOD$_q$ for distinct primes $p, q$. $\mathsf{AC}^0[p]$ lower bounds.
+For distinct primes $p$ and $q$, and every fixed depth, polynomial-size $\mathsf{AC}^0[p]$ circuits cannot compute MOD$_q$. This is a lower bound for the constant-depth, unbounded-fan-in model with MOD$_p$ gates; it is not a statement about arbitrary circuits containing a MOD$_p$ gate.
 \end{theorem}
 
 \begin{proof}[Sketch]
-The proof uses polynomial approximations over finite fields. Suppose a circuit with MOD$_p$ gates computes MOD$_q$. Each MOD$_p$ gate can be approximated by a low-degree polynomial over $\mathbb{F}_p$. Composing these approximations gives a low-degree polynomial approximating MOD$_q$. But MOD$_q$ requires degree $\Omega(n)$ to approximate over $\mathbb{F}_p$ (because MOD$_q$ is not a polynomial function over $\mathbb{F}_p$ when $p \neq q$). This gives a contradiction for sufficiently large $n$.
+The proof uses low-degree polynomial approximations over finite fields. A circuit with MOD$_p$ gates can be approximated by a low-degree polynomial over $\mathbb{F}_p$; composing the approximations preserves a sufficiently low degree. A separate lower bound for MOD$_q$ when $p\ne q$ then yields a contradiction. The quantitative approximation and degree bounds are the substantive part of the Razborov--Smolensky argument; the informal slogan ``not a polynomial over $\mathbb{F}_p$'' is not by itself a proof.
 \end{proof}
 
 \begin{theorem}[Adleman 1978]
@@ -362,25 +356,25 @@ Let $L \in \mathsf{BPP}$ with error $\le 1/3$. By running the algorithm $O(n)$ t
 \end{proof}
 
 \begin{theorem}[Natural Proofs Barrier (Razborov-Rudich 1997)]
-If strong pseudorandom generators exist (i.e., one-way functions exist), then no ``natural'' property can prove superpolynomial circuit lower bounds for NP. A property $\mathcal{P}$ is \emph{natural} if:
+If sufficiently strong pseudorandom generators exist, then no ``natural'' property can establish superpolynomial circuit lower bounds against $\mathsf{P}/\mathsf{poly}$. A property $\mathcal{P}$ is \emph{natural} if:
 \begin{itemize}
-\item \textbf{Constructive:} $\mathcal{P}$ is decidable in $2^{O(n)}$ time (can be checked by a circuit of size $2^{O(n)}$).
+\item \textbf{Constructive:} given the $2^n$-bit truth table, $\mathcal{P}$ is decidable in time polynomial in the truth-table length (equivalently $2^{O(n)}$, up to encoding conventions).
 \item \textbf{Large:} $\mathcal{P}$ holds for at least a $1/\mathsf{poly}(n)$ fraction of all $n$-input Boolean functions.
 \end{itemize}
-A natural property \emph{useful against} $\mathsf{P}/\mathsf{poly}$ is one that holds for all functions in $\mathsf{P}/\mathsf{poly}$ and fails for some function (which would separate NP from $\mathsf{P}/\mathsf{poly}$).
+A natural property \emph{useful against} $\mathsf{P}/\mathsf{poly}$ is one that holds for an appropriate large class of functions but for no functions computed by circuits of the target size bound. Such a property could yield a circuit lower bound; the barrier is conditional on the pseudorandom-generator assumption.
 \end{theorem}
 
 \begin{proof}[Explanation]
-Suppose there exists a natural property $\mathcal{P}$ useful against $\mathsf{P}/\mathsf{poly}$. Being constructive, $\mathcal{P}$ can be computed by a circuit of size $2^{O(n)}$. Being large, a random function satisfies $\mathcal{P}$ with probability $1/\mathsf{poly}(n)$. 
+Suppose there exists a natural property $\mathcal{P}$ useful against $\mathsf{P}/\mathsf{poly}$. Being constructive, $\mathcal{P}$ can be computed within the allowed $2^{\operatorname{poly}(n)}$ time bound. Being large, a random function satisfies $\mathcal{P}$ with probability $1/\mathsf{poly}(n).$
 
 Now consider a candidate pseudorandom generator $G: \{0,1\}^{n^c} \to \{0,1\}^{2^n}$, computable in $\mathsf{DTIME}(2^{O(n)})$, that fools circuits of size $2^{O(n)}$. Since $\mathcal{P}$ is constructible, $G$ must fool it: $\Pr_{x}[ \mathcal{P}(G(x)) ] \approx \Pr_{y \in \{0,1\}^{2^n}}[ \mathcal{P}(y) ] \ge 1/\mathsf{poly}(n)$. 
 
-But the image of $G$ has size $2^{n^c}$, which is $\mathsf{P}/\mathsf{poly}$ (each output corresponds to a polynomial-size circuit by the PRG construction). If $\mathcal{P}$ holds for all $\mathsf{P}/\mathsf{poly}$ functions, then $\mathcal{P}(G(x))$ holds with probability 1. This contradicts the approximation if $1/\mathsf{poly}(n) < 1$. Formalizing this yields: if one-way functions exist, natural proofs cannot separate $\mathsf{NP}$ from $\mathsf{P}/\mathsf{poly}$.
+The PRG's output distributions are computationally indistinguishable from uniform to the constructive property, yet the property is designed to reject the relevant low-complexity circuit family. This contradicts pseudorandomness once the parameters are set so that the distinguishing advantage exceeds the generator's error. Formalizing this gives the conditional natural-proofs barrier against the targeted circuit lower bound; it is not a direct theorem specifically about $\mathsf{NP}$ unless the target lower bound is an NP lower bound.
 
-This barrier explains why we cannot prove P $\neq$ NP via circuit lower bounds — unless we find non-constructive or non-large properties. Most known circuit lower bound techniques (including the switching lemma and Razborov-Smolensky) give natural properties, which means they cannot separate P from NP.
+This barrier explains why a broad class of constructive, large circuit arguments cannot by themselves establish the desired lower bounds. It does not rule out all circuit lower bounds, nor does it by itself prove that $\mathsf{P} \ne \mathsf{NP}$ is inaccessible.
 \end{proof}
 
-The Razborov-Rudich barrier is not just a technical result — it is a deep insight about the limits of current mathematical reasoning. Most lower bound techniques (random restrictions, polynomial approximation, combinatorial discrepancy) produce ``natural'' properties. The barrier says: if cryptography is possible (one-way functions exist), then these techniques \emph{cannot} prove NP $\not\subseteq$ P/poly. To separate P from NP, we need entirely new methods — perhaps those that exploit the \emph{uniformity} of computation (the fact that a single algorithm works for all input sizes). This is why progress on P vs NP has been so slow: the obvious tools are provably inadequate.
+The Razborov--Rudich barrier is a conditional limitation on a broad class of constructive, large circuit arguments. Under the pseudorandom-generator assumption, such arguments cannot establish the corresponding strong circuit lower bounds; this does not imply that every route to $\mathsf{P} \ne \mathsf{NP}$ is blocked.
 
 \subsection{Derandomization and Pseudorandomness}
 \label{sec:complexity:derand}
@@ -396,15 +390,19 @@ The PRG \emph{fools} $\mathcal{C}$: no circuit in $\mathcal{C}$ can distinguish 
 \end{definition}
 
 \begin{theorem}[Nisan-Wigderson 1994]
-Let $f: \{0,1\}^n \to \{0,1\}$ be a function hard for circuits of size $2^{\epsilon n}$ for some $\epsilon > 0$. Then there exists a pseudorandom generator $G_{\text{NW}}: \{0,1\}^{O(\log n)} \to \{0,1\}^n$ that fools circuits of size $n$.
+Let $f:\{0,1\}^{m}\to\{0,1\}$ be computable in time $2^{O(m)}$ and hard for circuits of size $2^{\delta m}$, for some constant $\delta>0$. For each desired output length $N$, a suitable explicit design of sets $S_1,\ldots,S_N\subseteq[\ell]$, with $|S_i|=m$ and $\ell=O(\log N)$ after choosing the parameters appropriately, gives a generator
+\[
+G_{\mathrm{NW}}:\{0,1\}^{\ell}\to\{0,1\}^{N},\qquad G_{\mathrm{NW}}(x)_i=f(x|_{S_i}),
+\]
+that fools the corresponding polynomial-size circuit class. The precise error and circuit-size bounds depend on $\delta$ and the design parameters.
 \end{theorem}
 
 \begin{proof}[Sketch of NW Construction]
-The NW generator uses a \emph{hardness-amplified} function $f$ and an \emph{(n, k)-design} — a collection of subsets $S_1, \dots, S_n \subseteq [\ell]$ (where $\ell = O(\log n)$) such that each $|S_i| = m$ and $|S_i \cap S_j|$ is small. The generator is:
+The NW generator uses a \emph{hardness-amplified} function $f$ and an explicit design — a collection of subsets $S_1, \dots, S_N \subseteq [\ell]$ (where $\ell = O(\log N)$) such that each $|S_i| = m$ and $|S_i \cap S_j|$ is small. The generator is:
 \[
-G_{\text{NW}}(x) = f(x|_{S_1}) \circ f(x|_{S_2}) \circ \cdots \circ f(x|_{S_n})
+G_{\text{NW}}(x) = f(x|_{S_1}) \circ f(x|_{S_2}) \circ \cdots \circ f(x|_{S_N})
 \]
-where $x \in \{0,1\}^\ell$ is the seed and $x|_S$ denotes the bits of $x$ indexed by $S$.
+where $x \in \{0,1\}^\ell$ is the seed and $x|_S$ denotes the $m$ bits of $x$ indexed by $S$.
 
 \textbf{Proof by contradiction:} Suppose a circuit $C$ of size $n$ distinguishes $G_{\text{NW}}(x)$ from uniform. By a hybrid argument, there exists a position $i$ and a circuit that predicts the $i$-th bit given the first $i-1$ bits with advantage $> \epsilon/n$. Using the design property (small intersections), this yields a circuit that computes $f$ on a fresh input with nontrivial advantage, contradicting the hardness of $f$.
 
@@ -424,7 +422,7 @@ If $\mathsf{E}$ requires exponential-size circuits (i.e., $\mathsf{E} \not\subse
 Thus every BPP algorithm can be simulated in P, assuming sufficiently strong circuit lower bounds.
 \end{proof}
 
-The IW theorem establishes a deep duality: hardness (worst-case circuit lower bounds) is equivalent to randomness (the ability to derandomize). This is one of the most beautiful connections in complexity theory. It says: either some problem is truly hard (exponential circuit complexity), or randomness gives no power at all (BPP = P). We cannot have both: strong pseudorandomness \emph{requires} and \emph{implies} hardness.
+The IW theorem gives a deep hardness-versus-randomness connection: sufficiently strong circuit hardness assumptions imply derandomization, including results of the form $\BPP = \Pclass$. It is a conditional implication, not a general equivalence or a proof that the two alternatives cannot coexist.
 
 \subsection{Quantum Complexity}
 \label{sec:complexity:quantum}
@@ -485,12 +483,12 @@ $\mathsf{BQP} \subseteq \mathsf{PSPACE}$.
 \end{theorem}
 
 \begin{proof}[Sketch]
-The acceptance probability of a quantum circuit can be expressed as a sum of exponentials of matrix entries. By summing over all computational paths (which are exponentially many but can be enumerated in polynomial space using depth-first search), we can compute the probability exactly. The key: quantum amplitudes are complex numbers, but deciding whether a given outcome has nonzero probability reduces to evaluating a polynomial-sized sum-of-products, which is in PSPACE.
+The acceptance probability of a polynomial-size quantum circuit can be approximated to exponentially many bits by enumerating its exponentially many computational paths in polynomial space, using depth-first accumulation of amplitudes. The arithmetic can be carried out with polynomially bounded precision and space. This gives a polynomial-space simulation and hence $\mathsf{BQP} \subseteq \mathsf{PSPACE}$; it is not a claim that BQP membership reduces to testing whether an outcome has nonzero probability.
 \end{proof}
 
 Open questions: $\mathsf{BQP}$ vs $\mathsf{PH}$? $\mathsf{BQP}$ vs $\mathsf{NP}$? Is factoring in P? Does quantum supremacy (random circuit sampling) imply $\mathsf{BQP} \not\subseteq \mathsf{PH}$?
 
-Google's 2019 experiment (Sycamore processor) claimed to demonstrate that random circuit sampling is beyond classical simulation. The complexity-theoretic basis: if sampling from the output distribution of random quantum circuits were in $\mathsf{BPP}$, then $\mathsf{PH}$ would collapse to the third level. This is a conditional hardness result: being in BPP is unlikely because it would have implausible consequences for the polynomial hierarchy. Thus, quantum supremacy experiments are complexity-theoretic, not just engineering feats.
+Google's 2019 experiment (Sycamore processor) reported a random-circuit-sampling experiment motivated by conditional complexity-theoretic hardness. Claims that an efficient classical sampler would collapse $\mathsf{PH}$ require a specified sampling model together with average-case hardness and anticoncentration assumptions; they are not unconditional proofs that the experiment is beyond every classical simulation.
 
 \subsection{Fine-Grained Complexity}
 \label{sec:complexity:fine}
@@ -498,7 +496,7 @@ Google's 2019 experiment (Sycamore processor) claimed to demonstrate that random
 Instead of ``P vs NP,'' asks: ``Is this $O(n^2)$ or $O(n^{3-\epsilon})$?'' While P vs NP separates polynomial from exponential, fine-grained complexity distinguishes among polynomial runtimes.
 
 \begin{definition}[Strong Exponential Time Hypothesis (SETH)]
-For every $\epsilon > 0$, there exists $k$ such that $k$-SAT cannot be solved in $O(2^{(1-\epsilon)n})$ time. Equivalently, SAT requires essentially $2^n$ time — no subexponential algorithm exists even with unbounded clause length.
+For every $\epsilon > 0$, there exists $k$ such that $k$-SAT cannot be solved in $O(2^{(1-\epsilon)n})$ time. This rules out a fixed-base exponential improvement for some bounded clause width; it is stronger than merely saying that no $2^{o(n)}$ algorithm exists, which is the separate Exponential Time Hypothesis.
 \end{definition}
 
 \begin{definition}[Orthogonal Vectors Hypothesis (OVH)]
@@ -506,18 +504,18 @@ Given two sets of $n$ vectors in $\{0,1\}^d$, deciding if there's an orthogonal 
 \end{definition}
 
 \begin{theorem}[Equivalences under OVH and SETH]
-Under SETH, many problems require quadratic time:
+Under the corresponding fine-grained hypotheses (SETH for some problems and OVH for others), many problems require essentially quadratic time:
 \begin{itemize}
 \item Edit Distance, LCS (Longest Common Subsequence)
 \item Fr\'echet Distance
 \item Dynamic Time Warping
 \item Pattern Matching with Wildcards
 \end{itemize}
-Each of these problems has an $O(n^2)$ dynamic programming algorithm that is believed to be optimal.
+Each has an $O(n^2)$-type algorithm in the standard formulation, and the matching conditional lower bound must be stated with its exact input model and hypothesis.
 \end{theorem}
 
 \begin{example}[Edit Distance Lower Bound]
-Computing the edit distance (Levenshtein distance) between two strings of length $n$ can be done in $O(n^2)$ time via DP. A sub-quadratic algorithm ($O(n^{2-\epsilon})$) would refute SETH. This is shown by encoding a SAT instance as a pair of strings such that edit distance encodes the satisfiability of the instance. The reduction is delicate: each clause becomes a gadget in the string, and the edit distance calculation simulates the search for a satisfying assignment.
+Computing the edit distance (Levenshtein distance) between two strings of length $n$ can be done in $O(n^2)$ time via DP. Under standard computational models, a truly subquadratic algorithm ($O(n^{2-\epsilon})$ for a fixed $\epsilon>0$) would refute SETH, via a fine-grained reduction from SAT. The reduction is delicate: clause and assignment gadgets must preserve the relevant distance gap, so the precise statement depends on the edit-distance variant and encoding conventions.
 \end{example}
 
 \begin{definition}[3SUM Hypothesis]
@@ -525,11 +523,11 @@ Computing the edit distance (Levenshtein distance) between two strings of length
 \end{definition}
 
 \begin{definition}[APSP Equivalence]
-All-Pairs Shortest Paths (APSP) is equivalent to (min,+) matrix multiplication, negative triangle detection, and several other graph problems. Any $O(n^{3-\epsilon})$ algorithm for one yields such an algorithm for all.
+All-Pairs Shortest Paths (APSP), (min,+) matrix multiplication, negative-triangle detection, and several other graph problems are connected by conditional fine-grained reductions. In standard input models, a truly subcubic algorithm for one often transfers to the others; the exact equivalence depends on the problem variant and allowed preprocessing.
 \end{definition}
 
-\begin{theorem}[Williams 2014]
-If $\mathsf{NEXP} \not\subseteq \mathsf{P}/\mathsf{poly}$, then some problem in $\mathsf{NTIME}(2^{O(n)})$ requires $n^{\omega(\log n)}$ ACC$^0$ circuit size — a non-uniform fine-grained lower bound. This connects non-uniform lower bounds (circuit complexity) to uniform separations (NEXP vs P/poly).
+\begin{theorem}[Williams 2014, informal form]
+Work of Williams gives conditional circuit lower bounds from assumptions such as $\mathsf{NEXP} \not\subseteq \mathsf{P}/\mathsf{poly}$; in particular, suitable problems in nondeterministic exponential time require superpolynomial-size $\mathrm{ACC}^0$ circuits. The exact quantitative bound and circuit model matter. This connects non-uniform lower bounds (circuit complexity) to uniform separations (NEXP vs P/poly).
 \end{theorem}
 
 \subsection{Parameterized Complexity}
@@ -545,29 +543,29 @@ A problem is FPT if it can be solved in $f(k) \cdot n^{O(1)}$ time, where $k$ is
 A graph has treewidth $t$ if it can be decomposed into a tree of overlapping bags, each containing at most $t+1$ vertices. Treewidth measures how ``tree-like'' a graph is. Many NP-hard problems become FPT parameterized by treewidth via dynamic programming on tree decompositions.
 \end{definition}
 
-\begin{theorem}[Downey-Fellows 1999]
-$k$-Vertex Cover is FPT ($O(1.2738^k + kn)$, Chen-Kanj-Xia 2010). $k$-Clique is W[1]-complete (not FPT unless FPT = W[1]).
+\begin{theorem}[Parameterized complexity results]
+$k$-Vertex Cover is FPT ($O(1.2738^k + kn)$, Chen--Kanj--Xia 2010). $k$-Clique is W[1]-complete (not FPT unless FPT = W[1]).
 \end{theorem}
 
 \begin{proof}[Sketch: Vertex Cover]
 The classic FPT algorithm uses bounded search tree branching. Pick any edge $(u,v)$. Any vertex cover must include at least one of $u$ or $v$. Branch on both possibilities, removing covered edges, and recurse with $k-1$. This yields $O(2^k)$ branching. The improved algorithm uses more careful case analysis (crown reduction, kernelization) to achieve $O(1.2738^k)$.
 
-\textbf{Kernelization:} First reduce the instance to a smaller ``kernel'' of size $O(k^2)$ using the following rules: (1) remove isolated vertices; (2) if a vertex has degree $> k$, it must be in the cover (add it, decrease $k$); (3) otherwise the remaining graph has at most $k^2 + k$ edges. Then apply the branching on the kernel.
+\textbf{Kernelization:} A standard polynomial kernel can be obtained with safe reductions. Remove isolated vertices; compute a maximal matching and reject if it has more than $k$ edges, since every vertex cover must meet each matched edge; then repeatedly include any vertex of degree greater than the current $k$ in the cover and decrement $k$. If the instance remains feasible, the matching bounds the number of matched endpoints by $2k$, while the degree rule bounds their incident neighborhoods, giving a kernel of size $O(k^2)$ (with sharper reductions, including crown rules, yielding smaller kernels). Then apply the branching algorithm on the kernel.
 \end{proof}
 
 The W-hierarchy: $\mathsf{FPT} \subseteq \mathsf{W}[1] \subseteq \mathsf{W}[2] \subseteq \dots \subseteq \mathsf{XP}$.
 
 \begin{definition}[W-hierarchy]
-$\mathsf{W}[t]$ is defined via the weft of a circuit — roughly, the number of alternations between large fan-in AND/OR gates on any path from input to output. Parameterized reductions preserve the parameter up to a polynomial. Key complete problems:
+$\mathsf{W}[t]$ is defined via the weft of a weighted circuit — roughly, the maximum number of large fan-in gates on any input-output path, together with the allowed circuit depth and gate types. Parameterized reductions preserve the parameter up to a polynomial. Key complete problems:
 \begin{itemize}
 \item $\mathsf{W}[1]$-complete: $k$-Clique, $k$-Independent Set
 \item $\mathsf{W}[2]$-complete: $k$-Dominating Set, $k$-Set Cover
 \end{itemize}
-If any $\mathsf{W}[t]$-complete problem is in FPT, then $\mathsf{FPT} = \mathsf{W}[t]$, which would imply $\mathsf{FPT} = \mathsf{W}[t]$ for all $t$. This is believed false.
+If any $\mathsf{W}[t]$-complete problem is in FPT, then $\mathsf{FPT} = \mathsf{W}[t]$. The usual conjecture is already that $\mathsf{FPT}\ne\mathsf{W}[1]$; a collapse of additional W-levels requires separate class relationships.
 \end{definition}
 
 \begin{example}[Parameterized Intractability: $k$-Clique]
-$k$-Clique is complete for $\mathsf{W}[1]$ via a parameterized reduction from Independent Set. The brute-force $O(n^k)$ algorithm is not FPT because $k$ appears in the exponent. Showing $k$-Clique $\in$ FPT would imply $\mathsf{FPT} = \mathsf{W}[1]$, which is as unlikely as P = NP. The parameterized lens reveals a fine-grained hierarchy within NP-hard problems: some admit $f(k) \cdot n^{O(1)}$ algorithms (Vertex Cover), while others inherently require $n^{\Omega(k)}$ (Clique).
+$k$-Clique is complete for $\mathsf{W}[1]$ via a parameterized reduction from Independent Set. The brute-force $O(n^k)$ algorithm is not FPT because $k$ appears in the exponent. Showing $k$-Clique $\in$ FPT would imply $\mathsf{FPT} = \mathsf{W}[1]$, which is widely regarded as unlikely. The parameterized lens reveals a hierarchy within NP-hard problems: some admit $f(k) \cdot n^{O(1)}$ algorithms (Vertex Cover), while known algorithms for others have an exponent depending on $k$ and conditional lower bounds rule out FPT algorithms under standard assumptions.
 \end{example}
 
 \subsection{Proof Complexity}
@@ -579,7 +577,6 @@ Proof complexity studies the length of proofs in propositional proof systems. It
 \begin{itemize}
 \item \textbf{Resolution:} Derive the empty clause from a CNF formula using the rule $(C \lor x), (D \lor \lnot x) \vdash (C \lor D)$. Refutation = deriving the empty clause (contradiction).
 \item \textbf{Cutting Planes:} Linear inequalities over integers. Derive $0 \ge 1$ from a set of 0-1 inequalities representing clauses. Uses addition and division rules.
-\item \textbf{Polynomial Calculus:} Polynomial equations over a field. Derive $1 = 0$ from $x_i^2 - x_i = 0$ and clause polynomials. Uses algebraic reasoning.
 \item \textbf{Sum-of-Squares (SoS):} Polynomial inequalities with sum-of-squares certificates. Powerful for optimization (approximation algorithms).
 \item \textbf{Extended Frege:} Frege with definitions — allows introducing new variables for subformulas. The most powerful natural system.
 \end{itemize}
@@ -590,13 +587,17 @@ $\mathsf{NP} = \mathsf{coNP}$ iff there exists a polynomially-bounded proof syst
 \end{theorem}
 
 \begin{proof}[Sketch]
-($\Rightarrow$) If $\mathsf{NP} = \mathsf{coNP}$, then $\mathsf{TAUT}$ (the set of tautologies) is in $\mathsf{NP}$. The NP verifier for $\mathsf{TAUT}$ acts as a polynomially-bounded proof system: the certificate is a proof that the formula is a tautology.
+($\Rightarrow$) If $\mathsf{NP} = \mathsf{coNP}$, then $\mathsf{TAUT}$ (the set of tautologies) is in $\mathsf{NP}$. Turn its polynomial-time verifier into a Cook--Reckhow proof system by mapping an accepted pair $(\phi,w)$ to $\phi$ and every rejected pair to a fixed tautology. The verifier's polynomial certificate bound then gives polynomially bounded proofs for all tautologies.
 
 ($\Leftarrow$) If a polynomially-bounded proof system exists, then $\mathsf{TAUT} \in \mathsf{NP}$: on input $\phi$, guess a proof and verify it. Since $\mathsf{TAUT}$ is coNP-complete, $\mathsf{coNP} \subseteq \mathsf{NP}$ (and symmetrically $\mathsf{NP} \subseteq \mathsf{coNP}$), so $\mathsf{NP} = \mathsf{coNP}$.
 \end{proof}
 
 \begin{theorem}[Resolution Width Lower Bound (Ben-Sasson-Wigderson 2001)]
-If a CNF formula $F$ has resolution complexity $S$, then there exists a proof of width $\le O(\sqrt{n \log S})$. Conversely, any formula requiring width $w$ requires proof size $\exp(\Omega(w^2/n))$. Thus width lower bounds imply size lower bounds.
+For an unsatisfiable CNF formula $F$ on $n$ variables, let $w_0$ be its maximum initial-clause width and let $S(F)$ and $w(F)$ be the size and minimum width of a resolution refutation. The size--width relation gives
+\[
+w(F) \le w_0 + O\!\left(\sqrt{n\log S(F)}\right),
+\]
+and, conversely, a width lower bound $w(F)\ge w$ implies $S(F)\ge \exp\!\left(\Omega((w-w_0)^2/n)\right)$. Thus width lower bounds imply size lower bounds.
 \end{theorem}
 
 \begin{proof}[Sketch]
@@ -608,7 +609,7 @@ The pigeonhole principle ($n+1$ pigeons in $n$ holes forces some hole to contain
 \end{example}
 
 \begin{remark}[Proof Complexity and Circuit Lower Bounds]
-Feasible interpolation: if a proof system has feasible interpolation, then lower bounds for the proof system imply circuit lower bounds. This connects proof complexity (non-uniform) to circuit complexity. For example, Cutting Planes has feasible interpolation, which allowed the proof that $\mathsf{NP} \neq \mathsf{coNP}$ cannot be proved in Cutting Planes (unless certain cryptographic assumptions fail). Resolution also has feasible interpolation (via monotone circuit lower bounds). This is why proof complexity lower bounds are hard: they would imply circuit lower bounds, which the Natural Proofs barrier suggests are beyond current techniques.
+Feasible interpolation: if a proof system has feasible interpolation, then lower bounds for that system can imply circuit lower bounds for the corresponding separated function. This connects proof complexity (non-uniform) to circuit complexity, but the property is known only for particular systems and formula forms; it is not a blanket consequence about every proof system or about $\mathsf{NP}$ versus $\mathsf{coNP}$. This is one reason strong proof-complexity lower bounds are difficult.
 \end{remark}
 
 %======================================================================
@@ -626,13 +627,13 @@ Feasible interpolation: if a proof system has feasible interpolation, then lower
 
 \item \textbf{Proof Complexity:} Cook-Reckhow (1979): propositional proof systems. Lower bounds on proof length $\leftrightarrow$ lower bounds on computation. P vs NP $\leftrightarrow$ existence of polynomially-bounded proof systems. Automated theorem provers (SAT solvers) are essentially searching for Resolution proofs — their power and limitations are exactly those of the proof system.
 
-\item \textbf{Descriptive Complexity (Fagin 1974):} $\mathsf{NP} = \exists$SO (existential second-order logic). $\mathsf{P} = \mathsf{FO}$(LFP) (fixed-point logic). Complexity = logic expressiveness. This means P vs NP is equivalent to: can every property expressible in second-order logic also be expressed in first-order logic with fixed-point operators? This reformulation connects complexity to model theory.
+\item \textbf{Descriptive Complexity (Fagin 1974):} $\mathsf{NP} = \exists$SO (existential second-order logic) on finite structures. On finite \emph{ordered} structures, $\mathsf{P} = \mathsf{FO}$(LFP) (first-order logic with a least fixed-point operator). Complexity = logic expressiveness. The order hypothesis matters: without it, the fixed-point characterization of P needs a different formulation. This reformulation connects complexity to model theory.
 
 \item \textbf{Quantum Complexity (BQP):} Shor's algorithm (1994): factoring in BQP. Not known to be in P. BQP vs PH is a major open question. If BQP $\not\subseteq$ PH, then quantum computers can solve problems beyond classical heuristic reasoning.
 
 \item \textbf{Derandomization:} $\mathsf{P} = \mathsf{BPP}$? (Impagliazzo-Wigderson 1997: if $\mathsf{E}$ requires exponential circuits, then $\mathsf{P} = \mathsf{BPP}$.) Pseudorandom generators connect hardness to randomness. This has practical implications: we can often replace random bits with the output of a cryptographic PRG and be confident of correctness.
 
-\item \textbf{Learning Theory:} PAC learning (Valiant 1984) is intimately connected to circuit complexity. A concept class is efficiently PAC-learnable iff there is a compression scheme for it. The equivalence: learnability $\iff$ Occam's Razor. Cryptographic lower bounds for learning (under worst-case hardness assumptions) show that some concept classes (like DNF formulas) are not efficiently learnable.
+\item \textbf{Learning Theory:} PAC learning (Valiant 1984) is intimately connected to circuit complexity. Compression schemes provide learnability in broad settings, but the converse is not known in this generality. Cryptographic lower bounds for learning (under worst-case hardness assumptions) show that some concept classes are not efficiently learnable.
 
 \end{enumerate}
 
@@ -668,7 +669,7 @@ Feasible interpolation: if a proof system has feasible interpolation, then lower
 
 \item \textbf{Fine-Grained Complexity:} Not just ``P vs NP'' but ``$O(n^2)$ vs $O(n^{3-\epsilon})$''. Orthogonal Vectors Hypothesis, 3SUM, APSP equivalences. Tight bounds for polynomial-time problems. This is the ``P vs NP for polynomial-time problems'' — understanding the exact exponent of polynomial runtimes.
 
-\item \textbf{Parameterized Complexity:} $k$-Vertex Cover in $O(1.2738^k + kn)$. Downey-Fellows (1999). FPT = Fixed-Parameter Tractable. W-hierarchy for parameterized hardness. The kernelization dichotomy: problems either have polynomial-size kernels (Vertex Cover) or no polynomial kernel unless $\mathsf{NP} \subseteq \mathsf{P/poly}$ (K-CNF, Set Cover).
+\item \textbf{Parameterized Complexity:} $k$-Vertex Cover in $O(1.2738^k + kn)$. Downey-Fellows (1999). FPT = Fixed-Parameter Tractable. W-hierarchy for parameterized hardness. Kernelization results are problem-specific: Vertex Cover has a polynomial kernel, while several parameterized problems are known not to have polynomial kernels unless $\mathsf{NP} \subseteq \mathsf{P/poly}$.
 
 \item \textbf{Circuit Complexity:} Non-uniform models. $\mathsf{P}/\mathsf{poly}$, $\mathsf{NC}$, $\mathsf{AC}^0$, $\mathsf{TC}^0$. Razborov-Smolensky (1987): MOD$_p$ gates. Natural Proofs barrier (Razborov-Rudich 1997). Recent breakthroughs: lower bounds for $\mathsf{NC}^1$ circuits computing the permanent (but still far from separating P from NP).
 
@@ -700,7 +701,7 @@ This chapter developed the theory of computational complexity, classifying probl
 
 \section*{Key Takeaways}
 \begin{itemize}
-\item The complexity classes $\mathsf{P}$, $\mathsf{NP}$, $\mathsf{PSPACE}$, $\mathsf{EXP}$, $\mathsf{BPP}$, and $\mathsf{L}$ are related by strict inclusions given by the hierarchy theorems, with $\mathsf{P} \subseteq \mathsf{NP} \subseteq \mathsf{PSPACE} \subseteq \mathsf{EXP}$.
+\item The classes $\mathsf{P}$, $\mathsf{NP}$, $\mathsf{PSPACE}$, and $\mathsf{EXP}$ have the known containments $\mathsf{P} \subseteq \mathsf{NP} \subseteq \mathsf{PSPACE} \subseteq \mathsf{EXP}$; strictness of the first two containments is open.
 \item Savitch's theorem shows that nondeterministic space can be simulated deterministically with at most a quadratic blowup: $\mathsf{NSPACE}(s) \subseteq \mathsf{DSPACE}(s^2)$.
 \item Circuit lower bounds ($\mathsf{AC}^0$ lower bounds by Furst--Saxe--Sipser, Ajtai, Håstad) demonstrate that certain problems require superpolynomial-size circuits.
 \item The natural proofs barrier (Razborov--Rudich) and relativization barrier (Baker--Gill--Solovay) show that standard techniques cannot resolve $\mathsf{P}$ vs $\mathsf{NP}$.

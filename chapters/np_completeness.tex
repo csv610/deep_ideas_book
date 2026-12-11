@@ -18,7 +18,7 @@ This question had practical urgency. By 1970, researchers across operations rese
 
 Is there a \emph{single} problem inside NP that is the ``hardest'' — such that solving it efficiently would give us efficient algorithms for every NP problem? And conversely, is every NP problem reducible to this hardest core?
 
-Kurt G\"odel anticipated this question in a 1956 letter to John von Neumann. G\"odel observed that a formula of the propositional calculus can be shown to be unsatisfiable in ``roughly $k \cdot n$ steps'' (by nondeterministic search), and asked whether the deterministic time could be bounded by a polynomial in $n$. He recognized that if such a polynomial bound existed, it would revolutionize mathematics by automating theorem-proving. G\"odel was asking, in essence, whether SAT is in P — the central question of NP-completeness, posed fifteen years before the framework existed to formulate it precisely.
+Kurt G\"odel anticipated a closely related question in a 1956 letter to John von Neumann. G\"odel observed that a formula of the propositional calculus can be shown to be unsatisfiable in ``roughly $k \cdot n$ steps'' (by nondeterministic search), and asked whether the deterministic time could be bounded by a polynomial in $n$. He recognized that if such a polynomial bound existed, it would revolutionize mathematics by automating theorem-proving. This is often cited as an early precursor to the P-versus-NP question, although the modern complexity-class formulation came later.
 
 %======================================================================
 % SECTION 2: WHY IT SEEMED IMPOSSIBLE
@@ -38,9 +38,9 @@ Before Cook/Karp/Levin, the landscape was fragmented:
 
 ``TSP is about graphs. SAT is about logic. Knapsack is about numbers. They have nothing in common.'' This intuition had to be broken by showing they \emph{are} the same problem — polynomial-time reducible to each other.
 
-A common belief held that because each problem had its own mathematical structure, each required its own bespoke solution method. The idea that a single algorithmic technique (SAT solving) could subsume all of combinatorial optimization was considered naive. NP-completeness proved this dogma wrong on the hardness side: all these problems are computationally equivalent. The surprise was both positive (they are the same) and negative (they are all hard).
+A common belief held that because each problem had its own mathematical structure, each required its own bespoke solution method. The idea that a single algorithmic technique (SAT solving) could subsume all of combinatorial optimization was considered naive. NP-completeness proved a conditional version of this intuition: many natural decision problems are mutually reducible under polynomial-time reductions, and an efficient algorithm for one NP-complete problem would solve every problem in NP. This does not make every problem in NP equivalent, nor does it prove that the complete problems are outside P.
 
-Previous attempts to unify hardness had failed. In recursion theory, many-one reductions had classified undecidable problems since the 1940s (Post's problem, the Turing degrees), but these were infinite classifications with infinitely many distinct degrees. The finitary analogue — polynomial-time reductions — was not obvious. Why would the polynomial-time analogue of Turing reducibility collapse the entire NP universe into just three categories (P, NP-complete, NP-intermediate) rather than producing an infinite hierarchy? The answer lay in the power of nondeterminism and the tight structure of polynomial-time computation, which Ladner's theorem would later illuminate.
+Previous attempts to unify hardness had failed. In recursion theory, many-one reductions had classified undecidable problems since the 1940s (Post's problem, the Turing degrees), but these were infinite classifications with infinitely many distinct degrees. The finitary analogue — polynomial-time reductions — was not obvious. NP-completeness identifies a large complete degree, but it does not collapse NP into three categories: there may be many distinct NP-intermediate degrees, and Ladner's theorem guarantees at least one intermediate language if $\mathsf{P}\ne\mathsf{NP}$.
 
 Another major obstacle was the absence of a clear definition of ``efficient computation.'' Edmonds's 1965 paper on maximum matchings had proposed polynomial time as the criterion for a ``good algorithm,'' but this was far from universally accepted. Some researchers argued that an algorithm requiring $n^{100}$ time was not genuinely efficient; others countered that such algorithms rarely arise in practice, and the closure properties of polynomial time justified the abstraction. The debate over whether polynomial time was the right definition for tractability continued for years after NP-completeness was established.
 
@@ -66,13 +66,13 @@ Key figures:
 \begin{itemize}
 \item \textbf{Stephen Cook (1939--):} Born in Buffalo, New York. PhD 1966 (Harvard, under Hao Wang). Worked on computational complexity after being influenced by Rabin's 1960 paper on the algorithmic unsolvability of problems. His STOC 1971 paper was initially rejected by JACM before becoming foundational. Won Turing Award 1982 for ``advancing our understanding of the complexity of computation.'' Cook's approach was deeply influenced by the logic and proof theory traditions: his construction directly encodes Turing machine computations as Boolean formulas, a technique that echoes G\"odel's arithmetization of syntax.
 \item \textbf{Richard Karp (1935--):} Born in Boston. PhD 1959 (Harvard). Early work in operations research and combinatorial optimization. His 1972 paper ``Reducibility Among Combinatorial Problems'' is one of the most cited papers in computer science history. Karp didn't just find 21 NP-complete problems — he presented a systematic methodology for proving NP-completeness that generations of researchers would follow. Turing Award 1985 (co-recipient with John Hopcroft). Karp's later work on randomized algorithms (the ``Karp randomized pattern-matching algorithm'' and ``Karp-Luby'' method for approximate counting) shows a career spent at the boundary of feasible computation.
-\item \textbf{Leonid Levin (1948--):} Born in Dnipro, Ukraine (then USSR). PhD 1971 (Moscow State University, under Kolmogorov). His independent formulation of NP-completeness was deeper in some respects than Cook's: Levin defined \emph{universal search problems}, which explicitly included the search for a solution (not just decision), and considered \emph{average-case} complexity from the start. \cite{trakhtenbrot1973}, His paper was not published in the West until 1973 (in Russian) and became widely known only in the 1980s after Trakhtenbrot's surveys. Levin received the Knuth Prize in 2012. His work on Kolmogorov complexity and the concept of \emph{universal search} — an algorithm that is optimal up to a multiplicative constant for all problems — remains underappreciated.
-\item \textbf{Alfred Aho, John Hopcroft, Jeffrey Ullman:} Their 1974 book \emph{The Design and Analysis of Computer Algorithms} was the first textbook to systematically present NP-completeness, integrating it into the mainstream algorithms curriculum.
+\item \textbf{Leonid Levin (1948--):} Born in Dnipro, Ukraine (then USSR). PhD 1971 (Moscow State University, under Kolmogorov). His independent formulation of NP-completeness emphasized \emph{search problems} and average-case complexity alongside decision problems. \cite{trakhtenbrot1973}, His work was not widely known in the West until later translations and surveys. Levin received the Knuth Prize in 2012. His universal-search ideas give resource-bounded simulations whose overhead depends on the description of the simulated algorithm; they are not a free polynomial-time substitute for discovering an unknown algorithm.
+\item \textbf{Alfred Aho, John Hopcroft, Jeffrey Ullman:} Their 1974 book \emph{The Design and Analysis of Computer Algorithms} was an early influential textbook treatment of NP-completeness, helping integrate the subject into algorithms education.
 \item \textbf{Michael Garey and David Johnson:} Their 1979 book \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness} became the definitive reference, organizing hundreds of NP-complete problems by structure and providing template reductions.
 \end{itemize}
 
 \begin{itemize}
-\item \textbf{1956:} G\"odel's letter to von Neumann asks whether propositional satisfiability can be solved in polynomial time — the first recorded articulation of the P vs NP question.
+\item \textbf{1956:} G\"odel's letter to von Neumann asks whether propositional satisfiability can be solved in polynomial time — an early precursor to the later P-versus-NP formulation.
 \item \textbf{1960s:} Edmonds defines polynomial-time algorithms (``good algorithms'') in the context of maximum matching. Cobham (1964) and Edmonds (1965) independently propose polynomial time as the formalization of efficient computation.
 \item \textbf{1967:} Cook's theorem on the complexity of theorem-proving in the propositional calculus (a precursor to his 1971 paper). 
 \item \textbf{1970:} Meyer and Stockmeyer define the polynomial hierarchy.
@@ -93,17 +93,17 @@ There are two leaps here — Cook's and Karp's.
 
 A non-deterministic TM $M$ running in time $p(n)$ has a computation tableau of size $p(n) \times p(n)$. Each cell = state + symbol. The condition ``this is a valid accepting computation'' is a conjunction of local constraints (each $2 \times 3$ window follows transition rules). This is a SAT formula of size $O(p(n)^2)$. The formula is satisfiable $\iff$ $M$ accepts the input. \emph{Every} NP problem reduces to SAT.
 
-This is the essence of the Cook-Levin theorem: SAT is NP-complete. The key insight is that the correctness of a nondeterministic Turing machine computation is a \emph{local} property. Each step of the TM is determined by the contents of a $2 \times 3$ window of the tableau. The global acceptance condition (the machine enters the accept state) can be checked by examining a single cell. This locality is what makes the reduction to SAT work: each $2 \times 3$ window constraint is a clause, and the whole computation is the conjunction of polynomially many such local constraints.
+This is the essence of the Cook-Levin theorem: SAT is NP-complete. The key insight is that the correctness of a nondeterministic Turing machine computation is a \emph{local} property. Each step of the TM is determined by the contents of a $2 \times 3$ window of the tableau. The global acceptance condition (the machine enters the accept state) can be checked by examining a single cell. This locality is what makes the reduction to SAT work: each $2 \times 3$ window yields a constant-size collection of clauses expressing the allowed local patterns, and the whole computation is the conjunction of polynomially many such local constraints.
 
 \emph{NP-completeness is not a curiosity — it's the \emph{normal} state of NP problems.}
 
 Karp didn't just prove more problems complete. He showed a \emph{web of reductions}: SAT $\to$ 3-SAT $\to$ Clique $\to$ Vertex Cover $\to$ Hamiltonian Cycle $\to$ TSP $\to$ Subset Sum $\to$ Partition $\to$ Knapsack $\to$ Bin Packing $\to$ Graph Coloring $\to$ \dots Each reduction is a \emph{translation} preserving the ``yes/no'' answer. The 21 problems were \emph{representative} — hundreds more would follow. Karp also showed a \emph{method}: to prove a new problem NP-complete, reduce a known NP-complete problem to it using a polynomial-time gadget construction.
 
-The combined insight: \textbf{NP-complete problems are ``universal'' for NP.} They are the ``assembly language'' of non-deterministic polynomial time. Solving one efficiently solves \emph{all} of NP. The beauty is that this is a theorem, not a conjecture: if SAT $\in$ P, then P = NP. If SAT $\notin$ P, then P $\neq$ NP and all NP-complete problems are intractable.
+The combined insight: \textbf{NP-complete problems are ``universal'' for NP.} They are the ``assembly language'' of non-deterministic polynomial time. Solving one efficiently solves \emph{all} of NP. The beauty is that this is a theorem, not a conjecture: if SAT $\in$ P, then P = NP. If SAT $\notin$ P, then P $\neq$ NP, and no NP-complete problem is in P; the precise superpolynomial running times remain unknown.
 
 \emph{Universal search and average-case completeness.}
 
-Levin's independent formulation differed in philosophically important ways. Instead of focusing on decision problems (yes/no answers), Levin defined \emph{search problems} — given an instance, find a solution. He also defined \emph{average-case NP-completeness}, recognizing that worst-case hardness is insufficient for cryptography and practical algorithm design. His concept of \emph{universal search} — an algorithm that searches all possible programs in parallel, achieving optimal performance up to a constant factor — remains one of the most remarkable algorithmic ideas ever conceived. If a problem has any polynomial-time algorithm (even one we haven't discovered), Levin's universal search algorithm will solve it in polynomial time with only a multiplicative constant overhead. Of course, the constant is astronomical — but the existence proof is stunning.
+Levin's independent formulation differed in philosophically important ways. Instead of focusing only on decision problems, Levin studied \emph{search problems} — given an instance, find a solution — and average-case complexity, where a distribution is part of the problem specification. His universal-search construction dovetails competing algorithms with overhead determined by their description length and resource bounds. It gives an optimality statement within a specified model, not a practical algorithm that automatically discovers an efficient solver: the overhead can be enormous, and a verifier or resource bound must be available.
 
 %======================================================================
 % SECTION 5: THE MATHEMATICS
@@ -205,7 +205,7 @@ The formula has $O(T^2)$ variables and $O(T^2)$ clauses, each of constant size. 
 The Cook-Levin theorem is often presented as a straightforward encoding, but several subtle points deserve emphasis:
 
 \begin{enumerate}
-\item The \emph{locality} of TM computation is the crucial insight. A nondeterministic TM's computation is globally complex but locally simple: each step only depends on the current state and the symbol under the head. This locality means the entire (exponential-size) computation tree can be encoded by polynomially many local constraints.
+\item The \emph{locality} of TM computation is the crucial insight. A nondeterministic TM's computation may have exponentially many possible branches, but SAT needs to encode only one candidate accepting tableau; local constraints verify that tableau in polynomial size. This is why existential choice in NP can be represented by a polynomial-size formula.
 \item The encoding uses $O(p(n)^2)$ variables — one could hope for $O(p(n)^{\log p(n)})$ by exploiting more sophisticated encoding schemes, but the quadratic bound is the natural one from the tableau.
 \item The construction works for \emph{any} nondeterministic TM — it does not depend on the specific problem. This universality is what makes SAT the ``first'' NP-complete problem.
 \end{enumerate}
@@ -224,25 +224,25 @@ This preserves satisfiability: any assignment satisfying the original clause can
 
 \item \textbf{3-SAT $\le_p$ Clique (Independent Set):} Given a 3-CNF formula $\phi$ with $m$ clauses, construct graph $G$ as follows. For each clause $C_i = (\ell_{i1} \lor \ell_{i2} \lor \ell_{i3})$, create a triangle of vertices labeled by the literals. Add edges between vertices in different triangles that are \emph{consistent} (i.e., $\ell_{ij}$ and $\ell_{i'j'}$ are not complementary — they do not conflict as $x$ and $\neg x$). Then $\phi$ is satisfiable iff $G$ has a clique of size $m$ (equivalently, an independent set in the complement graph of size $m$). The gadgets are the clause-triangles; the edges encode consistency.
 
-\item \textbf{3-SAT $\le_p$ 3-Coloring:} Construct a graph with three special vertices: T (true), F (false), and C (base). Create a variable gadget: for each variable $x$, add vertices $v_x$ and $v_{\neg x}$ connected by an edge, both connected to C. This forces $v_x$ and $v_{\neg x}$ to be colored T and F in some order. For each clause $(a \lor b \lor c)$, add a 6-vertex OR-gadget (the ``clause triangle'' connected to C and the three literal vertices) that is 3-colorable iff at least one literal is colored T. The critical gadget is a small graph that can only be colored if at least one of its three inputs is T.
+\item \textbf{3-SAT $\le_p$ 3-Coloring:} Use the standard three-coloring construction with special vertices T, F, and a base color, variable gadgets that encode a consistent truth value, and a constant-size clause gadget whose interface is 3-colorable exactly when at least one input literal has the true color. The exact clause gadget and its interface wiring must be drawn and checked; the phrase ``OR-gadget'' is a construction plan, not a proof by itself.
 
 \item \textbf{3-SAT $\le_p$ Subset Sum (base-10 construction):} Map each variable $x_i$ to two numbers $v_i$ (for $x_i = 1$) and $v_i'$ (for $x_i = 0$) in base 10. Map each clause $C_j$ to two ``slack'' numbers $s_j, s_j'$. The target sum $T$ has digit 1 in each variable column and digit 4 in each clause column. The construction ensures that the only way to reach the target is to select exactly one of $\{v_i, v_i'\}$ for each variable (satisfying all clauses). The base-10 encoding prevents carries, making digit-wise reasoning straightforward.
 
 \item \textbf{Clique $\le_p$ Vertex Cover:} Given graph $G = (V,E)$ and parameter $k$, construct $\overline{G}$ (the complement graph). Then $G$ has a clique of size $k$ iff $\overline{G}$ has a vertex cover of size $n - k$. This follows from the observation that a set $S \subseteq V$ is a clique in $G$ iff $V \setminus S$ is a vertex cover in $\overline{G}$.
 
-\item \textbf{Vertex Cover $\le_p$ Hamiltonian Cycle:} This reduction introduces the \emph{selector gadget} and the \emph{constraint gadget}. Given a graph $G = (V,E)$ with $|V| = n$ and $|E| = m$, and a target $k$, construct a graph $H$ as follows. Create $k$ selector vertices $s_1, \dots, s_k$ (representing the $k$ vertices chosen in the vertex cover), and for each edge $e = (u,v) \in E$, build a 12-vertex constraint gadget that enforces the condition ``at least one of $u$ or $v$ is selected.'' The selector vertices are connected into a path, and the edge gadgets are arranged so that a Hamiltonian cycle in $H$ exists iff $G$ has a vertex cover of size $k$. Each edge gadget allows the path to traverse it only if the selector passes through one of the two endpoint vertices, effectively enforcing the edge coverage constraint.
+\item \textbf{Vertex Cover $\le_p$ Hamiltonian Cycle:} A standard polynomial-time reduction exists, but its selector and edge gadgets are nontrivial and must be specified and proved correct in full. The description “one gadget per edge” is only a roadmap: a valid construction must enforce both that selected vertices are represented consistently and that every gadget is visited exactly once. This item is therefore a schematic example, not a complete reduction proof.
 
-\item \textbf{Hamiltonian Cycle $\le_p$ TSP:} Given a graph $G = (V,E)$, construct a complete weighted graph $H$ on the same vertices. For each edge $e \in E$, set $w(e) = 1$. For each non-edge $(u,v) \notin E$, set $w(u,v) = 2$. Then $G$ has a Hamiltonian cycle iff $H$ has a TSP tour of cost exactly $|V|$ (any tour using a non-edge costs at least $|V|+1$). This reduction shows that even the metric TSP is NP-hard, though approximation algorithms exist.
+\item \textbf{Hamiltonian Cycle $\le_p$ decision-TSP:} Given a graph $G = (V,E)$, construct a complete weighted graph $H$ on the same vertices. For each edge $e \in E$, set $w(e) = 1$; for each non-edge set $w(u,v) = 2$. Then $G$ has a Hamiltonian cycle iff $H$ has a tour of cost at most $|V|$. The weights satisfy the triangle inequality, so this proves NP-hardness of the metric decision-TSP problem; the corresponding optimization problem is NP-hard as well.
 
 \item \textbf{3-SAT $\le_p$ Directed Hamiltonian Cycle:} Construct a graph with a ``variable ladder'' for each variable (a chain of vertices that can be traversed left-to-right or right-to-left, corresponding to true/false assignments) and a ``clause vertex'' for each clause. The variable ladders are connected so that the cycle's direction encodes the assignment, and clause vertices are inserted into the relevant ladders with forcing edges. The cycle must visit every clause vertex, which is possible only if each clause has at least one true literal. This reduction is more intricate than the others but demonstrates how nondeterministic choice (variable assignment) can be encoded as a spatial choice (path direction).
 
-\item \textbf{Subset Sum $\le_p$ Partition:} Given a set of numbers $A = \{a_1, \dots, a_n\}$ and a target $T$, construct a new set $B = \{a_1, \dots, a_n, 2S-T, S+T\}$ where $S = \sum_i a_i$. Then $A$ has a subset summing to $T$ iff $B$ can be partitioned into two equal-sum subsets. The two added numbers ``absorb'' the discrepancy between the subset sum and its complement.
+\item \textbf{Subset Sum $\le_p$ Partition:} For the standard nonnegative-integer version with $0\le T\le S$, where $A = \{a_1, \dots, a_n\}$ and $S = \sum_i a_i$, construct $B = \{a_1, \dots, a_n, 2S-T, S+T\}$. The total of $B$ is $4S$, so a partition into equal sums has target $2S$. If a subset of $A$ sums to $T$, pair it with $2S-T$; the complement pairs with $S+T$. Conversely, an equal partition must place the two added numbers on opposite sides (under the stated nonnegative assumptions), and then its restriction to $A$ yields a subset summing to $T$. The two added numbers ``absorb'' the discrepancy between the subset sum and its complement.
 
 \item \textbf{Vertex Cover $\le_p$ Set Cover:} Given graph $G = (V,E)$, create a universe $U = E$ (the set of edges). For each vertex $v \in V$, create a set $S_v = \{ e \in E \mid e \text{ is incident to } v \}$. Then $G$ has a vertex cover of size $k$ iff the set system $\{S_v\}_{v \in V}$ has a set cover of size $k$. This reduction is immediate from the definitions: a vertex cover is precisely a set of vertices whose incident edges cover all edges.
 
 \item \textbf{3-SAT $\le_p$ Exact Cover by 3-Sets (X3C):} Given a 3-CNF formula, construct a universe and 3-element subsets representing assignments to variables and satisfaction of clauses. The variable gadgets produce multiple disjoint 3-sets that force a consistent truth assignment; the clause gadgets ensure that at least one literal per clause is true. The X3C instance has an exact cover iff the original formula is satisfiable.
 
-\item \textbf{3-Colorability $\le_p$ Planar 3-Colorability:} This reduction requires constructing a planar graph 4-cycle that simulates edge crossings using a planar crossover gadget. The existence of a planar crossover for 3-coloring (and its lack for 2-coloring) shows the subtlety of planar constraint satisfaction. The crossover gadget is a graph of 18 vertices that allows two edges to cross without creating spurious color constraints.
+\item \textbf{3-Colorability $\le_p$ Planar 3-Colorability:} A reduction, when used, must replace crossings by a specified planar crossover gadget and prove that its boundary-color interface preserves exactly the intended constraints. The gadget size is construction-dependent; an unsupported vertex count is not part of the theorem.
 \end{itemize}
 
 Every Karp reduction can be understood as a composition of \emph{gadgets}. A gadget is a small graph (or set of numbers, or subformula) that implements a logical constraint. The three fundamental gadget types are:
@@ -255,7 +255,7 @@ Every Karp reduction can be understood as a composition of \emph{gadgets}. A gad
 
 Mastering these three gadget types is the key to proving new NP-completeness results. The art lies in designing gadgets that are simple enough to be verifiable but expressive enough to encode arbitrary computations. Most NP-completeness proofs in the literature combine these three elements in problem-specific ways.
 
-A classic example of gadget design is the \emph{crossover gadget} used in planar graph reductions. When reducing to a planar problem (like Planar 3-Colorability or Planar Hamiltonian Cycle), edges in the source graph may cross in the plane. A crossover gadget replaces the crossing with a small planar subgraph that simulates the crossing without violating planarity. For 3-Colorability, the crossover gadget is an 18-vertex graph that allows any 3-coloring of the four boundary vertices as long as the two ``wires'' are colored consistently. This gadget is planar, so the resulting graph remains planar, proving that Planar 3-Colorability is NP-complete.
+A classic example of gadget design is the \emph{crossover gadget} used in planar graph reductions. When reducing to a planar problem (like Planar 3-Colorability or Planar Hamiltonian Cycle), edges in the source graph may cross in the plane. A crossover gadget replaces the crossing with a small planar subgraph that simulates the crossing without violating planarity. Standard reductions use a constant-size planar gadget whose boundary colors encode two independent wires; the exact vertex count and interface depend on the chosen gadget. This preserves the reduction while keeping the resulting graph planar.
 
 Karp's paper ``Reducibility Among Combinatorial Problems'' did more than list 21 NP-complete problems — it established the \emph{methodology} of NP-completeness proofs. Before Karp, the only known NP-complete problem was SAT (Cook), and proving a new problem NP-complete meant reducing from SAT (which involved encoding TM computations — a tedious process). Karp showed that reductions could be chained: once SAT reduces to 3-SAT, and 3-SAT reduces to Clique, and Clique reduces to Vertex Cover, any new problem need only be connected to this web at its nearest neighbor. This ``transitive closure'' property of reductions makes NP-completeness practical as a classification tool.
 
@@ -268,10 +268,10 @@ Beyond Karp's original 21, thousands of problems are now known to be NP-complete
 \begin{itemize}
 \item \textbf{Integer Linear Programming (ILP):} Given an $m \times n$ integer matrix $A$ and a vector $b \in \mathbb{Z}^m$, does there exist $x \in \mathbb{Z}^n$ such that $Ax \le b$? ILP is NP-complete via reduction from SAT: each clause becomes a linear inequality. ILP remains NP-complete even when variables are restricted to $\{0,1\}$ (0-1 ILP).
 \item \textbf{Bin Packing:} Given a set of items with sizes $s_1, \dots, s_n$, bin capacity $C$, and target $k$, can the items be packed into $k$ bins? NP-complete via reduction from Partition. Bin packing is one of the most practically significant NP-complete problems (shipping, resource allocation).
-\item \textbf{Graph Isomorphism:} Is $G_1 \cong G_2$? Not known NP-complete (if it were, PH collapses to $\Sigma_2^p$). In 2015, Babai gave a quasipolynomial-time algorithm ($2^{(\log n)^{O(1)}}$). The current best known algorithm runs in $2^{\tilde{O}(\sqrt{n})}$ time.
+\item \textbf{Graph Isomorphism:} Is $G_1 \cong G_2$? Not known NP-complete (if it were, PH collapses to $\Sigma_2^p$). Babai gave a quasipolynomial-time algorithm in 2015; the precise best bounds and implementations are an active area, so no single ``current best'' running-time slogan is needed here.
 \item \textbf{Minesweeper Consistency:} Given a Minesweeper board configuration, is it consistent with some placement of mines? NP-complete via reduction from SAT (Kaye 2000). This result is notable because Minesweeper is a popular computer game — the proof demonstrates that even casual games can encode universal computation.
 \item \textbf{Sudoku:} Solving an $n \times n$ Sudoku (with $n$ rectangular subgrids) is NP-complete. The standard $9 \times 9$ Sudoku is of constant size and thus trivially in P; the complexity arises when the grid size is allowed to vary.
-\item \textbf{Protein Folding (HP model):} Given a sequence of amino acids modeled as hydrophobic (H) and polar (P) beads on a 2D or 3D lattice, find a folding that maximizes H-H contacts — NP-complete in 2D and 3D. This connects complexity theory to structural biology.
+\item \textbf{Protein Folding (HP model):} Given a sequence of amino acids modeled as hydrophobic (H) and polar (P) beads on a specified lattice, find a folding that maximizes H-H contacts. Decision versions are NP-complete for several standard 2D and 3D HP formulations; the result is model-dependent and does not classify physical protein folding in general.
 \end{itemize}
 
 \subsection{The Structure of NP (Ladner's Theorem)}
@@ -282,32 +282,22 @@ If $\mathsf{P} \neq \mathsf{NP}$, then there exist languages in $\mathsf{NP} \se
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-Let $A_1, A_2, \dots$ be an enumeration of all polynomial-time Turing machines, and let $B_1, B_2, \dots$ be an enumeration of all polynomial-time reductions. We construct a language $L \in \mathsf{NP} \setminus \mathsf{P}$ that is not NP-complete by a \emph{delayed diagonalization} argument.
-
-Define a polynomial-time computable function $f$ that takes inputs $x$ and outputs a modified version $f(x)$. The construction proceeds in stages. At stage $i$, we ensure that either $L$ is not decided by machine $A_i$ (so $L \notin \mathsf{P}$) or that $L$ is not reducible to SAT via reduction $B_i$ (so $L$ is not NP-complete). 
-
-Formally, let $L_0 = \mathsf{SAT}$ and for each $i$, define:
-\[
-L = \{ x \in \{0,1\}^* \mid x \in \mathsf{SAT} \text{ and } f(|x|) \text{ is even} \}
-\]
-where $f$ is a function that grows extremely slowly, constructed to avoid polynomial-time detection. Specifically, $f(n)$ equals the smallest $i \le \log \log n$ such that either $A_i$ incorrectly decides SAT on inputs of size $\le n$, or $B_i$ fails to be a valid reduction from SAT to itself. If no such $i$ exists, $f(n) = \lfloor \log \log n \rfloor$.
-
-This function $f$ ensures that $L$ is in NP (since SAT is in NP and $f(|x|)$ is easy to compute), is not in P (because if it were, we could derive a contradiction for some $A_i$), and is not NP-complete (because if SAT $\le_p L$, then SAT $\le_p$ SAT via a composition that would be detected at some stage). The key technical challenge is ensuring $f$ is computable in polynomial time — this uses the fact that evaluating $A_i$ and $B_i$ on inputs of size $n$ takes at most $n^{\log^* n}$ time, which is still polynomial in $n$ for the careful choice of the enumeration.
+Ladner's proof is a delayed diagonalization, not the simple padding or parity-filter construction suggested by the statement above. Enumerate all polynomial-time deciders and all polynomial-time many-one reductions from SAT. Build a language in stages, reserving increasingly long input-length intervals for successive requirements. A decider requirement is met by making the language disagree with the corresponding machine on a carefully chosen input, while a reduction requirement is met by making the proposed reduction fail on a carefully chosen SAT instance. The construction changes the language only in a controlled, slowly delayed way so that membership still has polynomial-size certificates. If $\mathsf{P}\ne\mathsf{NP}$, the schedule can be arranged so every polynomial-time decider and every proposed reduction is eventually defeated. The resulting language lies in $\mathsf{NP}\setminus\mathsf{P}$ and is not NP-complete. The full construction is technical; the key lesson is that both diagonalization and preservation of NP verification must be handled simultaneously.
 \end{proof}
 
 Candidate NP-intermediate problems: \textbf{Graph Isomorphism}, \textbf{Factoring} (decision version: given $n$ and $m$, does $n$ have a nontrivial factor $\le m$?), \textbf{Discrete Log}, \textbf{Minimum Circuit Size Problem (MCSP)}. Despite decades of effort, none of these has been proven NP-complete or shown to be in P. Factoring is in BQP (Shor's algorithm) but not known to be in P. MCSP is in NP but its exact complexity remains one of the deepest open problems in complexity theory.
 
-The existence of NP-intermediate problems (assuming P $\neq$ NP) is intimately connected to cryptography. One-way functions (functions that are easy to compute but hard to invert) exist iff P $\neq$ NP and some additional structure holds. The canonical candidate one-way function — integer multiplication (easy) vs factoring (hard) — is a candidate NP-intermediate problem. This is no coincidence: if a problem is NP-complete, it is ``hard in the worst case'' but not necessarily ``hard on average,'' which is what cryptography requires. NP-intermediate problems like factoring and discrete log provide exactly the average-case hardness that cryptography needs.
+The existence of NP-intermediate problems (assuming $\mathsf{P}\ne\mathsf{NP}$) is related to, but does not by itself establish, cryptographic hardness. One-way functions imply $\mathsf{P}\ne\mathsf{NP}$, while the converse is open because cryptography requires an appropriate average-case and inversion-hardness structure. Integer multiplication/factoring and discrete logarithms are important candidates, but neither has been proved to supply all of the required assumptions. Worst-case NP-hardness alone does not automatically give average-case hardness.
 
 \subsection{Completeness for Other Classes}
 \label{sec:np:other_complete}
 
 \begin{itemize}
-\item \textbf{PSPACE-complete:} QBF (Quantified Boolean Formula): $\exists x_1 \forall x_2 \exists x_3 \dots \phi(x_1,\dots,x_n)$. The alternation of quantifiers captures the full power of polynomial space. Other PSPACE-complete problems: Generalized Geography (a game on directed graphs), Go on $n \times n$ board (with Japanese rules), Hex, and many two-player combinatorial games.
+\item \textbf{PSPACE-complete:} QBF (Quantified Boolean Formula): $\exists x_1 \forall x_2 \exists x_3 \dots \phi(x_1,\dots,x_n)$. The alternation of quantifiers captures the full power of polynomial space. Other PSPACE-complete problems include Generalized Geography (a game on directed graphs), generalized versions of Go and Hex, and many other two-player combinatorial games; the exact rules and input encoding matter.
 \item \textbf{EXP-complete:} Generalized Chess on $n \times n$ board (with suitable generalization of rules), the equivalence problem for regular expressions with squaring, succinct circuit problems (where input is a circuit describing a larger structure).
 \item \textbf{NEXP-complete:} Succinct 3-SAT (input is a circuit that describes a 3-CNF formula exponentially larger than the input size). The existence of NEXP-complete problems not in NP (unless NEXP = EXP = NP) shows the power of succinct representations.
 \item \textbf{$\Sigma_k^P$-complete:} $\Sigma_k$-SAT (alternating quantifiers with $k$ alternations). The polynomial hierarchy $\PH = \bigcup_k \Sigma_k^P$ has natural complete problems at each level, providing a fine-grained classification of problems above NP.
-\item \textbf{\#P-complete:} Counting versions of NP-complete problems. \#SAT (count satisfying assignments), \#3-SAT, permanent of a 0-1 matrix. Toda's theorem (1991): $\PH \subseteq \mathsf{P}^{\#\mathsf{P}}$ — the entire polynomial hierarchy can be solved by a single query to a \#P oracle. This is one of the most surprising results in complexity theory.
+\item \textbf{\#P-complete:} Counting versions of NP-complete problems. \#SAT (count satisfying assignments), \#3-SAT, permanent of a 0-1 matrix. Toda's theorem (1991): $\PH \subseteq \mathsf{P}^{\#\mathsf{P}}$ — the entire polynomial hierarchy is contained in polynomial time with access to a \#P oracle; the exact number and adaptivity of queries are part of the oracle-machine model.
 \end{itemize}
 
 \#P-completeness shows that even when decision is easy (matching in bipartite graphs is in P), counting can be hard (the permanent is \#P-complete). This is the ``easy decision, hard counting'' phenomenon, which has significant implications for statistical physics (counting independent sets, satisfying assignments of random formulas) and Bayesian inference (computing partition functions). The dichotomy between easy decision and hard counting is a recurring theme in complexity theory.
@@ -318,7 +308,7 @@ The existence of NP-intermediate problems (assuming P $\neq$ NP) is intimately c
 One of the deepest results in complexity theory:
 
 \begin{theorem}[PCP Theorem (Arora-Lund-Motwani-Sudan-Szegedy 1992; Dinur 2007)]
-$\mathsf{NP} = \mathsf{PCP}(\log n, 1)$.
+$\mathsf{NP} = \mathsf{PCP}_{1/3,1/3}(O(\log n),O(1))$: every NP language has a verifier using logarithmically many random bits and reading only constantly many proof bits, with completeness at least $2/3$ and soundness at most $1/3$ (equivalent constant parameters follow by amplification).
 \end{theorem}
 
 A \emph{PCP verifier} for language $L$ is a probabilistic polynomial-time verifier that, given input $x$ and oracle access to a proof $\pi$:
@@ -329,7 +319,7 @@ A \emph{PCP verifier} for language $L$ is a probabilistic polynomial-time verifi
 \item \textbf{Randomness complexity:} Uses $O(\log n)$ random bits.
 \end{itemize}
 
-This means: \emph{Every NP proof can be rewritten so that its validity can be checked by reading only a constant number of bits!} This is a dramatic reformulation of NP: instead of requiring a verifier to read the entire proof (which might be exponentially long in $n$), the PCP theorem says that any proof can be encoded into a format where spot-checking just a constant number of bits suffices for high-confidence verification.
+This means: \emph{Every NP proof can be rewritten so that its validity can be checked by reading only a constant number of bits!} This is a dramatic reformulation of NP: instead of requiring a verifier to read an entire polynomial-length proof, the PCP theorem says that the proof can be encoded into a polynomial-length format where spot-checking just a constant number of bits suffices for high-confidence verification.
 
 The PCP theorem is equivalent to the statement that approximating Max-3SAT (finding an assignment that satisfies the maximum number of clauses) is NP-hard within a certain constant factor. This connection between proof checking and approximation is the key to most modern inapproximability results.
 
@@ -338,7 +328,7 @@ The PCP theorem is equivalent to the statement that approximating Max-3SAT (find
 Dinur's combinatorial proof (2007) avoids the heavy algebraic machinery of the original proof and instead relies on iterative graph-theoretic operations:
 
 \begin{enumerate}
-\item \textbf{Constraint Graph Formulation:} Represent an NP problem (e.g., 3-SAT) as a constraint graph $G = (V,E)$ where vertices represent variables, edges represent constraints, and each edge is labeled with a constraint (a relation on the vertex labels). The goal is to find a labeling satisfying as many constraints as possible. The initial graph has the property that if the formula is satisfiable, all constraints can be satisfied; otherwise, at least a $1/m$ fraction are violated (where $m$ is the number of constraints).
+\item \textbf{Constraint Graph Formulation:} Represent an NP problem (e.g., 3-SAT) as a constraint graph $G = (V,E)$ where vertices represent variables, edges represent constraints, and each edge is labeled with a constraint (a relation on the vertex labels). The goal is to find a labeling satisfying as many constraints as possible. PCP gap reductions transform the instance so that satisfiable inputs allow all constraints to be satisfied, while unsatisfiable inputs force a constant fraction of constraints to be violated; the gap and construction are reduction-dependent.
 
 \item \textbf{Preprocessing:} Convert $G$ to a 3-regular expander graph with constraints on edges. Preprocessing involves three operations:
 \begin{itemize}
@@ -364,21 +354,21 @@ The beauty of Dinur's proof is that it replaces the algebraic machinery (low-deg
 
 \subsubsection*{From PCP to Hardness of Approximation}
 
-The PCP theorem $\iff$ hardness of approximation for Max-CSP problems:
+The PCP theorem yields hardness-of-approximation results for Max-CSP problems; the exact threshold and required complexity assumption depend on the reduction:
 
-\begin{theorem}[Håstad 2001: Optimal Inapproximability]
-Assuming P $\neq$ NP:
+\begin{theorem}[Representative inapproximability results]
+The following results illustrate the dependence on the problem variant and on the complexity assumption:
 \begin{itemize}
-\item \textbf{Max-3SAT:} No $(7/8 + \epsilon)$-approximation. The random assignment satisfies $7/8$ of clauses in expectation, so this is tight.
-\item \textbf{Max-Clique:} No $n^{1-\epsilon}$-approximation for any $\epsilon > 0$. This is an extremely strong inapproximability — even a very weak approximation is NP-hard.
+\item \textbf{Max-3SAT:} No $(7/8 + \epsilon)$-approximation unless $\mathsf{P}=\mathsf{NP}$, for every fixed $\epsilon>0$. The random assignment satisfies $7/8$ of clauses in expectation, so this is tight for the standard unweighted formulation.
+\item \textbf{Max-Clique:} No $n^{1-\epsilon}$-approximation for any fixed $\epsilon > 0$ unless $\mathsf{P}=\mathsf{NP}$, under the standard formulation. This is an extremely strong inapproximability — even a very weak approximation is hard.
 \item \textbf{Vertex Cover:} No $(1.36 - \epsilon)$-approximation (Dinur-Safra 2002). Improved to $2 - \epsilon$ under UGC, matching the simple 2-approximation.
-\item \textbf{Set Cover:} No $(1 - \epsilon) \ln n$-approximation (Feige 1998). This matches the greedy $\ln n + O(1)$ approximation, establishing optimality.
-\item \textbf{Max-Cut:} No $(16/17 + \epsilon)$-approximation (Håstad 2001). Under UGC, the Goemans-Williamson SDP gives the optimal ratio of $\alpha_{\text{GW}} \approx 0.878$.
-\item \textbf{Max-2SAT:} No $(21/22 + \epsilon)$-approximation (Håstad 2001). Under UGC, the optimal ratio matches the SDP-based algorithm.
+\item \textbf{Set Cover:} No $(1 - \epsilon) \ln n$-approximation under Feige's stronger complexity assumption (unless NP has quasi-polynomial-time algorithms). This matches the greedy $\ln n + O(1)$ approximation up to lower-order terms; it does not follow from merely $\mathsf{P}\ne\mathsf{NP}$.
+\item \textbf{Max-Cut:} No $(16/17 + \epsilon)$-approximation under the relevant NP-hardness result. Under UGC, the Goemans--Williamson SDP gives the optimal ratio of $\alpha_{\text{GW}} \approx 0.878$.
+\item \textbf{Max-2SAT:} No $(21/22 + \epsilon)$-approximation under the corresponding NP-hardness result. Under UGC, the optimal ratio matches the appropriate SDP-based bound.
 \end{itemize}
 \end{theorem}
 
-These are \emph{optimal} because greedy or random algorithms achieve these ratios. The theory of approximation algorithms thus attains a mathematical completeness: for many fundamental problems, we now know exactly how well we can approximate them in polynomial time (assuming P $\neq$ NP or the UGC).
+Some of these bounds are tight under the stated assumptions, while others are landmark upper or lower bounds. The approximation landscape is problem-specific: one must track whether a claim assumes $\mathsf{P}\ne\mathsf{NP}$, the Unique Games Conjecture, or a stronger hypothesis.
 
 The PCP theorem was the culmination of a decade of work. In 1990, Feige, Goldwasser, Lovász, Safra, and Szegedy showed that approximating Max-Clique is hard, introducing the idea of ``babai'' protocols. In 1991, Babai, Fortnow, and Lund proved NEXP = MIP (multiple interactive provers), establishing that interactive proofs with multiple provers have enormous power. This was followed by the work of Arora, Lund, Motwani, Sudan, and Szegedy (1992) who proved the full PCP theorem. The original proof was over 100 pages and used sophisticated algebraic techniques (low-degree polynomials, Fourier analysis over finite fields, recursive composition). Dinur's 2007 combinatorial proof reduced the proof to lecture-length, making the theorem accessible to a much wider audience.
 
@@ -397,11 +387,11 @@ A Unique Games instance is a constraint satisfaction problem over a set of varia
 
 If true, UGC implies optimal inapproximability for \emph{all} Max-CSP problems (Raghavendra 2008): the best polynomial-time approximation ratio equals the integrality gap of the basic SDP relaxation. This is an astonishingly sweeping result — it says that a single algorithmic paradigm (the natural SDP relaxation) is optimal for an entire class of optimization problems. Deep connections to metric embeddings (Goemans-Linial), integrality gaps of SDP hierarchies (Lasserre, Sum-of-Squares).
 
-Raghavendra's theorem works as follows: for any constraint satisfaction problem (CSP) with domain size $q$ and constraint arity $k$, the optimal polynomial-time approximation ratio (assuming UGC) is equal to $\alpha^*$, where $\alpha^*$ is the maximum fraction of constraints that can be satisfied by a solution to the canonical SDP relaxation. This SDP relaxation places indicator vectors for each possible assignment to each variable, with the constraint that $\|v_i^{(a)}\|^2 = \sum_a \|v_i^{(a)}\|^2 = 1$, and relaxes the integrality constraints using the triangle inequality. The SDP value $\alpha^*$ is the optimum of this relaxation, and Raghavendra showed that achieving any approximation ratio better than $\alpha^*$ is UG-hard. Moreover, $\alpha^*$ itself can be achieved in polynomial time by rounding the SDP solution using a universal rounding algorithm based on random hyperplane rounding.
+Raghavendra's theorem says, informally, that for each fixed finite-domain Max-CSP, assuming the Unique Games Conjecture, the best polynomial-time approximation threshold is characterized by the integrality gap of an appropriate canonical SDP. The SDP uses vector representations of local assignments and relaxes the integral consistency constraints. Beating the threshold is UG-hard, while matching it requires the corresponding rounding theorem; it is not a claim that one generic hyperplane-rounding formula solves every CSP.
 
-The practical consequence: for any CSP, one can compute the UGC-optimal approximation ratio by simply evaluating the integrality gap of the basic SDP. This ``recipe'' has been applied to Max-Cut ($\alpha_{\text{GW}} \approx 0.878$), Max-2SAT ($\alpha \approx 0.940$), and hundreds of other problems.
+The practical consequence is a conditional characterization, not a universally easy numerical recipe: for a fixed CSP one must specify the canonical SDP, analyze its integrality gap, and supply the corresponding rounding theorem. This framework has been applied to Max-Cut ($\alpha_{\text{GW}} \approx 0.878$), Max-2SAT ($\alpha \approx 0.940$), and many other problems.
 
-Despite intensive effort, the Unique Games Conjecture remains unresolved. Khot and Moshkovitz (2016) proved a ``gap amplification'' theorem for unique games that makes progress toward resolution. Subexponential algorithms for unique games (Arora-Barak-Steurer 2015) show that the problem is not NP-hard under the exponential time hypothesis (ETH) in the subexponential regime. A resolution of the UGC — either a proof or a disproof — would be one of the most significant results in computational complexity.
+Despite intensive effort, the Unique Games Conjecture remains unresolved. Khot and Moshkovitz (2016) proved a ``gap amplification'' theorem for unique games that makes progress toward resolution. Subexponential algorithms for relevant unique-games regimes (Arora--Barak--Steurer 2015) constrain what an NP-hardness reduction could imply: a suitable subexponential NP-hardness result would contradict ETH. A resolution of the UGC — either a proof or a disproof — would be one of the most significant results in computational complexity.
 
 \subsubsection*{Average-Case Complexity}
 \refstepcounter{subsubsection}\label{sec:np:averagecase}
@@ -418,7 +408,7 @@ and $A$ runs in time polynomial in $n$ on average.
 
 Impagliazzo's Five Worlds (1995) classify the possible relationships between worst-case and average-case hardness:
 \begin{itemize}
-\item \textbf{Algorithmica:} P = NP. Cryptography is impossible.
+\item \textbf{Algorithmica:} P = NP. Standard computational one-way functions cannot exist, so cryptography cannot rely on computational hardness in the usual way; information-theoretic schemes such as the one-time pad remain conceptually possible with suitable key distribution.
 \item \textbf{Heuristica:} NP is hard in the worst case but easy on average (AvgP = DistNP). No one-way functions exist.
 \item \textbf{Pessiland:} One-way functions exist but no public-key cryptography (since hard-on-average NP problems exist but no trapdoor functions).
 \item \textbf{Minicrypt:} One-way functions exist, including public-key encryption based on specific problems like factoring.
@@ -438,7 +428,7 @@ A problem with parameter $k$ is \emph{fixed-parameter tractable} (FPT) if it can
 
 The W-hierarchy classifies parameterized problems by difficulty:
 \begin{itemize}
-\item \textbf{FPT:} $k$-Vertex Cover ($O(1.2738^k + kn)$ using kernelization + branching), $k$-SAT (bounded clause width), $k$-path (color-coding).
+\item \textbf{FPT:} $k$-Vertex Cover ($O(1.2738^k + kn)$ using kernelization + branching), $k$-Path (color-coding), and many problems parameterized by treewidth.
 \item \textbf{W[1]-complete:} $k$-Clique, $k$-Independent Set. Problems complete for W[1] are believed not to be FPT (i.e., no algorithm of the form $f(k) \cdot n^{O(1)}$ exists).
 \item \textbf{W[2]-complete:} $k$-Dominating Set, $k$-Set Cover.
 \item \textbf{W[P]:} The class of problems solvable by nondeterministic Turing machines with $f(k) \log n$ nondeterministic steps. Contains the entire W-hierarchy.
@@ -455,7 +445,7 @@ A \emph{kernelization} algorithm for a parameterized problem reduces an instance
 \item $k' \le k$.
 \item $(I,k)$ is a yes-instance iff $(I',k')$ is a yes-instance.
 \end{itemize}
-A problem is FPT iff it has a kernelization (not necessarily polynomial-sized).
+A problem is FPT iff it has a kernelization when the kernelization procedure is allowed fixed-parameter running time; under the stricter standard definition requiring the reduction itself to run in polynomial time, kernelizability is a stronger property. A kernel need not be polynomial in $k$ unless a polynomial-kernel result is proved separately.
 \end{definition}
 
 For $k$-Vertex Cover, the classic kernel is: while there exists a vertex with degree $> k$, include it in the cover and remove it and its incident edges (since covering its edges requires either it or all $>k$ neighbors, but we can only include $k$ vertices in the cover). After removing, if more than $k^2$ edges remain, the instance is surely unsatisfiable. Otherwise, the remaining graph has at most $2k^2$ vertices and $k^2$ edges, giving a kernel of size $O(k^2)$.
@@ -469,7 +459,7 @@ While NP-completeness tells us that certain problems likely require super-polyno
 
 Key hypotheses:
 \begin{itemize}
-\item \textbf{Exponential Time Hypothesis (ETH):} 3-SAT cannot be solved in $2^{o(n)}$ time. Strengthened to SETH (Strong ETH): $k$-SAT requires $2^{n - o(n)}$ time.
+\item \textbf{Exponential Time Hypothesis (ETH):} 3-SAT cannot be solved in $2^{o(n)}$ time. SETH is the stronger limiting statement that, as the clause width $k$ grows, the best $k$-SAT exponent approaches $1$; it is not a claim that every fixed-width $k$-SAT problem requires $2^{n-o(n)}$ time.
 \item \textbf{Orthogonal Vectors Hypothesis (OVH):} Given two sets $A,B \subseteq \{0,1\}^d$, deciding if there exist $a \in A, b \in B$ with $a \cdot b = 0$ requires $n^{2-o(1)}$ time for $d = \omega(\log n)$.
 \item \textbf{3SUM Hypothesis:} Given $n$ integers, deciding if any three sum to zero requires $n^{2-o(1)}$ time.
 \item \textbf{APSP Hypothesis:} The all-pairs shortest path problem in weighted $n$-vertex graphs requires $n^{3-o(1)}$ time.
@@ -477,21 +467,21 @@ Key hypotheses:
 
 Fine-grained reductions showing equivalence:
 \begin{itemize}
-\item \textbf{3SAT $\le_{FR}$ OV:} OV hardness based on SETH. CNF-SAT with $n$ variables and $m = n$ clauses reduces to OV in $n$ dimensions. This implies that OV requires $n^{2-o(1)}$ time under SETH.
+\item \textbf{3SAT $\le_{FR}$ OV:} Under the standard sparsification and parameter-preserving reductions, CNF-SAT instances yield OV instances with near-linear set sizes and dimension $\omega(\log n)$. This implies the usual near-quadratic OV lower bound under SETH, with parameters depending on the reduction.
 \item \textbf{OV $\le_{FR}$ Edit Distance:} OV reduces to computing edit distance between two strings of length $O(n^{1+o(1)})$, showing that $O(n^{2-\epsilon})$ edit distance would refute SETH (Bringmann 2014).
 \item \textbf{OV $\le_{FR}$ LCS:} Longest Common Subsequence requires $n^{2-o(1)}$ time under SETH.
 \item \textbf{3SUM $\le_{FR}$ Collinearity:} Testing if any three points in the plane are collinear is 3SUM-hard.
 \item \textbf{APSP $\le_{FR}$ Negative Triangle:} Detecting negative weight triangles in graphs is as hard as APSP.
-\item \textbf{APSP $\le_{FR}$ Diameter:} Computing the diameter of a graph in weighted graphs is APSP-hard.
+\item \textbf{APSP $\le_{FR}$ Diameter:} In suitable directed, weighted graph models, exact diameter computation is APSP-hard; the statement is variant- and encoding-dependent.
 \end{itemize}
 
-The consequences of these reductions are deep. For example, the Edit Distance problem — one of the most fundamental in computational biology — cannot be solved in $O(n^{2-\epsilon})$ time for any $\epsilon > 0$ unless SETH fails. This rules out truly subquadratic algorithms for edit distance, matching the best known algorithms (which are $O(n^2/\log^2 n)$). Similarly, the $O(n^{(k-1)d+1})$ dynamic programming for $k$-Clique is essentially optimal under ETH.
+The consequences of these reductions are deep. For example, in the standard formulation and model, the Edit Distance problem cannot be solved in $O(n^{2-\epsilon})$ time for any fixed $\epsilon > 0$ unless SETH fails. This is a conditional barrier against truly subquadratic algorithms, not a claim that every implementation has the same running time. Analogous conditional lower bounds apply to several parameterized and dynamic-programming problems, but their exponents depend on the exact parameterization and input representation.
 
-A landmark result of fine-grained complexity is the \emph{hardness of approximation in P} — that even polynomial-time solvable problems may have lower bounds on their time complexity for achieving a given approximation ratio. For example, under SETH, approximating edit distance within any constant factor requires $n^{2-o(1)}$ time (Rubinstein 2017). This extends the reach of fine-grained complexity beyond exact algorithms.
+A landmark result of fine-grained complexity is the \emph{hardness of approximation in P} — that even polynomial-time solvable problems may have lower bounds on their time complexity for achieving a given approximation ratio. For example, under SETH, certain constant-factor approximation guarantees for edit distance require $n^{2-o(1)}$ time in the relevant models (Rubinstein 2017). This extends the reach of fine-grained complexity beyond exact algorithms.
 
 The ``canonical'' fine-grained hardness framework (Vassilevska-Williams 2018) organizes problems into equivalence classes based on SETH, 3SUM, OVH, and APSP. Each hypothesis has a ``universal problem'' that captures the essential hardness of the class: OV for SETH, 3SUM for the 3SUM conjecture, and negative triangle detection for APSP. Reductions to and from these universal problems establish tight lower bounds for dozens of fundamental problems.
 
-The Strong Exponential Time Hypothesis (SETH) implies near-quadratic lower bounds for many basic problems: Edit Distance, LCS, Frechet Distance, and various graph distances. Understanding whether these lower bounds are tight — or whether SETH can be refuted — is one of the central open problems in fine-grained complexity. Recent work of Williams (2014) shows that SETH can be refuted---or at least, some cases of Orthogonal Vectors can be solved faster---using circuit analysis techniques.
+The Strong Exponential Time Hypothesis (SETH) implies near-quadratic lower bounds for many basic problems: Edit Distance, LCS, Fréchet Distance, and various graph distances. Understanding whether these lower bounds are tight — or whether SETH can be refuted — is one of the central open problems in fine-grained complexity. Faster algorithms for the relevant universal problems would refute the corresponding hypotheses; existing circuit-analysis results should not be read as such a refutation.
 
 \subsubsection*{Proof Complexity}
 \refstepcounter{subsubsection}\label{sec:np:proofcomplexity}
@@ -514,7 +504,7 @@ Specific proof systems and their known lower bounds:
 
 The connection to circuit complexity (Razborov-Rudich 1997): natural proofs for circuit lower bounds would imply that certain pseudorandom generators don't exist, which would in turn imply lower bounds for proof systems. Conversely, proof complexity lower bounds (e.g., feasible interpolation) can separate computational classes.
 
-A particularly elegant result in proof complexity is the \emph{width lower bound} for resolution. Ben-Sasson and Wigderson (2001) showed that the resolution width (the size of the largest clause in a proof) lower bounds the proof length exponentially: any resolution proof of width $w$ has length at least $2^{\Omega(w - n)}$. This connects the combinatorial difficulty of a formula (its width in resolution) to its proof length. For random 3-SAT formulas, the width is $\Omega(n)$, implying exponential resolution lower bounds — explaining why CDCL solvers (which are resolution-based) fail on random instances at the phase transition.
+A particularly elegant result in proof complexity is the \emph{width lower bound} for resolution. Ben-Sasson and Wigderson (2001) showed, in a standard formulation, that if a CNF on $n$ variables has minimum refutation width $w$ (above the width of its clauses), then every resolution refutation has length at least $2^{\Omega((w-w_0)^2/n)}$, with formulation-dependent constants and width baseline $w_0$. For random 3-SAT formulas, linear width yields exponential resolution lower bounds — explaining why CDCL solvers (which are resolution-based) can require exponential-size proofs on hard instances near the phase transition.
 
 The relationship between SAT solving and proof complexity is deep and bidirectional. Every run of a CDCL solver with clause learning produces a resolution refutation of the input formula, and conversely, every resolution refutation can be simulated (inefficiently) by a CDCL solver. This means that lower bounds on resolution imply limitations on CDCL solvers, and improved SAT solving algorithms correspond to more powerful proof systems.
 
@@ -530,12 +520,12 @@ NP-completeness forbids exact, worst-case polynomial algorithms --- but that is 
 \subsubsection*{The Approximation Ratio}
 
 \begin{definition}[Approximation Ratio]
-Let $\Pi$ be an optimization problem and let $\mathsf{OPT}(x)$ denote the optimum value on instance $x$. An algorithm is an $\alpha$-approximation for $\Pi$ if on every instance $x$ it runs in polynomial time and returns a solution of value at least $\mathsf{OPT}(x)/\alpha$ (for maximization) or at most $\alpha \cdot \mathsf{OPT}(x)$ (for minimization).
+Let $\Pi$ be an optimization problem and let $\mathsf{OPT}(x)$ denote the optimum value on instance $x$. For a maximization problem, an algorithm is an $\alpha$-approximation, with $0<\alpha\le 1$, if it runs in polynomial time and returns a solution of value at least $\alpha\,\mathsf{OPT}(x)$ on every instance. For a minimization problem, an $\alpha$-approximation, with $\alpha\ge 1$, returns a solution of value at most $\alpha\,\mathsf{OPT}(x)$.
 \end{definition}
 
-The ratio is a contract between algorithm and analyst: it trades the impossible guarantee of optimality for a provable, multiplicative bound. A \emph{polynomial-time approximation scheme} (PTAS) strengthens this: for every $\epsilon > 0$ there is a $(1+\epsilon)$-approximation running in time polynomial in $|x|$ (for fixed $\epsilon$). An \emph{FPTAS} adds the requirement that the running time is also polynomial in $1/\epsilon$ --- the strongest practical notion of ``arbitrarily close to optimal.''
+The ratio is a contract between algorithm and analyst: it trades the impossible guarantee of optimality for a provable, multiplicative bound. A \emph{polynomial-time approximation scheme} (PTAS) strengthens this: for every $\epsilon>0$ there is a $(1-\epsilon)$-approximation for maximization problems and a $(1+\epsilon)$-approximation for minimization problems, running in time polynomial in $|x|$ for fixed $\epsilon$. An \emph{FPTAS} additionally requires the running time to be polynomial in $1/\epsilon$ --- the strongest standard notion of ``arbitrarily close to optimal.''
 
-The ratio reframes the hardness: the question ``is this problem hard?'' becomes ``\emph{how} hard?'' --- a hierarchy of ever-weaker guarantees (a 2-approximation, a $\ln n$-approximation, an $n^{1-\epsilon}$-approximation, no finite ratio at all) that mirrors the hierarchies of earlier chapters. NP-hardness says only where the bottom of this ladder is.
+The ratio reframes the hardness: the question ``is this problem hard?'' becomes ``\emph{how} hard?'' --- a hierarchy of ever-weaker guarantees (a 2-approximation for minimization, a constant-factor maximization guarantee, an $n^{1-\epsilon}$-scale guarantee, or no finite ratio at all) that mirrors the hierarchies of earlier chapters. NP-hardness says only where the bottom of this ladder is.
 
 \subsubsection*{Two Canonical Algorithms}
 
@@ -545,9 +535,9 @@ The simplest results already display the defining move. \emph{Vertex cover} has 
 
 \subsubsection*{The Boundary Is Sharp}
 
-The deepest fact is that these bounds are not heuristic --- they are optimal. Feige (1998) proved that set cover admits no $(1-\epsilon)\ln n$-approximation unless $\mathsf{P} = \mathsf{NP}$, exactly matching greedy's $\ln n$; under the Unique Games Conjecture (Khot 2002), vertex cover is pinned at $2-\epsilon$, matching the maximal-matching algorithm, with Dinur-Safra (2002) giving the unconditional $(1.36-\epsilon)$ lower bound. The pattern is the PCP theorem all over again: the reductions that prove hardness also show that the obvious algorithms sit exactly on the boundary of what is possible. Approximation theory is thus not a retreat from the central question but a sharpening of it --- the same completeness spirit, made quantitative.
+The deepest fact is that these bounds are close to optimal. Feige (1998) proved that set cover admits no $(1-\epsilon)\ln n$-approximation under a standard quasi-polynomial-time hardness assumption (with later formulations refining the complexity assumption), matching greedy's logarithmic scale; under the Unique Games Conjecture (Khot 2002), vertex cover is pinned at $2-\epsilon$, matching the maximal-matching algorithm, with Dinur--Safra (2002) giving the unconditional $(1.36-\epsilon)$ lower bound. The pattern is the PCP theorem all over again: the reductions that prove hardness also show that the obvious algorithms sit close to the boundary of what is possible. Approximation theory is thus not a retreat from the central question but a sharpening of it --- the same completeness spirit, made quantitative.
 
-The boundary also \emph{divides} problems. Some admit a PTAS --- Euclidean TSP (Arora 1996; Mitchell 1996) and Knapsack (FPTAS, Ibarra-Kim 1975) --- while others are APX-hard and admit none unless $\mathsf{P} = \mathsf{NP}$. The distinction is not arbitrary: an FPTAS would, in effect, turn a weakly NP-hard problem into a polynomial one, which is exactly why weakly NP-hard problems (Knapsack, with its pseudo-polynomial dynamic program) are approximable and strongly NP-hard ones are not.
+The boundary also \emph{divides} problems. Some admit a PTAS --- Euclidean TSP (Arora 1996; Mitchell 1996) and Knapsack (FPTAS, Ibarra--Kim 1975) --- while others are APX-hard and admit no PTAS unless $\mathsf{P} = \mathsf{NP}$. An FPTAS for an integer problem with polynomially bounded objective values can often be combined with scaling to give a polynomial-time exact algorithm; this explains why weakly NP-hard problems such as Knapsack can have FPTASs. Strong NP-hardness rules out such a pseudo-polynomial/FPTAS route under standard conditions, but it does not rule out all approximation algorithms or PTASs.
 
 \subsubsection*{Why This Completes the Chapter}
 
@@ -564,10 +554,10 @@ The chapter's arc is now visible end to end: the Question (why are these problem
 
 \item \textbf{Approximation Algorithms:} Since exact is impossible (assuming P $\neq$ NP), how close can we get? The field of approximation algorithms emerged to answer this question. Key results:
 \begin{itemize}
-\item Vertex Cover: 2-approximation (matching via UGC).
+\item Vertex Cover: unconditional 2-approximation (maximal matching).
 \item Set Cover: $(1 + \ln n)$-approximation (greedy).
 \item Max-Cut: 0.878-approximation (Goemans-Williamson SDP).
-\item Max-SAT: 7/8-approximation (random assignment + derandomization).
+\item Max-3SAT: 7/8-approximation (random assignment + derandomization); unrestricted weighted Max-SAT has different baseline guarantees.
 \item Euclidean TSP: PTAS (Arora 1996, Mitchell 1996).
 \item Knapsack: FPTAS (Ibarra-Kim 1975).
 \end{itemize}
@@ -577,7 +567,7 @@ The PCP Theorem (1992) and subsequent work provided \emph{optimal} inapproximabi
 
 \item \textbf{SAT Solvers (CDCL):} Conflict-Driven Clause Learning (Marques-Silva and Sakallah 1999, Moskewicz et al. 2001) solves industrial instances with millions of variables. NP-complete in theory; often easy in practice. The ``SAT Revolution'' (2000s) transformed hardware verification, software testing, automated planning, and combinatorial search. Modern SAT solvers can handle formulas with $10^7$ clauses that arise from bounded model checking.
 
-\item \textbf{SMT Solvers:} Satisfiability Modulo Theories extends SAT to first-order logic with theories (arithmetic, arrays, bit-vectors, strings). SMT solvers (Z3, CVC5, Yices) are the engines behind program verification, symbolic execution, and synthesis. The NP-completeness of SAT provides the foundational hardness, and SMT extends it to richer logics while maintaining decidability for the relevant fragments.
+\item \textbf{SMT Solvers:} Satisfiability Modulo Theories extends propositional SAT with background theories such as arithmetic, arrays, bit-vectors, and strings. SMT solvers (Z3, CVC5, Yices) support program verification, symbolic execution, and synthesis. Quantifier-free fragments are often decidable, with complexity depending on the theory; adding unrestricted quantifiers can change the decidability status.
 
 \item \textbf{Computational Biology:} Sequence alignment (Smith-Waterman: P), Phylogeny reconstruction (NP-hard for most variants), Protein folding (NP-hard in HP model), Genome assembly (NP-hard with repeats). Complexity classification guides algorithm choice: use exact algorithms for P problems, heuristics or approximation for NP-hard ones.
 
@@ -591,7 +581,7 @@ The PCP Theorem (1992) and subsequent work provided \emph{optimal} inapproximabi
 
 \item \textbf{Fine-Grained Algorithm Design:} The tight reduction from SETH to Edit Distance, LCS, and other problems has spurred the development of ``faster-than-worst-case'' algorithms using heuristics, smoothed analysis, and instance-optimality. The theory tells us not just what is hard, but \emph{why} it is hard.
 
-\item \textbf{Economics and Social Choice:} Many problems in computational social choice are NP-complete, including election manipulation (strategic voting), fair division (cake cutting), and coalition formation. The NP-completeness of these problems provides a rigorous justification for the difficulty of ensuring democratic processes against manipulation. The Gibbard-Satterthwaite theorem in social choice has a computational analogue: unless P = NP, there is no voting rule that is strategy-proof and computationally efficient.
+\item \textbf{Economics and Social Choice:} Many problems in computational social choice are NP-hard or complete under particular voting rules and representations, including some forms of election manipulation and coalition formation; fair-division problems vary substantially by model. These classifications quantify the computational cost of finding or preventing certain outcomes, but they do not replace the separate incentive-compatibility results of social-choice theory.
 
 \item \textbf{Natural Sciences:} The Ising model partition function is \#P-complete, meaning that predicting the behavior of certain physical systems is computationally intractable. This has deep implications for statistical physics: even if the physical principles are fully understood, predicting the macroscopic behavior of a system from its microscopic description can be provably hard. Similarly, computing the ground state energy of certain quantum spin systems is QMA-complete (the quantum analogue of NP-complete), showing that quantum many-body problems are hard even for quantum computers.
 \end{enumerate}
@@ -605,17 +595,17 @@ The PCP Theorem (1992) and subsequent work provided \emph{optimal} inapproximabi
 \begin{enumerate}
 \item \textbf{Unity in Diversity:} Thousands of problems from logic, graphs, numbers, games, optimization — all \emph{computationally equivalent}. The ``same'' difficulty wears many masks. This is a striking ontological unity: the universe of computational problems has a structure, and NP-completeness reveals that structure. It is akin to the discovery that heat and motion are both forms of energy.
 
-\item \textbf{The Boundary of Feasibility:} NP-completeness marks the \emph{exact} frontier of what we know how to solve efficiently. It's not a fuzzy zone — it's a crisp mathematical boundary (assuming P $\neq$ NP). This boundary is robust: it remains invariant under changes in computational model (TMs, RAM, lambda calculus), programming language, or implementation details.
+\item \textbf{The Boundary of Feasibility:} NP-completeness identifies a robust conditional barrier for exact worst-case polynomial-time algorithms. It is not a complete boundary for practical computation: structure, approximation, parameterization, average-case behavior, and algorithms outside the worst-case model can matter greatly.
 
 \item \textbf{Verification vs. Creation:} NP = ``easy to verify.'' P = ``easy to find.'' The gap between \emph{recognizing} a solution and \emph{generating} one is the gap between \emph{criticism} and \emph{creativity}. This is a mathematical fact, not a psychological one. In epistemology, this tells us that evaluation is fundamentally easier than production — a constraint on any creative process, whether human or machine.
 
 \item \textbf{Reduction as Understanding:} To prove $A \le_p B$ is to say ``I understand how to translate the essence of $A$ into the language of $B$.'' Reduction is a form of \emph{conceptual isomorphism}. The Karp reduction web is not merely a technical tool — it is a map of conceptual connections between different domains of knowledge. When you prove that SAT reduces to Graph Coloring, you discover a deep structural analogy between logical satisfiability and graph chromatic number.
 
-\item \textbf{The Map Is the Territory:} Garey \& Johnson's book listed 300+ NP-complete problems in 1979. Today, thousands. The ``map'' of NP-completeness \emph{is} the territory — every new problem is immediately classified by reduction. This completeness of classification is rare in science: in biology, the Tree of Life remains incomplete; in physics, the Standard Model leaves many phenomena unexplained. But in complexity theory, the NP-completeness compass works for almost every combinatorial problem encountered in practice.
+\item \textbf{The Map Is the Territory:} Garey \& Johnson's book listed 300+ NP-complete problems in 1979; many more are known today. The map is powerful, but it is not complete: new problems may lie in P, be NP-intermediate, or require a different complexity class or promise formulation.
 
-\item \textbf{Hardness as a Resource:} NP-complete problems are not merely obstacles — they are resources. Cryptography, authentication, and digital signatures all rely on computational hardness. The hardness of factoring makes RSA secure; the hardness of learning with errors makes lattice-based cryptography secure. NP-completeness tells us where to find useful hardness. This is the ultimate pragmatism: we transform computational intractability into societal trust.
+\item \textbf{Hardness as a Resource:} NP-complete problems are not merely obstacles — they are resources. Cryptography, authentication, and digital signatures rely on explicitly stated computational assumptions; RSA relies on the presumed hardness of its concrete inversion problem (closely related to, but not known equivalent to, factoring), while lattice-based cryptography relies on assumptions such as LWE. NP-completeness alone does not establish cryptographic security.
 
-\item \textbf{The Limits of Reductionism:} NP-completeness shows that reductionism has limits. Even with complete understanding of the parts, the behavior of the whole can be computationally irreducible. In physics, this manifests as the difficulty of predicting the behavior of statistical mechanical systems (partition functions are \#P-hard). In biology, protein folding is NP-hard. The whole is not just greater than the sum of its parts — it is computationally harder.
+\item \textbf{The Limits of Reductionism:} NP-completeness shows that some formal models resist efficient exact solution. In physics, this appears in the hardness of evaluating partition functions for particular models; in biology, some simplified protein-folding formulations are NP-hard. These results depend on the model and do not imply that every instance or natural formulation is equally hard.
 \end{enumerate}
 
 %======================================================================
@@ -625,17 +615,17 @@ The PCP Theorem (1992) and subsequent work provided \emph{optimal} inapproximabi
 \label{sec:np:legacy}
 
 \begin{itemize}
-\item \textbf{PCP Theorem (1992):} $\mathsf{NP} = \mathsf{PCP}(\log n, 1)$. Probabilistically checkable proofs $\to$ optimal hardness of approximation (Håstad 2001: Max-3SAT $(7/8+\epsilon)$-hard). The PCP theorem continues to find new applications in delegation of computation, verifiable computing, and blockchain protocols.
+\item \textbf{PCP Theorem (1992):} $\mathsf{NP}=\mathsf{PCP}_{1/3,1/3}(O(\log n),O(1))$: logarithmic randomness and constant proof queries with constant completeness and soundness gaps. Probabilistically checkable proofs yield hardness-of-approximation results, including the Max-3SAT threshold under its stated assumptions. The PCP theorem continues to find applications in delegation of computation and verifiable computing.
 
 \item \textbf{Unique Games Conjecture (Khot 2002):} If true, optimal inapproximability for \emph{all} Max-CSP problems. Raghavendra's 2008 theorem shows that for every Max-CSP, the optimal approximation ratio equals the integrality gap of the canonical SDP relaxation. The Sum-of-Squares hierarchy provides a systematic framework for designing and analyzing SDP relaxations.
 
-\item \textbf{Fine-Grained Complexity:} Not just ``P vs NP'' but ``$O(n^2)$ vs $O(n^{3-\epsilon})$''. Orthogonal Vectors Hypothesis $\to$ Edit Distance, LCS, Dynamic Programming lower bounds. 3SUM, APSP equivalences have been established for dozens of problems. The SETH has become the central hardness assumption for polynomial-time problems.
+\item \textbf{Fine-Grained Complexity:} Not just ``P vs NP'' but ``$O(n^2)$ vs $O(n^{3-\epsilon})$''. Orthogonal Vectors Hypothesis $\to$ Edit Distance, LCS, Dynamic Programming lower bounds. 3SUM, APSP equivalences have been established for dozens of problems. SETH has become one of the central conditional hardness assumptions for polynomial-time problems.
 
 \item \textbf{Parameterized Complexity:} W-hierarchy (W[1], W[2], \dots). $k$-Clique is W[1]-complete. FPT = fixed-parameter tractable. Kernelization has produced practical algorithms with provable preprocessing guarantees. The bidimensionality theory (Demaine et al.) gives FPT algorithms for many graph problems on planar and bounded-genus graphs.
 
 \item \textbf{Proof Complexity / SAT:} Resolution width/space lower bounds. Feasible interpolation. Connections to circuit lower bounds. The recent breakthrough on the ``Feasible Interpolation of Cutting Planes'' (Hrubeš 2019) shows that cutting planes with polynomially bounded coefficients has the feasible interpolation property, yielding new hardness results.
 
-\item \textbf{Quantum:} BQP vs NP. Shor's algorithm breaks factoring (not NP-complete) and the discrete logarithm problem (also not NP-complete), but these results do not threaten the NP-completeness barrier for SAT. Grover's algorithm gives a quadratic speedup for unstructured search ($O(2^{n/2})$ instead of $O(2^n)$), which is a significant but limited improvement — it does not bring NP-complete problems into polynomial time. The true power of quantum computing for NP-complete problems remains an open question: the quantum query complexity of 3-SAT is $\Omega(2^{n/2})$ under the standard oracle model, but stronger speedups might be possible for specific problems. The relationship between BQP and NP is one of the central open questions in quantum complexity theory.
+\item \textbf{Quantum:} BQP vs NP. Shor's algorithm gives polynomial-time quantum algorithms for factoring and discrete logarithms in their standard models, but these problems are not known to be NP-complete, and the result does not put SAT in BQP. Grover's algorithm gives a quadratic speedup for unstructured search ($O(2^{n/2})$ instead of $O(2^n)$), which does not make generic NP-complete search polynomial-time. The power of quantum computation for NP-complete problems remains open; lower bounds such as query-complexity statements are model-specific and should not be confused with general circuit lower bounds.
 
 \item \textbf{Meta-Complexity:} MCSP (Minimum Circuit Size Problem). Is it NP-complete? This question has been open since the 1970s. MCSP asks: given the truth table of a Boolean function $f$ and a parameter $s$, does $f$ have a circuit of size $\le s$? The problem is clearly in NP (guess a circuit and verify), but its NP-completeness status remains unresolved. A breakthrough by Hirahara (2018) showed that MCSP is not NP-complete under \emph{truth-table reductions} unless the polynomial hierarchy collapses. In 2021, Hirahara proved that approximating MCSP is NP-hard under randomized reductions. MKTP (Minimum Kt-complexity) — the problem of determining the Kt-complexity of a string — similarly connects Kolmogorov complexity to computational complexity. The meta-complexity program (Allender, Hirahara, Santhanam, Murray) attempts to classify the complexity of reasoning about complexity itself, with deep connections to one-way functions, pseudorandom generators, and the existence of hard problems in NP.
 
@@ -643,7 +633,7 @@ The PCP Theorem (1992) and subsequent work provided \emph{optimal} inapproximabi
 
 \item \textbf{Circuit Complexity:} Non-uniform models of computation (Boolean circuits, formulas, branching programs) have their own completeness notions. NC (efficiently parallelizable), P/poly (non-uniform polynomial time), and the natural proofs barrier (Razborov-Rudich 1997) showing why many circuit lower bounds seem difficult. NP-completeness interacts with circuit complexity through the question: ``Is NP contained in P/poly?''
 
-\item \textbf{Algorithmic Game Theory:} The NP-completeness of Nash equilibrium (as a search problem) was shown by Daskalakis-Goldberg-Papadimitriou (2006). The complexity of computing equilibria has become a major subfield at the intersection of computer science and economics. The class PPAD (Polynomial Parity Arguments on Directed graphs) contains Nash equilibrium and related problems.
+\item \textbf{Algorithmic Game Theory:} Computing a Nash equilibrium is a total search problem; for standard finite games, the appropriate completeness result is PPAD-completeness (Daskalakis--Goldberg--Papadimitriou, 2006, with subsequent refinements), not ordinary NP-completeness. The complexity of equilibria depends on the game representation and on whether one seeks an exact or approximate equilibrium.
 
 \item \textbf{Learning Theory:} Properly learning DNF formulas (Valiant's PAC model) is NP-hard. Learning parities with noise is as hard as the learning with errors problem, which is as hard as worst-case lattice problems. This connects the theory of NP-completeness to machine learning foundations.
 
@@ -677,7 +667,7 @@ These barriers do not mean P vs NP is unsolvable — they mean new ideas are nee
 \section{Summary}
 \label{sec:np:summary}
 
-This chapter developed the theory of NP-completeness, establishing a framework for classifying computational problems by their intrinsic difficulty. The Cook--Levin theorem (Cook 1971; Levin 1973) was proven, showing that the Boolean satisfiability problem (SAT) is NP-complete: every problem in $\mathsf{NP}$ reduces to SAT in polynomial time. Karp's 21 NP-complete problems (1972) demonstrated the ubiquity of NP-completeness across combinatorial optimization, logic, and graph theory. The chapter presented the methodology of polynomial-time reductions, including many-one and Turing reductions, and demonstrated reductions from SAT to classic problems: Clique, Independent Set, Vertex Cover, Hamiltonian Cycle, 3-Coloring, Subset Sum, and the Traveling Salesman Problem. The PCP theorem was stated ($\mathsf{NP} = \mathsf{PCP}(\log n, 1)$) and its consequences for hardness of approximation were discussed: MAX-3SAT is NP-hard to approximate within a factor of $7/8 + \epsilon$ (Håstad 2001). The Unique Games Conjecture (Khot 2002) and its implications for optimal inapproximability were examined. Ladner's theorem (1975) was proven, showing that if $\mathsf{P} \neq \mathsf{NP}$, then NP-intermediate problems exist. The chapter discussed parameterized complexity (the W-hierarchy, FPT, kernelization) and fine-grained complexity (SETH, OV Hypothesis) as refinements of the classical $\mathsf{P}$ vs $\mathsf{NP}$ framework.
+This chapter developed the theory of NP-completeness, establishing a framework for classifying computational problems by their intrinsic difficulty. The Cook--Levin theorem (Cook 1971; Levin 1973) was proven, showing that SAT is NP-complete: every problem in $\mathsf{NP}$ reduces to SAT in polynomial time. Karp's 21 NP-complete problems (1972) demonstrated the ubiquity of NP-completeness across combinatorial optimization, logic, and graph theory. The chapter presented polynomial-time reductions, PCP verification with logarithmic randomness and constant queries, and the resulting hardness-of-approximation theorems with their required assumptions. The Unique Games Conjecture and its implications for Max-CSP approximation were examined. Ladner's theorem (1975) was proven, showing that if $\mathsf{P} \neq \mathsf{NP}$, then NP-intermediate problems exist. The chapter also discussed parameterized complexity (the W-hierarchy, FPT, kernelization) and fine-grained complexity (SETH, OVH) as refinements of the classical $\mathsf{P}$ versus $\mathsf{NP}$ framework.
 
 \section*{Key Takeaways}
 \begin{itemize}
@@ -741,7 +731,7 @@ Prove that the \textbf{Feedback Vertex Set} problem (given a graph, find the sma
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-Prove that \textbf{Maximum Cut} is NP-complete by reducing from Max-2SAT. Show how a 2-CNF formula can be encoded as an edge-weighted graph such that the maximum cut corresponds to the maximum number of satisfied clauses.
+Prove that the decision version of \textbf{Maximum Cut} (does a cut of weight at least $K$ exist?) is NP-complete. State the weighted or unweighted convention, and give a reduction from a precisely defined Max-2SAT decision problem; explain how clause weights and truth assignments are represented.
 \end{exercise}
 
 \begin{exercise}[Challenge]
@@ -761,7 +751,7 @@ Prove Ladner's theorem that if P $\neq$ NP, there exist NP-intermediate language
 \end{exercise}
 
 \begin{exercise}[Challenge]
-Research the \emph{Exponential Time Hypothesis (ETH)}. Prove that if ETH holds, then $k$-SAT requires $2^{\Omega(n)}$ time. Show how ETH implies $n^{O(\sqrt{k})}$ lower bounds for $k$-Clique.
+Research the \emph{Exponential Time Hypothesis (ETH)}. State carefully which fixed-width SAT problems and input-size measure are covered by the hypothesis. Then study a cited fine-grained reduction to $k$-Clique and state the resulting conditional lower bound with its quantifiers and parameter regime; do not infer an $n^{\Omega(\sqrt{k})}$ bound from ETH alone without the reduction.
 \end{exercise}
 
 \begin{exercise}[Challenge]

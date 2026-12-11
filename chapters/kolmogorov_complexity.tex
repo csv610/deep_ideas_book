@@ -49,18 +49,18 @@ The idea of measuring the information content of a \emph{single object} faced de
 
 \item \textbf{Uncomputability:} Even if defined, the measure might be uncomputable (like the halting problem). An uncomputable measure seemed useless for practice. Worse, if you cannot compute $K(x)$ for any string, how can it be a ``measure'' of anything?
 
-\item \textbf{The ``Random String'' Paradox:} Most strings are random (incompressible), but you can never \emph{prove} a specific string is random (Chaitin's incompleteness). The measure exists but is inaccessible. A definition that cannot be verified seems empty.
+\item \textbf{The ``Random String'' Paradox:} Most strings are incompressible, but exact complexity is uncomputable and strong lower bounds for particular strings can be difficult or impossible to establish in a fixed formal system. The measure exists, but its exact value is generally inaccessible.
 \end{enumerate}
 
 ``Information is a property of a \emph{source}, not a \emph{symbol}.'' This was the Shannon orthodoxy. Kolmogorov, Solomonoff, and Chaitin independently broke it by asking: ``What is the shortest program that outputs this string?''
 
 If complexity depends on the programming language, then $K_{\text{Python}}(x)$ and $K_{\text{Assembly}}(x)$ could differ arbitrarily. Without a reference frame, the concept is not scientific. The invariance theorem --- that any two universal languages differ by at most a constant --- was the decisive breakthrough.
 
-The last obstacle (uncomputability) remains a feature, not a bug. Just as thermodynamics has an uncomputable ideal (maximum entropy), algorithmic information theory has an uncomputable ideal (minimum description length). Computable approximations exist and are practically useful.
+The last obstacle (uncomputability) remains a feature, not a bug. Algorithmic information theory has an ideal quantity (minimum description length) that cannot be computed exactly, while computable upper bounds and compression-based approximations remain practically useful.
 
 Define $n$ as the smallest number that cannot be defined in fewer than 100 words. This is a paradox: the definition itself is under 100 words. The analogous argument shows that $K(x)$ is uncomputable. If we could compute $K(x)$, we could find the first string with $K(x) > m$ by exhaustive search --- but then that string's description (``the first string with $K > m$'') would be much shorter than $m$, a contradiction.
 
-The uncomputability of $K$ is equivalent to the halting problem. Specifically, the function $f(x) = K(x)$ is Turing-equivalent to the halting set $\emptyset'$. Knowing $K$ would let you solve the halting problem; conversely, the halting problem would let you compute $K$ (by enumerating all programs and checking which halt). This deep connection shows that $K$ is not merely difficult --- it is as hard as the hardest problem in computability theory.
+The uncomputability of $K$ is tightly connected to the halting problem. A halting oracle can compute $K$ by deciding which candidate programs halt and what they output, so $K \le_T \emptyset'$. The reverse reduction requires additional care and is not needed here. In particular, $K$ is not computable: it is not merely difficult, but beyond every ordinary algorithm.
 
 %======================================================================
 % SECTION 3: HISTORICAL CONTEXT
@@ -87,18 +87,18 @@ Martin-L\"of was a student of Andrei Kolmogorov. His 1966 paper ``The Definition
 
 Key context:
 \begin{itemize}
-\item \textbf{1960s:} Algorithmic information theory founded. \cite{martinlof1966}, Martin-L{"o}f (1966) defined \emph{random sequences} via effective null covers. The field was initially called ``Kolmogorov complexity'' (Soviet school), ``Solomonoff induction'' (AI/statistics), and ``algorithmic information theory'' (Chaitin). These names reflect the three independent motivations.
+\item \textbf{1960s:} Algorithmic information theory founded. \cite{martinlof1966}, Martin-L\"of (1966) defined \emph{random sequences} via effective null covers. The field was initially called ``Kolmogorov complexity'' (Soviet school), ``Solomonoff induction'' (AI/statistics), and ``algorithmic information theory'' (Chaitin). These names reflect the three independent motivations.
 \item \textbf{1970s:} Levin, Schnorr, G\'acs, Zvonkin developed the theory. \emph{Prefix-free} complexity (Chaitin 1975, Levin 1974) fixed the non-subadditivity of plain complexity. The Kraft inequality for prefix codes became central.
 \item \textbf{1980s:} Li, Vit\'anyi, Cover, G\'acs --- textbooks and applications to learning, statistics, physics. \cite{bennett1988}, Bennett introduced \emph{logical depth} (1988). Rissanen's \emph{Minimum Description Length} (1978) became a practical framework for model selection.
 \item \textbf{1990s--2000s:} Applications to phylogeny, clustering, anomaly detection (Normalized Compression Distance). The field exploded with practical compression-based methods.
 \item \textbf{2010s--:} Algorithmic information dynamics (Zenil), neural compression, quantum Kolmogorov complexity, applications in causality and network science.
 \end{itemize}
 
-Chaitin's $\Omega$ is a real number whose bits encode the halting problem. In any formal system $F$, only finitely many bits of $\Omega$ can be proven. This is \emph{quantitative incompleteness}: not just ``some statement is unprovable'' but ``almost all bits of this specific number are unprovable.''
+Chaitin's $\Omega$ is a real number whose bits encode the halting problem. For a fixed sufficiently strong, effectively axiomatized sound formal system $F$, the amount of initial-segment information about the corresponding $\Omega_U$ that can be proved is bounded in the relevant Chaitin-style sense; the exact bound depends on the choice of universal machine and formal system. This is \emph{quantitative incompleteness}: not just ``some statement is unprovable,'' but a finite limit on a specified form of information about this particular number.
 
 Kolmogorov complexity uses the \emph{Universal Turing Machine} as the reference. The invariance theorem ($K_{U_1}(x) = K_{U_2}(x) + O(1)$) relies on the UTM simulating other UTMs with constant overhead.
 
-For ergodic sources, the expected Kolmogorov complexity equals the Shannon entropy: $\mathbb{E}[K(X_{1:n})] \approx n H(X)$. Kolmogorov complexity thus extends Shannon entropy from ensembles to individual sequences. The two theories converge in expectation but diverge in philosophy: Shannon requires a known distribution; Kolmogorov requires none.
+For a computable stationary ergodic source, prefix complexity satisfies $\mathbb{E}[K(X_{1:n})] = n h_\mu + o(n)$ under the usual coding conventions, where $h_\mu$ is the source's entropy rate. Kolmogorov complexity thus connects Shannon entropy to individual sequences, but the equality requires source and machine hypotheses. Shannon theory starts from a specified distribution; Kolmogorov complexity itself does not.
 
 %======================================================================
 % SECTION 4: THE MENTAL LEAP
@@ -121,10 +121,10 @@ This leap reframed the entire landscape:
 
 \item \textbf{Randomness as a Mathematical Property:} Not ``looks random'' or ``passes statistical tests'' --- but \emph{provably} has no short description. Martin-L\"of (1966): a sequence is random iff it passes \emph{all} effective statistical tests (i.e., avoids all effective null sets).
 
-\item \textbf{Induction as Compression:} Solomonoff saw the deeper implication: the best prediction for future data, given past data, is based on the shortest program that generates the past data. Occam's Razor becomes a theorem, not a heuristic.
+\item \textbf{Induction as Compression:} Solomonoff saw the deeper implication: a universal predictor weights short programs heavily and has formal dominance guarantees over computable sources. This gives a theorem-backed version of Occam's heuristic, not a proof that one shortest program is optimal for every prediction problem.
 \end{enumerate}
 
-Before Kolmogorov, ``randomness'' was a statistical property (frequency of 0s and 1s). After Kolmogorov, randomness is a \emph{computational} property: no pattern, no compression, no short program. The digits of $\pi$ pass statistical tests but have low $K$ (short program: ``compute $\pi$''). A random string has high $K$ --- it \emph{is} its own shortest description.
+Before Kolmogorov, ``randomness'' was often described through statistical behavior such as frequencies. After Kolmogorov, randomness also has a \emph{computational} definition: incompressibility. The digits of $\pi$ have low $K$ (short program: ``compute $\pi$''); whether they pass particular statistical tests is a separate question. A typical fair-coin sequence has high prefix complexity, but not every sequence produced by a fair coin does.
 
 This inverts the classical picture: $\pi$ looks random but is simple; a fair coin sequence looks structureless and \emph{is} structureless. The difference is computable structure, not statistical regularity.
 
@@ -227,7 +227,7 @@ A string $x$ is \emph{$c$-incompressible} (or \emph{random}) if $K(x) \ge |x| - 
 
 \begin{theorem}[Most Strings Are Random]
 \label{thm:most_random}
-For any $c$, at least $1 - 2^{-c+1}$ fraction of $n$-bit strings have $K(x) \ge n - c$.
+For $0\le c\le n$, at least $1 - 2^{-c}$ fraction of $n$-bit strings have $K(x) \ge n-c$ (up to the harmless integer-rounding effect in the counting bound).
 \end{theorem}
 
 \begin{proof}
@@ -244,7 +244,7 @@ The fraction of compressible strings is at most:
 For $c = 10$, at most $1/1024$ of all strings are compressible by 10 bits. For $c = 20$, at most one in a million. Incompressibility is the rule, not the exception.
 \end{proof}
 
-This has a counterintuitive consequence: almost all mathematical objects (real numbers, functions, sets) are random. The structured objects we study --- $\pi$, $e$, the primes, algebraic numbers --- are the vanishingly rare exceptions.
+This has a counterintuitive consequence for finite strings, and for infinite sequences under a specified measure: almost all such objects are algorithmically random. There is no uniform probability measure on the class of all mathematical objects, so the statement should not be transferred literally to every real, function, or set. The structured objects we study --- $\pi$, $e$, the primes, algebraic numbers --- are highly describable exceptions in the usual encodings.
 
 \begin{definition}[Martin-Löf Random Sequence]
 An infinite sequence $X \in \{0,1\}^\omega$ is \emph{Martin-L\"of random} if for every uniformly r.e.\ sequence of open sets $U_n$ with $\mu(U_n) \le 2^{-n}$, $X \notin \bigcap_n U_n$. Equivalently: $K(X_{1:n}) \ge n - O(1)$ for all $n$.
@@ -259,7 +259,7 @@ An infinite sequence $X \in \{0,1\}^\omega$ is \emph{Martin-L\"of random} if for
 \item \textbf{Randomness is not absolute:} There exist sequences that are random relative to some but not all effective tests.
 \end{enumerate}
 
-An \emph{effective statistical test} is best understood as a computable suspicion: a program that, examining longer and longer initial segments of a sequence, can certify with high confidence that the sequence is not random. The classical tests --- equal frequency of 0s and 1s, absence of long runs, absence of periodicity, low description length --- are all effective tests. A sequence is Martin-L\"of random exactly when it defeats \emph{every} such suspicion at once: no effective test, however clever, ever rejects it. Incompressibility is the special case where the suspicion is ``this sequence has a short description,'' and the Levin--Schnorr theorem says this single suspicion is powerful enough to absorb all the others. The intuition is sweeping: there is only \emph{one} kind of statistical pattern --- structure that a program can exploit --- and any sequence that hides from that one kind is indistinguishable from a fair coin toss in every respect that mathematics can express.
+An \emph{effective statistical test} is best understood as a computable suspicion: a program that, examining longer and longer initial segments of a sequence, can certify with high confidence that the sequence is not random. The classical tests --- equal frequency of 0s and 1s, absence of long runs, absence of periodicity, low description length --- can be formulated as effective tests. A sequence is Martin-L\"of random exactly when it defeats every Martin-L\"of test. The Levin--Schnorr theorem says that, for the fair-coin measure, this is equivalent to a uniform prefix-complexity lower bound. This is a precise mathematical notion, not a claim that a random sequence is indistinguishable from a fair coin under every possible statistical or computational experiment.
 
 \begin{example}[Non-random Sequences]
 \begin{itemize}
@@ -267,7 +267,7 @@ An \emph{effective statistical test} is best understood as a computable suspicio
 \item Champernowne's constant $0.123456789101112\ldots$: $K(\text{Champernowne}_{1:n}) = O(\log n)$ (the program ``enumerate natural numbers'').
 \item Any eventually periodic sequence: $K(x_{1:n}) = O(\log n)$.
 \end{itemize}
-All of these pass basic frequency tests (equal 0s and 1s) but fail Martin-L\"of's definition: they are not algorithmically random. This is the sharp distinction between statistical and algorithmic randomness.
+Some computable sequences can pass selected elementary frequency tests, but all fail Martin-L\"of's definition because they are computable. This is the sharp distinction between selected statistical tests and algorithmic randomness.
 \end{example}
 
 \subsection{Chaitin's \texorpdfstring{$\Omega$}{Ω}}
@@ -281,28 +281,28 @@ Fix a universal prefix machine $U$.
 $\Omega$ is the probability that $U$ halts on a random prefix-free program.
 \end{definition}
 
-\textbf{Why $\Omega$ is well-defined.} Since the domain of $U$ is prefix-free, the Kraft inequality $\sum_{p: U(p)\downarrow} 2^{-|p|} \le 1$ guarantees the sum converges to a number in $[0,1]$. The value depends on the choice of $U$, but up to a computable rescaling, it is invariant.
+\textbf{Why $\Omega$ is well-defined.} Since the domain of $U$ is prefix-free, the Kraft inequality $\sum_{p: U(p)\downarrow} 2^{-|p|} \le 1$ guarantees the sum converges to a number in $[0,1]$. The value depends essentially on the choice of $U$; different universal machines can produce different reals, and there is no general computable rescaling that identifies them.
 
 \begin{theorem}[Properties of $\Omega$]
 \label{thm:omega_properties}
 \begin{enumerate}
 \item $\Omega$ is Martin-L\"of random.
 \item $\Omega$ is \emph{left-c.e.} (limit of computable increasing sequence from below).
-\item For any consistent formal system $F$, there exists $N_F$ such that $F$ cannot determine any bit of $\Omega$ beyond position $N_F$.
+\item For a fixed universal prefix-free machine $U$ and a sufficiently strong, effectively axiomatized, sound formal system $F$, a Chaitin-style incompleteness theorem gives a finite bound on the length of an initial segment of the corresponding $\Omega_U$ that $F$ can correctly determine. Precise variants bound the amount of algorithmically extractable information; they should not be paraphrased as a bound on every possible collection of isolated bits. Mere consistency is not enough to guarantee a soundness conclusion.
 \item $K(\Omega_{1:n}) \ge n - O(1)$ (its first $n$ bits are incompressible).
-\item $\Omega$ is \emph{normal} in every base: every finite string of length $k$ appears with limiting frequency $2^{-k}$ in $\Omega$'s binary expansion.
+\item Martin-L\"of randomness does not by itself imply normality. Some Martin-L\"of random reals are normal, but normality is not a theorem for every $\Omega_U$; it depends on the particular universal machine and requires a separate proof.
 \item $\Omega$ is not computable: there is no algorithm that outputs $\Omega$ to arbitrary precision.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}[Proof Sketch (Incompleteness)]
-If $F$ could prove the first $n$ bits of $\Omega$, it could solve the halting problem for all programs of length $\le n$. The algorithm: run all programs of length $\le n$ in parallel. Whenever a program halts, add $2^{-|p|}$ to a running total. When the total agrees with the known first $n$ bits of $\Omega$, any program that has not yet halted will never halt (otherwise the sum would exceed $\Omega_{1:n}$). But halting is undecidable. So $F$ can prove only finitely many bits.
+If $F$ could prove an arbitrarily long initial segment of $\Omega$, it could solve the halting problem for all programs up to a corresponding length. The algorithm: run all programs of length at most that bound in parallel. Whenever a program halts, add $2^{-|p|}$ to a running total. Once the lower approximation is within the interval specified by the known prefix, any still-running program whose weight could cross the interval boundary is known not to halt. This would decide halting for arbitrarily long program lengths, which is impossible. Thus each fixed sound formal system has a finite bound on the initial-segment information it can certify; the exact quantitative formulation depends on how ``determine'' is defined.
 
 More precisely, let $N_F$ be the number of bits of $\Omega$ that $F$ can prove. Then $N_F \le K(F) + O(1)$, where $K(F)$ is the Kolmogorov complexity of the formal system $F$ (the length of the program that enumerates its theorems). This makes incompleteness \emph{quantitative}: the provable bits of $\Omega$ are bounded by the complexity of the formal system.
 \end{proof}
 
 \begin{example}[Why $\Omega$ Encodes Halting]
-Suppose we know the first 4 bits of $\Omega$ are $\Omega_{1:4} = 0.1011\ldots$. The contribution from programs of length 1 is either $0.0$ (no 1-bit program halts) or $0.1$ (a 1-bit program halts). Running all 1-bit programs: if none halts, the contribution is 0; if one halts, it is 0.1. Compare to $\Omega_{1:4}$: if 0.1 exceeds $\Omega_{1:4}$, then no 1-bit program halts; if it is below, at least one halts. Iterating, each bit of $\Omega$ settles the halting behavior of programs of increasing length.
+Suppose the first $n$ bits of $\Omega_U$ are known. They identify an interval of width $2^{-n}$ containing $\Omega_U$. Dovetail all programs and add the weights of those that halt. Once the running lower bound is close enough to the upper endpoint of that interval, every still-running program whose weight could cross the interval boundary is known not to halt. Because the domain is prefix-free, this settles the halting status of all programs up to a corresponding length. The argument uses the interval represented by the prefix; it is not valid to inspect one program length at a time by comparing isolated binary digits.
 \end{example}
 
 \subsection{Relation to Shannon Entropy}
@@ -310,12 +310,12 @@ Suppose we know the first 4 bits of $\Omega$ are $\Omega_{1:4} = 0.1011\ldots$. 
 
 Kolmogorov complexity and Shannon entropy converge in expectation but differ in philosophy:
 
-\begin{theorem}[Expected Kolmogorov Complexity Equals Entropy]
-Let $\mu$ be a computable ergodic stationary process. Then:
+\begin{theorem}[Expected Kolmogorov Complexity Equals Entropy Rate]
+Let $\mu$ be a computable stationary ergodic process on a finite alphabet. Then:
 \[
-\lim_{n\to\infty} \frac{1}{n} \mathbb{E}_{x \sim \mu}[K(x_{1:n})] = H(\mu)
+\lim_{n\to\infty} \frac{1}{n} \mathbb{E}_{x \sim \mu}[K(x_{1:n})] = h_\mu
 \]
-where $H(\mu)$ is the Shannon entropy rate of $\mu$.
+where $h_\mu$ is the Shannon entropy rate of $\mu$.
 \end{theorem}
 
 This is the ``bridge theorem'' connecting the two theories. For an ergodic source, the average Kolmogorov complexity per symbol converges to the Shannon entropy rate. But the two concepts diverge in crucial ways:
@@ -351,7 +351,7 @@ For the lower bound: this requires the Kraft inequality and the fact that $m(x)$
 The Coding Theorem is remarkable: it says that the complexity of a string is essentially the negative logarithm of its algorithmic probability. Strings with high complexity are exponentially unlikely to be generated by random programs. This justifies the intuition that complex strings are ``rare'' in the space of all outputs.
 
 \begin{example}[Using the Coding Theorem]
-Fix a universal machine $U$. For $x = \text{``01'' repeated 500 times}$, the algorithmic probability $m(x)$ is at least $2^{-(O(\log n))}$ (the probability of randomly generating the short program for $x$). Therefore $-\log m(x) \le O(\log n)$, consistent with $K(x) \le O(\log n)$. For a random string $y$ of length $n$, $m(y) \le 2^{-n + O(1)}$, so $K(y) \ge n - O(1)$.
+Fix a universal machine $U$. For $x = \text{``01'' repeated 500 times}$, the algorithmic probability $m(x)$ is at least $2^{-(O(\log n))}$ (the probability of randomly generating the short program for $x$). Therefore $-\log m(x) \le O(\log n)$, consistent with $K(x) \le O(\log n)$. For a string $y$ with $K(y) \ge n-O(1)$ (as holds for most length-$n$ strings), the coding theorem gives $m(y) \le 2^{-n+O(1)}$. Thus high Kolmogorov complexity, rather than the informal label ``random,'' is what supports this bound.
 \end{example}
 
 \subsection{Algorithmic Probability and Solomonoff Induction}
@@ -383,7 +383,7 @@ This universality property is the foundation of Solomonoff induction: $m(x)$ is 
 \[
 m(b | x) = \frac{m(xb)}{m(x)}
 \]
-Solomonoff proved that this predictor converges to the true computable distribution faster than any other computable predictor.
+Solomonoff's convergence theorems give strong cumulative-loss guarantees relative to any computable data-generating measure; this is a precise dominance result, not a claim that an uncomputable predictor has a uniformly fastest pointwise convergence rate over every computable predictor.
 
 The Solomonoff prior $m(x)$ is the algorithmic analogue of the universal prior in Bayesian statistics. Where Bayesian inference requires a subjective prior, Solomonoff induction provides an objective, language-invariant (up to constant) prior based on computation. The catch: it is uncomputable.
 
@@ -392,8 +392,8 @@ The Solomonoff prior $m(x)$ is the algorithmic analogue of the universal prior i
 
 \begin{theorem}[Symmetry of Information]
 \label{thm:symmetry}
-$K(x,y) = K(x) + K(y|x^*) + O(1)$, where $x^*$ is the minimal program for $x$.
-Equivalently:
+$K(x,y) = K(x) + K(y|x,K(x)) + O(1)$.
+Equivalently, up to logarithmic precision:
 \[
 K(x,y) = K(x) + K(y|x) + O(\log K(x))
 \]
@@ -406,12 +406,12 @@ K(x) - K(x|y) \approx K(y) - K(y|x)
 \begin{proof}[Sketch]
 Let $p^*$ be the minimal program for $x$ ($|p^*| = K(x)$). Given $p^*$ and a program $q$ that computes $y$ from $x$, we can reconstruct $(x,y)$: first run $p^*$ to get $x$, then run $q$ using $x$ as input. So:
 \[
-K(x,y) \le K(x) + K(y|x^*) + O(1)
+K(x,y) \le K(x) + K(y|x,K(x)) + O(1)
 \]
 
-For the lower bound, consider the program that, given $(x,y)$, outputs $x$ and the minimal program for $y$ given $x$. This shows:
+For the lower bound, use the standard chain-rule argument for prefix complexity. It is important not to claim that a program can compute a shortest conditional description from $(x,y)$: that operation is generally uncomputable. The chain-rule argument supplies the $K(x)$ parameter and shows:
 \[
-K(x) + K(y|x^*) \le K(x,y) + O(1)
+K(x) + K(y|x,K(x)) \le K(x,y) + O(1)
 \]
 
 Combining gives the equality. The quantity $I(x:y) = K(x) + K(y) - K(x,y)$ is called \emph{algorithmic mutual information} --- the algorithmic analogue of Shannon mutual information. Unlike Shannon mutual information, $I(x:y)$ is defined for individual strings, not random variables.
@@ -430,9 +430,9 @@ where $M$ is a finite set containing $x$ (a ``model'' for $x$), and $\alpha$ is 
 
 The structure function partitions $x$ into meaningful structure and noise:
 \begin{itemize}
-\item For small $\alpha$ (small model size), the best model is the singleton $\{x\}$: $K(M) \approx K(x)$.
+\item For small $\alpha$ (small model size), a singleton is always an admissible reference model, but it need not minimize $K(M)$ among all admissible models.
 \item For large $\alpha$ (large model size), the best model is the entire set of $n$-bit strings: $K(M) = O(1)$, but the model is uninformative.
-\item The optimal model $M^*$ minimizes the \emph{sufficient statistic}: $K(M) + \log |M| = K(x) + O(1)$.
+\item A model is (algorithmically) sufficient when its two-part description satisfies $K(M)+\log|M| \le K(x)+O(1)$; such a model need not be unique and need not exist at every prescribed $\alpha$.
 \end{itemize}
 
 The difference between $K(x)$ and the optimal two-part description is the \emph{randomness deficiency}: how much of $x$ is noise vs. structure.
@@ -443,7 +443,7 @@ Consider $x = 01010101\ldots01$ (length 1000).
 \item Model $M_1 = \{x\}$: $\log |M_1| = 0$, $K(M_1) \approx 1000$.
 \item Model $M_2 = \{\text{all strings with alternating pattern}\}$: $\log |M_2| = 0$ (single pattern), $K(M_2) \approx O(1)$.
 \end{itemize}
-The sufficient statistic is $M_2$: the model has low complexity $O(1)$, and the data's deviation from the model is zero (the data exactly fits the pattern). For a random string $y$, the only sufficient statistic is $\{y\}$ itself: there is no meaningful structure beyond the data.
+The model $M_2$ is a natural low-complexity candidate: the data fits its one-element set exactly. For a random string $y$, the singleton is a simple sufficient model, but the existence and uniqueness of a meaningful sufficient statistic depend on the chosen model class and significance notion; it is too strong to say that it is always the only one.
 \end{example}
 
 \subsection{Time-Bounded Complexity and Logical Depth}
@@ -454,7 +454,7 @@ $K^t(x) = \min \{ |p| : U(p) \text{ outputs } x \text{ within } t(|x|) \text{ st
 Similarly, $K^{\text{poly}}(x)$ restricts to polynomial-time computation.
 \end{definition}
 
-Time-bounded complexity is crucial for cryptography and pseudorandomness. A string is \emph{pseudorandom} if $K^{\text{poly}}(x) \approx |x|$ but $K(x) \ll |x|$ --- it looks random to efficient algorithms but has a hidden short description. The existence of one-way functions is equivalent to the existence of strings that are easy to generate but hard to compress in polynomial time.
+Time-bounded complexity is crucial for cryptography and pseudorandomness. A string may have large time-bounded complexity but small unbounded complexity, making it look random to efficient algorithms while having a hidden short description. Connections between one-way functions and such resource-bounded incompressibility require precise definitions of ensembles, adversaries, and compression.
 
 \begin{definition}[Levin's $Kt$ Complexity]
 $Kt(x) = \min \{ |p| + \log t : U(p) \text{ outputs } x \text{ in } t \text{ steps} \}$.
@@ -463,12 +463,12 @@ This combines program size and computation time into a single measure.
 
 Levin's $Kt$ is the basis for the \emph{speed prior}: $S(x) = 2^{-Kt(x)}$, which favors not just simple strings, but strings that can be \emph{quickly} generated from a short program.
 
-\textbf{Levin's Universal Search.} Levin used $Kt$ to define an optimal search algorithm for problems in $\NP$. The algorithm searches over all programs $p$ in order of $|p| + \log t$ and runs them for $t$ steps in parallel. When a program outputs a solution, the search terminates. This algorithm is optimal up to a multiplicative factor: its running time is at most $2^{Kt(x)} \times \text{poly}(n)$, which is the best possible (up to constant factors) for any algorithm that does not know $x$ in advance.
+\textbf{Levin's Universal Search.} For a fixed efficiently checkable search relation, Levin's universal search dovetails candidate programs and time budgets, weighting a candidate of length $|p|$ and running time $t$ by roughly $2^{-|p|}/t$. When a candidate outputs a solution that passes the verifier, the search terminates. Relative to the chosen universal machine and verifier, a known candidate program running in time $t$ is simulated with overhead roughly $2^{|p|}\,t$ up to polynomial and encoding factors. This is an optimality statement relative to the program-description model; it is not a universal lower bound for every algorithm or a substitute for finding a good candidate program.
 
-\textbf{Resource-Bounded Randomness.} Just as Martin-L\"of randomness uses all effective statistical tests, resource-bounded randomness restricts to tests computable within given time or space bounds. A string is \emph{pseudorandom} if it passes all polynomial-time statistical tests. This is the foundation of modern cryptography: cryptographic PRNGs produce strings that are indistinguishable from true randomness by any polynomial-time adversary.
+\textbf{Resource-Bounded Randomness.} Just as Martin-L\"of randomness uses all effective statistical tests, resource-bounded randomness restricts to tests computable within given time or space bounds. A string is \emph{pseudorandom} only relative to a specified test model. Cryptographic PRNGs are designed so that efficient adversaries cannot distinguish their outputs from true randomness under stated security assumptions. Resource-bounded Kolmogorov complexity is related to this idea, but is not automatically equivalent to indistinguishability.
 
 \begin{definition}[Resource-Bounded Randomness]
-A string $x$ is $(t,\varepsilon)$-random if no $t$-time computable statistical test can distinguish $x$ from a uniformly random string with advantage $\varepsilon$. Equivalently: $K^t(x) \ge |x| - \varepsilon \cdot |x|$.
+A string $x$ is $(t,\varepsilon)$-random if no $t$-time computable statistical test, under a specified testing convention, can distinguish it from a uniformly random string with advantage $\varepsilon$. A lower bound on a suitably defined time-bounded Kolmogorov complexity can imply a related incompressibility property, but it is not an unconditional equivalent definition of this testing notion.
 \end{definition}
 
 \begin{definition}[Bennett's Logical Depth]
@@ -482,9 +482,9 @@ Intuitively: how many computation steps are needed to generate $x$ from a descri
 Logical depth distinguishes objects with the same $K$ but different computational histories:
 \begin{itemize}
 \item A random string of length $n$: $K(x) \approx n$, minimal program is ``print x'', depth $\approx 0$.
-\item The first $n$ digits of $\pi$: $K(\pi_{1:n}) \approx \log n$, depth $\approx n$ (computing $\pi$ requires $O(n)$ steps).
-\item A living organism: $K(\text{DNA}) \approx \text{few MB}$, depth $\approx$ billion years of evolution.
-\item A Shakespeare play: $K(\text{Hamlet}) \approx$ short (compressible), depth $\approx$ years of creative work.
+\item The first $n$ digits of $\pi$: $K(\pi_{1:n}) = O(\log n)$, while the depth depends on the chosen algorithm and significance level (computing the prefix is effective but need not take exactly $O(n)$ steps).
+\item A living organism: its description length and logical depth depend on the representation, reference machine, and significance threshold; evolutionary time is an informal analogy, not a measured value of Bennett depth.
+\item A Shakespeare play: it may be compressible and deep under a suitable encoding and threshold, but those quantities are not determined by the historical time spent writing it.
 \end{itemize}
 
 Bennett proposed logical depth as a measure of ``meaningful complexity'': information that is not just random but the product of a long computation. This formalizes the intuition that a Shakespeare play and a random string of the same length are ``complex'' in different ways.
@@ -494,9 +494,11 @@ $K(x)$ measures how much information $x$ contains (its minimum description lengt
 \subsection{Minimum Description Length (MDL)}
 \label{sec:kolmogorov:mdl}
 
-\begin{theorem}[MDL Principle (Rissanen 1978)]
+\begin{quote}
 Given data $D$ and model class $\mathcal{M}$, choose $M \in \mathcal{M}$ minimizing $K(M) + K(D|M)$.
-\end{theorem}
+\end{quote}
+
+This is an idealized MDL principle. Practical MDL uses a specified computable code, model class, precision convention, and stochastic description of the residuals; it is not a directly computable theorem about the uncomputable quantity $K$.
 
 This formalizes Occam's Razor: the best model balances \emph{complexity} ($K(M)$) and \emph{fit} ($K(D|M)$). Two-part codes: describe model, then describe data using model.
 
@@ -514,11 +516,11 @@ A decision tree is a model $M$ for classification. $K(M)$ includes the tree stru
 \end{example}
 
 \begin{example}[MDL and Variational Autoencoders]
-The evidence lower bound (ELBO) in VAEs is exactly a two-part code:
+The evidence lower bound (ELBO) in VAEs admits a variational coding interpretation:
 \[
 \mathcal{L} = \underbrace{\mathbb{E}_{q(z|x)}[\log p(x|z)]}_{\text{data fit}} - \underbrace{\text{KL}(q(z|x) \| p(z))}_{\text{model complexity}}
 \]
-The first term measures $K(D|M)$ (how well the data fits the latent code), the second measures $K(M)$ (the complexity of the latent representation relative to the prior). Minimizing $\mathcal{L}$ is equivalent to finding the optimal two-part description under MDL. This reveals that VAEs are implicitly implementing Occam's Razor.
+The first term is related to a data-fit or reconstruction code length, while the second penalizes deviation from the chosen prior. The correspondence is conceptual and depends on the probabilistic model and coding convention; minimizing the ELBO is not literally the same as minimizing an uncomputable Kolmogorov-complexity objective. It nevertheless exposes an MDL-like tradeoff between reconstruction quality and latent-code complexity.
 \end{example}
 
 \subsection{Algorithmic Mutual Information}
@@ -541,9 +543,9 @@ Properties:
 \item $I(x:y) = 0$ for algorithmically independent strings (up to constant).
 \end{enumerate}
 
-Algorithmic mutual information has been used for: causal inference (strings with high $I(x:y)$ are likely causally related), clustering (objects with high pairwise $I$ belong to the same cluster), and feature selection (features with high $I(\text{feature}:\text{label})$ are predictive).
+Algorithmic mutual information has been used as a description-length-based heuristic for clustering, feature selection, and some causal-inference proposals. High $I(x:y)$ indicates shared describable structure; it does not by itself establish a causal relationship or predictive usefulness.
 
-Algorithmic mutual information extends Shannon mutual information to individual strings. Where $I(X;Y) \le H(X), H(Y)$, algorithmic mutual information satisfies $I(x:y) \le K(x), K(y)$ and the same data processing inequality: if $x \to y \to z$ (a Markov chain in the algorithmic sense), then $I(x:z) \le I(x:y) + O(1)$.
+Algorithmic mutual information extends Shannon mutual information to individual strings. Where $I(X;Y) \le H(X), H(Y)$, algorithmic mutual information satisfies $I(x:y) \le K(x), K(y)$ up to additive terms. A safe algorithmic data-processing statement is: if $z$ is obtained from $y$ by a fixed computable transformation, then $I(x:z) \le I(x:y) + O(1)$. A general Markov-chain formulation requires additional definitions and hypotheses.
 
 \subsection{Worked Examples of \texorpdfstring{$K$}{K}-Complexity Calculations}
 \label{sec:kolmogorov:examples}
@@ -557,11 +559,11 @@ The program length is $O(\log k) = O(\log n)$ (encoding the counter). Therefore 
 \end{example}
 
 \begin{example}[Complexity of the Number $n$]
-Let $n$ be a natural number. $K(n)$ is the length of the shortest program that outputs $n$. In binary, $K(n) \le \lfloor \log_2 n \rfloor + 1$ (just print the binary representation). But we can do better for special numbers:
+Let $n$ be a natural number. $K(n)$ is the length of the shortest program that outputs $n$. With a self-delimiting encoding, $K(n) \le \log_2 n + O(\log\log n)$; a raw binary representation alone is not a complete prefix-free program because its endpoint is ambiguous. But we can do better for special numbers:
 \begin{itemize}
 \item $n = 2^k$: $K(n) \le O(\log k) = O(\log \log n)$ (program: ``output $1$ followed by $k$ zeros'').
 \item $n = k!$: $K(n) \le O(\log k)$ (program: ``compute factorial of $k$'').
-\item For most $n$, $K(n) \approx \log_2 n$ (incompressibility of the binary representation).
+\item For most $n$, $K(n) = \log_2 n + O(\log\log n)$ (incompressibility up to the self-delimiting overhead).
 \end{itemize}
 \end{example}
 
@@ -578,7 +580,7 @@ So $K(x|y) \le O(1)$. But $K(x) = K(y) + O(1) \approx n/2$. Conditional complexi
 \end{example}
 
 \begin{example}[Complexity of a Mathematical Constant]
-$K(\pi_{1:n})$: the program ``compute $\pi$ to $n$ digits using the Leibniz series'' has length $O(\log n)$. Therefore $K(\pi_{1:n}) = O(\log n)$. The same holds for $e$, $\sqrt{2}$, and any computable real number. Despite appearing random (passing every statistical test for randomness), their Kolmogorov complexity is minimal.
+$K(\pi_{1:n})$: the program ``compute $\pi$ to $n$ digits using the Leibniz series'' has length $O(\log n)$. Therefore $K(\pi_{1:n}) = O(\log n)$. The same holds for $e$, $\sqrt{2}$, and any computable real number. They may appear random under some finite statistical tests, but their algorithmic complexity is low because a short program generates their prefixes.
 \end{example}
 
 %======================================================================
@@ -594,7 +596,7 @@ $K(\pi_{1:n})$: the program ``compute $\pi$ to $n$ digits using the Leibniz seri
 \]
 Approximated by real compressors (gzip, bzip2, LZMA). Used for phylogeny, clustering, plagiarism detection, malware classification --- \emph{without features}.
 
-\item \textbf{Whole-Genome Phylogeny:} NCD on DNA sequences reconstructs the tree of life without sequence alignment. Li, Badger et al.\ (2001) reconstructed the mammalian phylogeny using NCD on mitochondrial DNA. The result: (rodent, (primate, (cow, whale))), matching molecular biology --- with no domain knowledge.
+\item \textbf{Whole-Genome Phylogeny:} NCD has been studied as an alignment-free aid for comparing biological sequences. Reported trees depend on the dataset, preprocessing, compressor, and distance method, so a particular reconstruction should be treated as an empirical result rather than a universal consequence of NCD.
 
 \item \textbf{Anomaly Detection:} Network intrusion detection using NCD: normal traffic compresses well (short $K(xy)$ for $x,y$ from same distribution), anomalous traffic does not. The ``compression distance'' between a new packet and known normal traffic reveals anomalies. No feature engineering, no labeled data required.
 
@@ -604,18 +606,18 @@ Approximated by real compressors (gzip, bzip2, LZMA). Used for phylogeny, cluste
 
 \item \textbf{Algorithmic Statistics:} The \emph{structure function} $h_x(\alpha) = \min \{ K(M) : M \ni x, \log |M| \le \alpha \}$ partitions strings into ``meaningful structure'' vs.\ ``noise.'' Explains why some regularities are ``real'' and others are overfitting. The \emph{minimum sufficient statistic} gives the best model for a dataset.
 
-\item \textbf{Incompleteness Made Quantitative:} Chaitin's $\Omega$ shows that for any formal system, almost all mathematical truths (bits of $\Omega$) are unprovable. The \emph{probability} of a random theorem being provable is 0. The number of provable bits of $\Omega$ is bounded by $K(F)$, the complexity of the formal system.
+\item \textbf{Incompleteness Made Quantitative:} Chaitin's $\Omega$ shows that for a fixed sound, effectively axiomatized formal system, sufficiently long prefixes of $\Omega$ cannot be proved within that system. The precise bound depends on the system's description complexity; this does not mean that every individual mathematical truth is unprovable.
 
 \item \textbf{Inductive Inference:} Solomonoff's universal prior $m(x)$ dominates all computable priors: $m(x) \ge c_\mu \mu(x)$ for any computable measure $\mu$. This is the \emph{optimal} predictor (in a precise sense) --- but uncomputable. It provides the theoretical gold standard for machine learning.
 
-\item \textbf{Physics and Thermodynamics:} $K(x)$ relates to physical entropy. Bennett's \emph{logical depth}: time to compute $x$ from its shortest description. ``Meaningful'' structures (living organisms, books) have high logical depth; random strings and crystals have low depth. Landauer's principle: erasing a bit of information dissipates $kT \ln 2$ heat. Kolmogorov complexity gives the minimal thermodynamic cost of computation.
+\item \textbf{Physics and Thermodynamics:} $K(x)$ is related to some information-theoretic descriptions of physical states. Bennett's \emph{logical depth} measures the time needed to compute $x$ from a sufficiently short description. ``Meaningful'' structures (living organisms, books) may have high logical depth under a chosen threshold; random strings and simple crystals can have low depth. Landauer's principle states that logically irreversible erasure has a thermodynamic cost of at least $kT\ln 2$ per bit in the idealized setting; this is not the same as saying that $K(x)$ directly equals a minimal physical computation cost.
 
-\item \textbf{Computational Complexity:} $K(x)$ connects to circuit complexity, time-bounded Kolmogorov complexity ($K^t$), and pseudorandomness. A string is pseudorandom if $K^{\text{poly}}(x) \approx |x|$ but $K(x) \ll |x|$. The existence of one-way functions is equivalent to the existence of strings that are easy to generate but hard to compress in bounded time.
+\item \textbf{Computational Complexity:} $K(x)$ connects to circuit complexity, time-bounded Kolmogorov complexity ($K^t$), and pseudorandomness. A string may have small unbounded complexity but resist compression or distinguishing by efficient algorithms. One-way functions imply standard pseudorandom generators, while precise equivalences with resource-bounded complexity require a specified ensemble and hardness notion.
 
-\item \textbf{Causality and Intervention:} Algorithmic information dynamics (Zenil et al.) measures the algorithmic information change between a system and its perturbations. Objects with high algorithmic mutual information share common causal structure. This provides a fully unsupervised method for causal deconvolution.
+\item \textbf{Causality and Intervention:} Algorithmic information dynamics studies changes in complexity under perturbations. Such measures can support exploratory causal hypotheses in specified models, but shared algorithmic information alone does not establish causality or guarantee causal deconvolution.
 \end{enumerate}
 
-Time-bounded Kolmogorov complexity $K^t$ underpins the theory of pseudorandomness. The problem of distinguishing pseudorandom from truly random strings is the distinguishing problem for $K^{\text{poly}}$. One-way functions exist iff there are strings with high $K^{\text{poly}}$ but low $K$.
+Time-bounded Kolmogorov complexity $K^t$ is one tool for studying pseudorandomness. Distinguishability is a separate, distributional notion, and one-way functions do not yield the displayed equivalence without additional modeling choices. Standard cryptographic reductions instead derive pseudorandom generators from one-way functions under explicit definitions.
 
 NCD-based clustering discovers structure from data alone, without labeled examples or feature engineering. Like graph centrality measures, it exploits an intrinsic property of the data (compression for NCD, link structure for centrality). Both are unsupervised methods that reveal hidden organization.
 
@@ -626,23 +628,23 @@ NCD-based clustering discovers structure from data alone, without labeled exampl
 \label{sec:kolmogorov:philosophy}
 
 \begin{enumerate}
-\item \textbf{Randomness Is Incompressibility:} The ancient question ``what is randomness?'' has a precise answer: a string is random if it has no pattern, i.e., no description shorter than itself. This is \emph{algorithmic}, not statistical. The digits of $\pi$ are not random; a fair coin sequence is. The definition is absolute (up to constant), not relative to a distribution.
+\item \textbf{Randomness Is Incompressibility:} The ancient question ``what is randomness?'' has a precise algorithmic answer: a sequence is Martin-L\"of random when its prefixes have no unbounded effective compression. This is distinct from finite statistical tests, and it is defined relative to a measure (here, fair-coin measure) and a choice of universal machine up to constants. The digits of $\pi$ are not Martin-L\"of random because they are computable; almost every fair-coin sequence is random, but individual outcomes need not be.
 
-\item \textbf{Occam's Razor Is a Theorem:} Solomonoff induction proves that the universal prior $m(x)$ is optimal for prediction. Simplicity (short programs) \emph{is} the principle of induction. The ``best'' theory is the shortest program generating the data. This is the first mathematical justification of Occam's Razor: among competing hypotheses, the simplest is not just preferable --- it is provably optimal for prediction.
+\item \textbf{Occam's Razor Has a Formal Version:} Solomonoff induction gives a universal semimeasure that dominates each computable source up to a source-dependent multiplicative constant and has precise cumulative-prediction guarantees. This formalizes one version of the simplicity principle, but it does not prove that the shortest candidate theory is always best under every data model or loss function.
 
-\item \textbf{Meaning Requires Depth:} A random string has maximal $K$ but zero \emph{logical depth} (it's its own shortest description, computed instantly). A Shakespeare play has lower $K$ (compressible) but high depth (requires long computation to generate from its essence). \emph{Meaning = low Kolmogorov complexity + high logical depth.} This explains why complexity alone does not capture value: a random bit string and the Encyclopedia Britannica could theoretically have the same $K$, but only the latter has depth.
+\item \textbf{Meaning Requires Depth:} A random string has high $K$ and can have low logical depth under a chosen significance threshold because its shortest description is close to a literal printout. A Shakespeare play may have lower $K$ but high depth under an appropriate threshold. \emph{Meaning = low Kolmogorov complexity + high logical depth} is a useful heuristic, not a theorem identifying meaning.
 
 \item \textbf{Mathematics Is Inexhaustible (Quantitatively):} Chaitin's $\Omega$ shows that the fraction of provable theorems in any formal system is 0. Not just ``some are unprovable'' --- \emph{almost all} are. Mathematical knowledge is an infinitesimal island in an ocean of unprovable truth. This strengthens G\"odel: incompleteness is not an edge case but the norm.
 
 \item \textbf{The Observer Matters (But Only Up to a Constant):} The choice of universal machine $U$ affects $K(x)$ by an additive constant. For long strings, the observer's language becomes irrelevant. Objectivity emerges asymptotically. This is a deep philosophical point: objectivity is not absolute but asymptotic --- the convergence of all sufficiently powerful description languages.
 
-\item \textbf{The Problem of Induction Has a Solution:} Hume's problem --- how can we justify induction from past observations to future predictions? --- receives a formal answer in Solomonoff induction. The universal prior $m(x)$ is the mathematically optimal induction strategy. The catch (uncomputability) mirrors the human condition: we approximate optimal induction with heuristics (science, creativity), never achieving it perfectly.
+\item \textbf{The Problem of Induction Has a Formal Benchmark:} Solomonoff induction supplies a universal, but uncomputable, predictor with dominance and cumulative-loss guarantees relative to computable sources. It is a mathematical benchmark rather than a complete philosophical solution to Hume's problem or a practical prescription for every prediction task.
 
 \item \textbf{Information Is Not Statistical:} Before Kolmogorov, information was inseparable from statistics. After Kolmogorov, information is a computational concept: $K(x)$ measures how much computation is needed to produce $x$ from nothing. This reframes information as a concept in the theory of computation, not probability. It makes information intrinsic to the object, not dependent on an external distribution.
 
 \item \textbf{Randomness Has Degrees:} Algorithmic randomness is not binary. A string can be $c$-random if $K(x) \ge |x| - c$. The constant $c$ measures the ``degree of randomness.'' The same string can be random at level $c = 5$ but not at $c = 10$. This gradient matches our intuition: some strings are ``almost random'' while others are ``clearly patterned.''
 
-\item \textbf{Compression Is Understanding:} If understanding something means finding a shorter description of it, then compression and understanding are the same process. A good scientific theory is a compression of data into a short description (laws, equations, parameters). The MDL principle formalizes this: the best theory minimizes $K(\text{theory}) + K(\text{data}|\text{theory})$. This suggests that artificial intelligence, scientific discovery, and data compression are deeply related.
+\item \textbf{Compression as One Model of Understanding:} If understanding something means finding a shorter description of it, compression is one useful formalization of that aspect of understanding. A scientific theory can act as a compressed description of data (laws, equations, parameters). The idealized MDL objective is $K(\text{theory}) + K(\text{data}|\text{theory})$, but practical model selection depends on the chosen code, model class, and loss assumptions.
 \end{enumerate}
 
 %======================================================================
@@ -656,13 +658,13 @@ NCD-based clustering discovers structure from data alone, without labeled exampl
 
 \item \textbf{Algorithmic Information Dynamics:} Zenil et al.\ Perturbation analysis of dynamical systems using $K$ approximations. Causal deconvolution, cell reprogramming, network reconstruction. The algorithmic information profile of a system --- how $K$ changes under perturbation --- reveals its causal structure.
 
-\item \textbf{Machine Learning:} MDL principle $\to$ minimum message length (Wallace), variational autoencoders (ELBO $\approx$ two-part code), neural compression, neural architecture search (description length of weights). The MDL principle directly inspired the variational lower bound in VAEs: $\mathcal{L} = \underbrace{\mathbb{E}_q[\log p(x|z)]}_{\text{fit}} - \underbrace{\text{KL}(q(z|x) \| p(z))}_{\text{complexity}}$ is exactly a two-part code.
+\item \textbf{Machine Learning:} MDL principle $\to$ minimum message length (Wallace), variational autoencoders (ELBO as a variational coding objective), neural compression, neural architecture search (description length of weights). The ELBO $\mathcal{L} = \underbrace{\mathbb{E}_q[\log p(x|z)]}_{\text{fit}} - \underbrace{\text{KL}(q(z|x) \| p(z))}_{\text{complexity}}$ has an MDL-like interpretation under an explicitly chosen probabilistic code; it is not literally a computable evaluation of Kolmogorov complexity.
 
-\item \textbf{Pseudorandomness and Cryptography:} A PRG stretches a short seed to a long string with high \emph{time-bounded} Kolmogorov complexity $K^t$. $K^{\text{poly}}(G(s)) \approx |G(s)|$ but $K(G(s)) \le |s| + O(1)$. This is the computational analogue of randomness. Modern cryptography relies on the assumption that certain strings have high time-bounded complexity.
+\item \textbf{Pseudorandomness and Cryptography:} A PRG stretches a short seed to a long output whose distribution is computationally indistinguishable from uniform under a specified resource bound. Every output still has an unbounded description of length at most $|s|+O(1)$; relationships with time-bounded complexity require a precise complexity measure, quantification over seeds, and hardness assumptions. This is related to, but not identical with, algorithmic randomness.
 
 \item \textbf{Quantum Kolmogorov Complexity:} Berthiaume, van Dam, Laplante (2000). $K_Q(\rho)$ for quantum states. Quantum algorithmic entropy. A quantum state's complexity is the length of the shortest quantum program that produces it. Extends the theory to the quantum domain.
 
-\item \textbf{Blockchain/Proof-of-Work:} Bitcoin's PoW searches for a hash with many leading zeros --- a string with low $K$ (short description: ``hash with 20 leading zeros'') but high \emph{computational depth} (requires $2^{20}$ work). Proof-of-work = proof of logical depth. Validators must expend computational effort proportional to the logical depth of the proof.
+\item \textbf{Blockchain/Proof-of-Work:} Bitcoin's proof-of-work searches for a nonce whose hash satisfies a target predicate. The predicate is easy to verify, while finding a valid nonce requires expected work determined by the target and hash-function model. This is a computational-search cost, not automatically Kolmogorov logical depth: the resulting hash need not have low $K$, and logical depth has a separate significance-threshold definition.
 
 \item \textbf{Mathematics of Evolution:} The algorithmic complexity of genomes correlates with evolutionary time. The ``algorithmic natural selection'' hypothesis: evolution compresses genomes by finding shorter descriptions (programs) for organisms. The apparent increase in biological complexity over time may be understood as increasing logical depth.
 
@@ -670,7 +672,7 @@ NCD-based clustering discovers structure from data alone, without labeled exampl
 
 \item \textbf{Cognitive Science:} Kolmogorov complexity as a model of human perception. The ``simplicity principle'' (Hochberg, 1978): the visual system prefers interpretations that minimize description length. The algorithmic theory of perception predicts that ambiguous figures are resolved toward the lowest-complexity interpretation. This connects algorithmic information theory to psychology and neuroscience.
 
-\item \textbf{Neural Compression:} Deep learning models can be viewed as compression algorithms. The description length of neural network weights determines generalization (SGD finds low-complexity solutions). The connection between Kolmogorov complexity and generalization is an active research area. Recent work shows that the generalization error of a neural network is bounded by $K(\text{weights}) / n$, providing a theoretical foundation for why deep networks generalize despite overparameterization.
+\item \textbf{Neural Compression:} Deep learning models can be viewed as compression algorithms. Description-length and PAC-Bayes analyses can yield generalization bounds under specified priors, loss functions, precision conventions, and data assumptions. The connection between Kolmogorov complexity and generalization remains an active research area; there is no unconditional bound of the form $K(\text{weights})/n$ for every neural network.
 
 \item \textbf{Medical Diagnosis:} NCD applied to EEG and ECG signals detects anomalies associated with epilepsy, cardiac arrhythmias, and sleep disorders. The compression distance between a patient's signal and a reference database signals deviations from healthy baselines.
 \end{itemize}
@@ -693,14 +695,14 @@ $K(x)$ is uncomputable, yet its applications --- NCD, MDL, logical depth --- are
 \section{Summary}
 \label{sec:kolmogorov:summary}
 
-This chapter developed Kolmogorov complexity as a distribution-free measure of the information content of individual objects. The prefix-free Kolmogorov complexity $K(x)$ of a string $x$ was defined as the length of the shortest program on a universal prefix-free Turing machine that outputs $x$. The invariance theorem was proven: for any two universal machines $U_1$ and $U_2$, $|K_1(x) - K_2(x)| \leq O(1)$, establishing the objectivity of $K(x)$ up to an additive constant. The chapter proved that $K(x)$ is uncomputable by reduction from the halting problem, and established the counting argument: for any $n$, at least $2^n - 2^{n-c}$ strings of length $n$ satisfy $K(x) \geq n - c$. Chaitin's $\Omega$ number was introduced as a halting probability that is algorithmically random and uncomputable, with $K(\Omega_n) \geq n - O(1)$ where $\Omega_n$ is the first $n$ bits of $\Omega$. The Coding Theorem relating algorithmic probability $m(x) = 2^{-K(x)}$ to the universal semimeasure was discussed. The symmetry of information $K(x,y) = K(x) + K(y|x) + O(\log n)$ was proven. The chapter examined applications including the Normalized Compression Distance for clustering, the Minimum Description Length principle for model selection, and Solomonoff induction for universal prediction. Bennett's logical depth was introduced as a refinement distinguishing simple-but-computed-from-complex. The chapter also discussed the connection between Kolmogorov complexity and Gödel's incompleteness: Chaitin's incompleteness theorem shows that for any formal system, there is a constant $L$ such that the system cannot prove $K(x) > L$ for any $x$.
+This chapter developed Kolmogorov complexity as a distribution-free measure of the information content of individual objects. The prefix-free Kolmogorov complexity $K(x)$ of a string $x$ was defined as the length of the shortest program on a universal prefix-free Turing machine that outputs $x$. The invariance theorem was proven: for any two universal machines $U_1$ and $U_2$, $|K_1(x) - K_2(x)| \leq O(1)$, establishing the objectivity of $K(x)$ up to an additive constant. The chapter proved that $K(x)$ is uncomputable by reduction from the halting problem, and established the counting argument: for any $n$, at least $2^n - 2^{n-c}$ strings of length $n$ satisfy $K(x) \geq n - c$. Chaitin's $\Omega$ number was introduced as a halting probability that is algorithmically random and uncomputable, with $K(\Omega_n) \geq n - O(1)$ where $\Omega_n$ is the first $n$ bits of $\Omega$. The Coding Theorem relating algorithmic probability $m(x)$ to prefix complexity, $K(x) = -\log m(x)+O(1)$, was discussed. The symmetry of information $K(x,y) = K(x) + K(y|x) + O(\log n)$ was proven. The chapter examined applications including the Normalized Compression Distance for clustering, the Minimum Description Length principle for model selection, and Solomonoff induction for universal prediction. Bennett's logical depth was introduced as a refinement distinguishing simple-but-computed-from-complex. The chapter also discussed the connection between Kolmogorov complexity and Gödel's incompleteness: for each fixed sufficiently strong, effectively axiomatized sound formal system and fixed universal machine, Chaitin-style incompleteness gives a system-dependent constant $L$ beyond which the system cannot establish statements of the form $K(x)>L$ in the relevant formalization.
 
 \section*{Key Takeaways}
 \begin{itemize}
 \item Kolmogorov complexity $K(x)$ measures the information content of individual strings as the length of the shortest program producing $x$, defined up to an additive constant by the invariance theorem.
 \item $K(x)$ is uncomputable, but the counting argument shows that most strings are incompressible: at least $(1 - 2^{-c})$ fraction of strings of length $n$ have $K(x) \geq n - c$.
 \item Chaitin's $\Omega$ number is a halting probability that is Martin-Löf random and uncomputable, with $K(\Omega_n) \geq n - O(1)$.
-\item The Minimum Description Length principle and Solomonoff induction provide computable approximations of $K(x)$ for model selection and universal prediction.
+\item The Minimum Description Length principle and practical compressors provide computable, model-dependent approximations to $K(x)$; Solomonoff induction is a theoretically universal but uncomputable predictor.
 \item Open problems include the derivation of non-asymptotic bounds on $K(x)$ for specific objects, the relationship between Kolmogorov complexity and statistical learning theory, and the quantitative limits of formal systems in proving complexity lower bounds (Chaitin's incompleteness theorem).
 \end{itemize}
 
@@ -712,9 +714,9 @@ Kolmogorov complexity measures descriptive complexity, not all forms of complexi
 \end{itemize}
 These are features, not bugs: by isolating description length as a separate dimension, Kolmogorov complexity enables us to ask precise questions about the other dimensions.
 
-In distributed systems, the complexity of the messages needed to reach consensus is bounded by the Kolmogorov complexity of the initial states. The minimal communication required for agreement is related to the algorithmic mutual information between nodes' states. This suggests a deep relationship between information theory and distributed computing.
+There are connections between distributed communication complexity and information measures, including algorithmic information in some specialized models. However, message complexity is not generally bounded by the Kolmogorov complexity of the initial states alone: protocol, input distribution, fault model, and required correctness all matter. Any such relationship must be stated as a theorem for a specified communication model.
 
-The three independent discoverers of algorithmic information theory --- Solomonoff, Kolmogorov, Chaitin --- exemplify the pattern of multiple discovery in science. Each approached the same concept from a different problem (induction, probability foundations, incompleteness). This convergence is a hallmark of a fundamental idea: it is forced by the structure of the problem space, not by the idiosyncrasies of the discoverer.
+Solomonoff, Kolmogorov, and Chaitin approached closely related ideas from different problems (induction, probability foundations, and incompleteness). Their partially independent contributions illustrate how a common mathematical framework can emerge from several research traditions.
 
 %======================================================================
 % SECTION 10: EXERCISES
@@ -723,11 +725,11 @@ The three independent discoverers of algorithmic information theory --- Solomono
 \label{sec:kolmogorov:exercises}
 
 \begin{exercise}[Basic]
-Prove that $K(x) \le |x| + O(1)$ and $K(xx) \le K(x) + O(\log |x|)$. Why is the $\log |x|$ term needed?
+Prove that $K(x) \le |x| + O(1)$ and, for prefix complexity, $K(xx) \le K(x)+O(1)$ by running a shortest program for $x$ and duplicating its output. Contrast this with the corresponding plain-complexity concatenation bounds and explain where self-delimiting overheads can arise.
 \end{exercise}
 
 \begin{exercise}[Basic]
-Show that there exists a constant $c$ such that for all $n$, at least $2^n - 2^{n-c}$ strings of length $n$ have $K(x) \ge n - c$.
+Show that for each fixed integer $c\ge 1$ and all sufficiently large $n$, at least $2^n - 2^{n-c}$ strings of length $n$ have $K(x) \ge n - c$ (accounting for the fixed machine-dependent additive constant).
 \end{exercise}
 
 \begin{exercise}[Basic]
@@ -747,7 +749,7 @@ Prove that $\Omega$ is not computable. Specifically, show that if you could comp
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-Show that for any $c$, there exists a string $x$ such that $K(xx) \le K(x) + c$ but $K(xxxx) \gg K(x)$. Explain why this does not violate subadditivity.
+Show that if $K(xx) \le K(x)+c$ for a string $x$, then $K(xxxx) \le K(x)+O(1)$ by describing $x$ once and repeating it four times. Explain why this is consistent with subadditivity, and why repeating a string cannot create a large new Kolmogorov description length.
 \end{exercise}
 
 \begin{exercise}[Intermediate]
@@ -779,7 +781,7 @@ Prove the Coding Theorem: $K(x) = -\log_2 m(x) + O(1)$. Show that the universal 
 \end{exercise}
 
 \begin{exercise}[Challenge]
-Bennett's logical depth: prove that for any $c$ and any string $x$, $\text{depth}_{K(x)}(x) \le \text{depth}_{K(x)+c}(x) + O(1)$. Why does logical depth increase as the significance level $\varepsilon$ decreases?
+Bennett's logical depth: prove that if $\varepsilon_1\le \varepsilon_2$, then $\text{depth}_{\varepsilon_1}(x)\ge \text{depth}_{\varepsilon_2}(x)$ (with the convention that the minimum is $\infty$ if no qualifying program exists). Why does logical depth increase as the significance level decreases?
 \end{exercise}
 
 \begin{exercise}[Computational]
@@ -822,7 +824,7 @@ Investigate the connection between Kolmogorov complexity and variational autoenc
 2004 & Li, Vit\'anyi et al.: Normalized Compression Distance (NCD) \\ \hline
 2000s & Applications: phylogeny, clustering, anomaly detection, ML (MDL) \\ \hline
 2010s & Algorithmic Information Dynamics (Zenil); neural compression \\ \hline
-2013 & Bitcoin: Proof-of-work as proof of logical depth \\ \hline
+2009 & Bitcoin: proof-of-work as a verifiable computational-search puzzle; its work requirement is not the same as logical depth \\ \hline
 2020s & Kolmogorov complexity in deep learning theory; generalization bounds \\ \hline
 \end{tabularx}
 

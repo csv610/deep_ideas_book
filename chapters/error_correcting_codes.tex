@@ -10,7 +10,7 @@
 \section{The Question: What Problem Was Humanity Trying to Solve?}
 \label{sec:ec:question}
 
-Shannon's 1948 Channel Coding Theorem proved that \emph{reliable} communication at rates up to channel capacity $C$ is possible — but it was an \emph{existence proof} using random codes. It did not tell engineers \emph{how} to build practical encoders/decoders.
+Shannon's 1948 Channel Coding Theorem proved that \emph{reliable} communication at rates below channel capacity $C$ is possible — but it was an \emph{existence proof} using random codes. It did not tell engineers \emph{how} to build practical encoders/decoders.
 
 How can we add redundancy to a message so that errors introduced by a noisy channel can be detected and corrected — efficiently, with practical encoding and decoding algorithms?
 
@@ -35,7 +35,7 @@ Shannon proved that for any channel with capacity $C$, there exist codes at any 
 Before Shannon, the prevailing intuition was:
 
 \begin{enumerate}
-\item \textbf{Redundancy $\to$ Lower Rate:} Adding redundancy \emph{reduces} information rate. To correct errors, you must send extra bits. The more errors you want to correct, the more redundancy you need. Rate $\to$ 0 as reliability $\to$ 1.
+\item \textbf{Redundancy $\to$ Lower Rate:} Adding redundancy reduces information rate. To correct errors, you must send extra bits, and simple repetition drives the rate toward zero as the repetition count grows. Shannon's theorem shows that structured long-block codes can instead keep a fixed rate below capacity while the error probability tends to zero.
 
 \item \textbf{The ``Noise Barrier'':} Engineers believed there was a fundamental tradeoff: you can have \emph{either} high rate \emph{or} high reliability, but not both. The ``error floor'' was considered unavoidable.
 
@@ -44,7 +44,7 @@ Before Shannon, the prevailing intuition was:
 
 Each of these barriers rested on hidden assumptions. The first assumed that all redundancy is repetition, ignoring the possibility of \emph{structured} algebraic redundancy. The second assumed worst-case error patterns, whereas Shannon showed we need only handle \emph{typical} errors. The third assumed brute-force search was the only decoding strategy, overlooking the power of algebraic structure and iterative algorithms.
 
-For a $(1000, 500)$ code, there are $2^{500} \approx 10^{150}$ possible codewords — vastly more than the number of atoms in the observable universe. Brute-force maximum likelihood decoding is impossible at any scale. Yet modern LDPC decoders process codewords of this size in microseconds, using iterative message-passing algorithms that converge to near-ML performance.
+For a $(1000, 500)$ code, there are $2^{500} \approx 10^{150}$ possible codewords — vastly more than the number of atoms in the observable universe. Brute-force maximum likelihood decoding is impractical at this scale. In suitable implementations, modern LDPC decoders can process blocks of this size very quickly using iterative message-passing algorithms; throughput and the gap to maximum-likelihood decoding depend on the code, channel, hardware, and stopping rule.
 
 ``To communicate reliably, you must shout louder (increase power) or repeat yourself (decrease rate). There is no clever coding trick that beats physics.''
 
@@ -60,7 +60,7 @@ The challenge of error-correcting codes mirrors the fundamental tension in commu
 
 \begin{itemize}
 \item \textbf{1948:} Shannon proves capacity exists; random codes achieve it \cite{Shannon1948}.
-\item \textbf{1950:} Hamming invents (7,4) Hamming code --- first perfect single-error-correcting code. Algebraic coding theory born \cite{Hamming1950}.
+\item \textbf{1950:} Hamming introduces the $(7,4)$ Hamming code, a famous perfect single-error-correcting code and an early landmark of algebraic coding theory \cite{Hamming1950}.
 \item \textbf{1954--57:} Golay codes (perfect binary and ternary) \cite{Golay1949}.
 \item \textbf{1959--60:} Bose-Chaudhuri-Hocquenghem (BCH) codes; Reed-Solomon codes (non-binary, burst-error correction) \cite{ReedSolomon1960}.
 \item \textbf{1960:} Peterson: Decoding algorithm for BCH codes.
@@ -69,27 +69,27 @@ The challenge of error-correcting codes mirrors the fundamental tension in commu
 \item \textbf{1973:} Viterbi algorithm (for convolutional codes) \cite{Viterbi1967}.
 \item \textbf{1993:} Berrou, Glavieux, Thitimajshima: Turbo codes --- near capacity with iterative decoding \cite{Berrou1993}.
 \item \textbf{1996:} MacKay, Neal; Richardson, Urbanke: Rediscovery of LDPC codes \cite{gallager1968}.
-\item \textbf{2009:} Ar{\i}kan: Polar codes --- first \emph{provably} capacity-achieving for symmetric channels with explicit construction and $O(n \log n)$ decoding \cite{Arikan2009}.
+\item \textbf{2009:} Ar{\i}kan: Polar codes --- an explicit family with a proof of asymptotic capacity achievement for binary-input memoryless symmetric channels under suitable decoding and construction assumptions, with $O(n \log n)$ successive-cancellation decoding \cite{Arikan2009}.
 \end{itemize}
 
 Key figures:
 \begin{itemize}
 \item \textbf{Richard Hamming (1915--1998):} Bell Labs. Frustrated by computer crashes on weekends --- wanted automatic error correction \cite{Hamming1950}.
 \item \textbf{Irving Reed \& Gustave Solomon (1960):} Polynomial-based codes over finite fields. Foundation of CDs, DVDs, QR codes, DSL, RAID \cite{ReedSolomon1960}.
-\item \textbf{Robert Gallager (1931--2021):} MIT. PhD thesis (1963) invented LDPC codes and iterative message passing. Ignored for 30 years \cite{Gallager1963,gallager1968}.
+\item \textbf{Robert Gallager (b. 1931):} MIT. His 1963 thesis introduced LDPC codes and an iterative decoding method that was later rediscovered and developed for practical systems \cite{Gallager1963,gallager1968}.
 \item \textbf{Claude Berrou (1951--):} Telecom Bretagne. Turbo codes (1993) shocked the community --- ``too good to be true'' \cite{Berrou1993}.
 \item \textbf{Erdal Ar{\i}kan (1958--):} Bilkent. Polar codes (2009) --- channel polarization, deterministic construction \cite{Arikan2009}.
 \end{itemize}
 
-Richard Hamming joined Bell Labs in 1946, working on the Bell Model V relay computer — one of the largest electromechanical computers ever built. The machine ran complex calculations unattended over weekends, but parity-check circuits would detect errors and halt the machine. When Hamming arrived Monday morning, he would find the machine stopped and have to reload the program from scratch. Frustrated, he asked: ``If the machine can detect an error, why can't it locate and correct it?'' This question led directly to the first error-correcting codes.
+Richard Hamming joined Bell Labs in 1946, working on the Bell Model V relay computer — one of the largest electromechanical computers ever built. The machine ran complex calculations unattended over weekends, but parity-check circuits would detect errors and halt the machine. When Hamming arrived Monday morning, he would find the machine stopped and have to reload the program from scratch. Frustrated, he asked: ``If the machine can detect an error, why can't it locate and correct it?'' This question helped motivate practical error-correcting codes.
 
-Hamming's 1950 paper, \emph{Error Detecting and Error Correcting Codes}, founded the field of algebraic coding theory. His code was the first to show that redundancy could be added in a structured way such that errors were not just detected but automatically corrected. Every DRAM module in the world still uses a variant of Hamming's original code for single-error correction. Hamming later contributed to numerical analysis, operating systems, and the famous ``Hamming distance'' that bears his name. He once said: ``The purpose of computing is insight, not numbers.''
+Hamming's 1950 paper, \emph{Error Detecting and Error Correcting Codes}, was foundational for algebraic coding theory. His code showed that redundancy could be added in a structured way so that errors were not merely detected but automatically corrected. Many memory systems use Hamming-style SECDED codes, although the exact protection and implementation vary by technology. Hamming later contributed to numerical analysis, operating systems, and the famous ``Hamming distance'' that bears his name. He once said: ``The purpose of computing is insight, not numbers.''
 
 Robert Gallager's 1963 MIT PhD thesis, \emph{Low-Density Parity-Check Codes}, was decades ahead of its time. He proposed using sparse parity-check matrices — matrices with very few 1s per row and column — and decoding them with an iterative message-passing algorithm. The approach was elegant and theoretically well-motivated, but the computational power of the 1960s made practical implementation impossible. The thesis was published as a book by MIT Press but largely ignored.
 
-Thirty years later, the rediscovery of LDPC codes by MacKay and Neal (1996) and independently by Richardson and Urbanke (2001) sparked a revolution. Gallager's iterative decoding principle turned out to be not just a clever trick but a fundamental algorithmic paradigm — belief propagation on graphical models. Today, LDPC codes are the standard for WiFi (802.11n/ac/ax), 5G data channels, satellite communications, and SSD storage. Gallager also made foundational contributions to network information theory, including the capacity region of multiple-access channels and the celebrated ``Gallager bound.'' He received the Shannon Award in 1983 and passed away in 2021, having seen his forgotten thesis transform global communications.
+Thirty years later, the rediscovery of LDPC codes by MacKay and Neal (1996) and independently by Richardson and Urbanke (2001) sparked a revolution. Gallager's iterative decoding principle turned out to be not just a clever trick but a fundamental algorithmic paradigm — belief propagation on graphical models. Today, LDPC codes are widely used in WiFi (802.11n/ac/ax), 5G data channels, satellite communications, and SSD storage. Gallager also made foundational contributions to network information theory, including the capacity region of multiple-access channels and the celebrated ``Gallager bound.'' He received the Shannon Award in 1983 and passed away in 2021, having seen his forgotten thesis transform global communications.
 
-At the 1993 IEEE International Conference on Communications in Geneva, Claude Berrou, Alain Glavieux, and Punya Thitimajshima presented a paper that shook the coding world: \emph{Near Shannon Limit Error-Correcting Coding and Decoding: Turbo-Codes}. Their codes performed within 0.5 dB of the Shannon limit — a performance previously thought impossible for any practical code. The audience was skeptical; many believed the results were a mistake or a simulation error.
+At the 1993 IEEE International Conference on Communications in Geneva, Claude Berrou, Alain Glavieux, and Punya Thitimajshima presented a paper that shook the coding world: \emph{Near Shannon Limit Error-Correcting Coding and Decoding: Turbo-Codes}. Their reported experiments came close to the Shannon limit under the stated simulation conditions — a performance previously thought impossible for a practical code. The result prompted substantial follow-up work and scrutiny.
 
 Berrou named them ``turbo'' codes after the turbocharger in combustion engines, because of the feedback loop between two component decoders. The key insight was \emph{iterative decoding with extrinsic information exchange}: each decoder produces soft estimates of each bit, and the other decoder uses these estimates as prior information. The loop iterates until convergence. This principle — local message passing with feedback — turned out to be deeply connected to Gallager's earlier work and to belief propagation in probabilistic graphical models. Turbo codes were adopted in 3G and 4G cellular standards and remain one of the most impactful coding inventions of the 20th century.
 
@@ -97,7 +97,7 @@ Erdal Arıkan, a professor at Bilkent University in Ankara, Turkey, spent over a
 
 His breakthrough came in 2008 with the concept of \emph{channel polarization}. Arıkan showed that by recursively combining and splitting independent copies of a binary-input memoryless channel, the channels ``polarize'': some become noiseless (capacity approaching 1) while others become completely noisy (capacity approaching 0). By transmitting information only through the noiseless channels, one achieves the symmetric capacity of the original channel. The construction was explicit, the encoding and decoding complexity was $O(N \log N)$, and the proof was rigorous. The coding community was stunned — a problem open for 60 years had been solved.
 
-In 2016, 3GPP adopted polar codes for the 5G NR control channel, making them the first provably capacity-achieving code to be standardized. Arıkan received the 2018 Claude E. Shannon Award and the 2019 IEEE Richard W. Hamming Medal.
+In 2016, 3GPP adopted polar codes for the 5G NR control channel. For the channel models covered by Arıkan's theorem, polar codes have explicit constructions and efficient successive-cancellation-style decoders with provable asymptotic capacity results; standardization and finite-length performance are separate engineering questions. Arıkan received the 2018 Claude E. Shannon Award and the 2019 IEEE Richard W. Hamming Medal.
 
 Shannon's Channel Coding Theorem (Chapter 5) is the \emph{existence proof}. This chapter is the \emph{constructive quest} to realize that promise.
 
@@ -111,15 +111,15 @@ There isn't just one leap — there are \emph{four} major leaps, each breaking a
 
 \emph{Algebraic Structure.} Represent codewords as vectors in $\mathbb{F}_2^n$ (or $\mathbb{F}_q^n$). Linear codes = subspaces. Encoding = matrix multiplication. Syndrome decoding = linear algebra. Errors become solvable equations.
 
-\emph{Concatenation.} Don't try to build one perfect code. Build an \emph{inner} code for the channel (handles noise) and an \emph{outer} code for residual errors (handles bursts). The combination achieves exponentially low error with polynomial complexity.
+\emph{Concatenation.} Don't try to build one perfect code. Build an \emph{inner} code for the channel (handles noise) and an \emph{outer} code for residual errors (handles bursts). Under suitable channel, code, and decoder assumptions, the combination can achieve rapidly decreasing error with polynomial-time encoding and decoding.
 
 \emph{Iterative Decoding on Sparse Graphs.} Long, random-like codes (LDPC, Turbo) decoded by \emph{message passing} on a Tanner graph. Local computations $\to$ global inference. ``Belief propagation'' approximates ML decoding.
 
-\emph{Channel Polarization.} Take $N$ independent copies of a channel. Combine them recursively. Some become \emph{perfect} (capacity 1), others \emph{useless} (capacity 0). Send data only through perfect ones. Deterministic, explicit, $O(N \log N)$.
+\emph{Channel Polarization.} Take $N$ independent copies of a channel and combine them recursively. As $N$ grows, the synthesized channels polarize toward nearly perfect or nearly useless behavior, with the fraction of good channels approaching the relevant symmetric capacity. Send data through the selected good channels. The construction is explicit and has $O(N \log N)$ encoding/decoding implementations in the basic scheme.
 
 Each leap changed the \emph{design philosophy}: Algebra $\to$ Concatenation $\to$ Probabilistic/Graphical $\to$ Polarization/Deterministic.
 
-Each leap built on the limitations of the previous. Hamming's algebra worked beautifully for short codes but could not scale to long blocklengths. Forney's concatenation achieved exponentially decaying error probability but could not reach the Shannon limit. Gallager and Berrou's iterative decoding reached capacity empirically but lacked a rigorous proof. Arıkan's polarization provided both the proof and the explicit construction — closing the 60-year gap between Shannon's existence theorem and a practical, provably capacity-achieving code.
+Each leap built on the limitations of the previous. Hamming's algebra worked beautifully for short codes but could not scale to long blocklengths. Forney's concatenation achieved strong error decay under stated assumptions but did not by itself close every gap to capacity. Gallager and Berrou's iterative decoding produced impressive near-capacity performance, while rigorous guarantees depend on the ensemble, channel, and decoder. Arıkan's polarization supplied an explicit asymptotic capacity theorem for important symmetric channels, while finite-length engineering performance remains a separate question.
 
 %======================================================================
 % SECTION 5: THE MATHEMATICS
@@ -143,7 +143,7 @@ Received $r = c + e$. Syndrome $s = H r^T = H e^T$. Depends only on error $e$. I
 \end{definition}
 
 \begin{definition}[Code Rate]
-The \emph{rate} of an $[n,k,d]$ linear code is $R = k/n$. The rate measures how many information bits are transmitted per channel use. The fundamental tradeoff: higher rate means less redundancy and weaker error correction; lower rate means more redundancy and stronger correction. Shannon's theorem provides the fundamental limit: reliable communication is possible iff $R < C$, where $C$ is the channel capacity.
+The \emph{rate} of an $[n,k,d]$ linear code is $R = k/n$. The rate measures how many information bits are transmitted per channel use. The fundamental tradeoff: higher rate means less redundancy and weaker error correction; lower rate means more redundancy and stronger correction. Shannon's theorem provides the fundamental limit: for a memoryless channel, rates $R<C$ are achievable with error probability tending to zero, while rates $R>C$ are not; the boundary case $R=C$ depends on the precise asymptotic criterion.
 \end{definition}
 
 \subsection{Hamming Codes}
@@ -162,12 +162,12 @@ $r=3$: $H$ has columns $001, 010, 011, 100, 101, 110, 111$. $G = [I_4 \mid P]$. 
 \end{example}
 
 \begin{example}[(7,4) Hamming Code: Detailed Worked Example]
-Take the parity-check matrix with columns in binary order:
+Take a parity-check matrix whose columns are the seven distinct nonzero vectors in $\mathbb{F}_2^3$ (in a convenient, non-binary ordering):
 \[
 H = \begin{pmatrix}
-0 & 0 & 0 & 1 & 1 & 1 & 1 \\
-0 & 1 & 1 & 0 & 0 & 1 & 1 \\
-1 & 0 & 1 & 0 & 1 & 0 & 1
+1 & 1 & 0 & 1 & 1 & 0 & 0 \\
+1 & 0 & 1 & 1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 1 & 0 & 0 & 1
 \end{pmatrix}
 \]
 The generator matrix in systematic form is:
@@ -192,19 +192,11 @@ c = mG = 1\cdot r_1 + 0\cdot r_2 + 1\cdot r_3 + 1\cdot r_4
 = (1,0,1,1,0,1,0)
 \]
 
-The 16 codewords of the $(7,4)$ Hamming code are all linear combinations of the rows of $G$:
-\[
-\begin{array}{ll}
-0000000,\ 0001011,\ 0010110,\ 0011101,\\
-0100111,\ 0101100,\ 0110001,\ 0111010,\\
-1000101,\ 1001110,\ 1010011,\ 1011000,\\
-1100010,\ 1101001,\ 1110100,\ 1111111
-\end{array}
-\]
+The 16 codewords of the $(7,4)$ Hamming code are all linear combinations of the rows of this systematic generator matrix; listing them is optional and follows directly by enumeration.
 
 Now suppose the transmitted codeword $c = (1,0,1,1,0,1,0)$ is corrupted by a single bit error in position 3, giving received word $r = (1,0,0,1,0,1,0)$. Compute the syndrome:
 \[
-s = H r^T = \begin{pmatrix}0&0&0&1&1&1&1\\0&1&1&0&0&1&1\\1&0&1&0&1&0&1\end{pmatrix} \begin{pmatrix}1\\0\\0\\1\\0\\1\\0\end{pmatrix}
+s = H r^T = \begin{pmatrix}1&1&0&1&1&0&0\\1&0&1&0&0&1&0\\0&1&1&1&0&0&1\end{pmatrix} \begin{pmatrix}1\\0\\0\\1\\0\\1\\0\end{pmatrix}
 = \begin{pmatrix}0\\1\\1\end{pmatrix}
 \]
 
@@ -217,11 +209,11 @@ The standard array for decoding uses the syndrome to look up the error pattern:
 000 & 0000000 \\
 001 & 0000001 \\
 010 & 0000010 \\
-011 & 0000100 \\
-100 & 0001000 \\
-101 & 0010000 \\
-110 & 0100000 \\
-111 & 1000000
+011 & 0010000 \\
+100 & 0000100 \\
+101 & 0100000 \\
+110 & 1000000 \\
+111 & 0001000
 \end{array}
 \]
 Each non-zero syndrome uniquely identifies a correctable error pattern (a weight-1 vector), confirming the code is perfect: every possible syndrome corresponds to either no error or a single-bit error.
@@ -231,7 +223,7 @@ Each non-zero syndrome uniquely identifies a correctable error pattern (a weight
 \label{sec:ec:rs}
 
 \begin{theorem}[Reed-Solomon Codes]
-For any $n = q-1$, $k \le n$, there exists an $[n, k, n-k+1]$ code over $\mathbb{F}_q$ (maximum distance separable, MDS).
+For any prime power $q$, $n=q-1$, and $1\le k\le n$, there exists an $[n, k, n-k+1]$ code over $\mathbb{F}_q$ (maximum distance separable, MDS).
 \end{theorem}
 
 \begin{proof}[Construction]
@@ -239,36 +231,42 @@ Message $u = (u_0, \dots, u_{k-1}) \to$ polynomial $p(x) = \sum u_i x^i$. Codewo
 \end{proof}
 
 \begin{example}[Reed-Solomon Encoding: Detailed Worked Example]
-Consider a $(7,3)$ RS code over $\mathbb{F}_8$ with primitive polynomial $p(x) = x^3 + x + 1$. Let $\alpha$ be a primitive element. The field $\mathbb{F}_8$ has elements $\{0, 1, \alpha, \alpha^2, \alpha^3, \alpha^4, \alpha^5, \alpha^6\}$ where $\alpha^3 = \alpha + 1$, $\alpha^4 = \alpha^2 + \alpha$, etc.
+Consider a $(7,3)$ RS code over $\mathbb{F}_8$ with primitive polynomial $g(x) = x^3 + x + 1$. Let $\alpha$ be the residue class of $x$, so $\alpha^3 = \alpha + 1$. The field $\mathbb{F}_8$ has elements $\{0, 1, \alpha, \alpha^2, \alpha^3, \alpha^4, \alpha^5, \alpha^6\}$, with $\alpha$ primitive.
 
 Message: $m = (\alpha, 1, \alpha^2)$. Construct polynomial:
 \[
-p(x) = \alpha + 1\cdot x + \alpha^2 \cdot x^2
+m(x) = \alpha + 1\cdot x + \alpha^2 \cdot x^2
 \]
 
 Evaluate at $\alpha^0, \alpha^1, \dots, \alpha^6$:
 \[
 \begin{aligned}
-c_0 &= p(1) = \alpha + 1 + \alpha^2 = \alpha^2 + \alpha + 1 = \alpha^5 \\
-c_1 &= p(\alpha) = \alpha + \alpha + \alpha^4 = \alpha^4 \\
-c_2 &= p(\alpha^2) = \alpha + \alpha^2 + \alpha^6 = \alpha^6 + \alpha^2 + \alpha \\
-c_3 &= p(\alpha^3) = \alpha + \alpha^3 + \alpha^8 = \alpha + (\alpha+1) + \alpha \\
-c_4 &= p(\alpha^4) = \alpha + \alpha^4 + \alpha^{10} \\
-c_5 &= p(\alpha^5) = \alpha + \alpha^5 + \alpha^{12} \\
-c_6 &= p(\alpha^6) = \alpha + \alpha^6 + \alpha^{14}
+c_0 &= m(1) = \alpha + 1 + \alpha^2 = \alpha^2 + \alpha + 1 = \alpha^5 \\
+c_1 &= m(\alpha) = \alpha + \alpha + \alpha^4 = \alpha^4 \\
+c_2 &= m(\alpha^2) = \alpha + \alpha^2 + \alpha^6 = \alpha^3 \\
+c_3 &= m(\alpha^3) = \alpha + \alpha^3 + \alpha^8 = \alpha^3 \\
+c_4 &= m(\alpha^4) = \alpha + \alpha^4 + \alpha^{10} = \alpha^5 \\
+c_5 &= m(\alpha^5) = \alpha + \alpha^5 + \alpha^{12} = \alpha \\
+c_6 &= m(\alpha^6) = \alpha + \alpha^6 + \alpha^{14} = \alpha^4
 \end{aligned}
 \]
 
-Codeword: $(c_0, c_1, c_2, c_3, c_4, c_5, c_6) \in \mathbb{F}_8^7$.
+Using $\alpha^3=\alpha+1$, $\alpha^4=\alpha^2+\alpha$, $\alpha^5=\alpha^2+\alpha+1$, and $\alpha^6=\alpha^2+1$, the codeword is
+\[
+(c_0, c_1, c_2, c_3, c_4, c_5, c_6)
+=(\alpha^5,\alpha^4,\alpha^3,\alpha^3,\alpha^5,\alpha,\alpha^4) \in \mathbb{F}_8^7.
+\]
 
-Now introduce two symbol errors at positions 1 and 4. The received word is $r = (c_0, e_1, c_2, c_3, e_4, c_5, c_6)$ where $e_1 \neq c_1$ and $e_4 \neq c_4$.
+Now introduce two symbol errors at positions 1 and 4. The received word is $r = (c_0, y_1, c_2, c_3, y_4, c_5, c_6)$ where $y_1 \neq c_1$ and $y_4 \neq c_4$. The corresponding error values are $e_1=y_1-c_1$ and $e_4=y_4-c_4$.
 
-\textbf{Step 1: Compute syndromes.} For a code with minimum distance $d = 5$ (correcting $t=2$ errors), compute $S_j = r(\alpha^j)$ for $j = 1, 2, 3, 4$:
+\textbf{Convention note.} The codeword above uses an evaluation representation. The following decoding sketch switches to a corresponding cyclic RS convention, because the standard syndrome/Berlekamp--Massey formulas depend on the chosen evaluation points, column multipliers, and polynomial representation; it is a pipeline illustration rather than a numerical decode of the displayed $c_i$.
+
+\textbf{Step 1: Compute syndromes.} For a code with minimum distance $d = 5$ (correcting $t=2$ errors), a cyclic decoder computes four parity-check syndromes. In one common normalization:
 \[
 S_1 = r(\alpha),\quad S_2 = r(\alpha^2),\quad S_3 = r(\alpha^3),\quad S_4 = r(\alpha^4)
 \]
 
-Since $r(x) = p(x) + e(x)$ where $e(x)$ is the error polynomial with non-zero terms at the error positions, the syndromes depend only on the errors:
+In that cyclic normalization, if $r(x) = p(x) + e(x)$ and the transmitted codeword polynomial $p(x)$ vanishes at the check roots, the syndromes depend only on the errors:
 \[
 S_j = e(\alpha^j) = \sum_{l=1}^2 e_{i_l} \alpha^{j \cdot i_l}
 \]
@@ -286,9 +284,9 @@ S_2 \Lambda_2 + S_3 \Lambda_1 + S_4 = 0
 \[
 e_{i_l} = \frac{\omega(\alpha^{-i_l})}{\Lambda'(\alpha^{-i_l})}
 \]
-where $\omega(x) = \Lambda(x)(1 + S(x)) \bmod x^{d-1}$ is the error evaluator polynomial, and $\Lambda'$ is the formal derivative. Subtracting the error values at the located positions recovers the original codeword.
+where, in one standard convention, $\omega(x) = [\Lambda(x)S(x)] \bmod x^{d-1}$ is the error-evaluator polynomial and $\Lambda'$ is the formal derivative. Other syndrome and locator conventions change the powers or signs, so the displayed formula must be used with matching definitions. Subtracting the error values at the located positions recovers the original codeword.
 
-This four-step procedure (syndromes $\to$ BM $\to$ Chien $\to$ Forney) is the standard algebraic decoding pipeline for RS and BCH codes, and is implemented in billions of devices worldwide.
+This four-step procedure (syndromes $\to$ BM $\to$ Chien $\to$ Forney) is the standard algebraic decoding pipeline for many cyclic RS and BCH implementations. Evaluation-form RS decoders use the corresponding parity checks and locator conventions rather than blindly applying the displayed cyclic formulas.
 \end{example}
 
 Burst errors (scratches on CDs, fading in wireless) corrupt consecutive bits. RS codes over $\mathbb{F}_{2^m}$ treat each symbol as $m$ bits $\to$ burst of $b$ bits affects $\le \lceil b/m \rceil$ symbols. RS corrects up to $\lfloor (n-k)/2 \rfloor$ symbol errors. This is why CDs, DVDs, QR codes, DSL, RAID-6 all use RS.
@@ -325,32 +323,32 @@ The Berlekamp-Massey algorithm is more efficient than PGZ for large $t$ because 
 \label{sec:ec:concat}
 
 \begin{theorem}[Forney 1966]
-For any rate $R < C$, there exists a concatenated code with polynomial-time encoding/decoding and error probability $\exp(-n^\alpha)$.
+For suitable memoryless channels and rates $R<C$, concatenated-code constructions can achieve polynomial-time encoding/decoding with error probability that decreases as $\exp(-n^\alpha)$ for some $\alpha>0$, under the construction's stated inner- and outer-code assumptions.
 \end{theorem}
 
 Outer code: RS over $\mathbb{F}_{2^k}$ (corrects symbol errors). Inner code: binary code (e.g., convolutional) matched to channel. Inner decoder outputs symbols + reliability $\to$ outer decoder corrects remaining errors.
 
 This construction was used in Voyager (1977) and deep space communications for decades.
 
-Forney's key insight was \emph{divide and conquer}: rather than designing a single, monolithic code that simultaneously handles all noise patterns, split the problem into two layers. The inner code operates at the physical channel level, handling the raw bit errors. The outer code operates at a higher level, treating inner decoder failures as symbol errors. The overall error probability is the product of the two layers' error probabilities, leading to the exponential decay. Forney showed that with $n$ total blocklength, the error probability decays as $\exp(-n^\alpha)$ for some $\alpha > 0$, a dramatic improvement over uncoded transmission.
+Forney's key insight was \emph{divide and conquer}: rather than designing a single, monolithic code that simultaneously handles all noise patterns, split the problem into two layers. The inner code operates at the physical channel level, handling raw bit errors. The outer code operates at a higher level, treating sufficiently rare inner-decoder failures as symbol errors. Careful error analysis of the two layers yields the stated stretched-exponential decay; the total error is not generally the literal product of the component error probabilities.
 
-The Voyager spacecraft, launched in 1977, used a concatenated code: a $(255, 223)$ Reed-Solomon outer code over $\mathbb{F}_{256}$ concatenated with a $(2,1,7)$ convolutional inner code decoded by the Viterbi algorithm. This combination enabled communication from the edge of the solar system at data rates of just a few kilobits per second. The error correction was so effective that the Golden Record's images and sounds arrived at Earth with virtually no errors despite the 15-billion-kilometer journey.
+The Voyager spacecraft, launched in 1977, used a concatenated code: a $(255, 223)$ Reed-Solomon outer code over $\mathbb{F}_{256}$ concatenated with a $(2,1,7)$ convolutional inner code decoded by the Viterbi algorithm. This combination supported communication from the outer Solar System at data rates of only a few kilobits per second. The coding system was designed to make residual errors extremely rare under the link's operating conditions; the artistic contents of the mission were transmitted as a communications payload, but no real channel guarantees literally zero errors.
 
 \subsection{Convolutional Codes and Viterbi Algorithm}
 \label{sec:ec:conv}
 
-Convolutional code: infinite sequence, encoded by finite-state machine (shift register). Trellis diagram. Viterbi algorithm (1967): dynamic programming on trellis $\to$ ML sequence estimation in $O(n 2^\nu)$ where $\nu$ = constraint length.
+Convolutional code: infinite sequence, encoded by finite-state machine (shift register). Trellis diagram. Viterbi algorithm (1967): dynamic programming on the trellis gives maximum-likelihood sequence estimation in $O(n2^m)$ time and $O(2^m)$ state metrics, where $m$ is the number of memory elements (the total constraint length is often written $K=m+1$).
 
 \begin{example}[Convolutional Code and Viterbi Decoding: Worked Example]
-Consider a rate $1/2$ convolutional code with constraint length $\nu = 2$ (memory $m = 2$). The encoder uses generators $g_1 = (1,1,1)$ and $g_2 = (1,0,1)$, producing two output bits per input bit. The shift register has 2 memory elements, giving $2^{m} = 4$ states: $00, 01, 10, 11$.
+Consider a rate $1/2$ convolutional code with memory order $m=2$ (often called total constraint length $K=m+1=3$). The encoder uses generators $g_1 = (1,1,1)$ and $g_2 = (1,0,1)$, producing two output bits per input bit. The shift register has 2 memory elements, giving $2^{m}=4$ states: $00, 01, 10, 11$.
 
 The trellis diagram shows state transitions:
 \[
 \begin{array}{c|c|c}
 \text{Current state} & \text{Next state (input 0/1)} & \text{Output (input 0/1)} \\ \hline
 00 & 00 / 10 & 00 / 11 \\
-01 & 00 / 10 & 10 / 01 \\
-10 & 01 / 11 & 11 / 00 \\
+01 & 00 / 10 & 11 / 00 \\
+10 & 01 / 11 & 10 / 01 \\
 11 & 01 / 11 & 01 / 10
 \end{array}
 \]
@@ -362,12 +360,12 @@ Encode message $m = (1, 0, 1, 1, 0, 0, 0)$ (with 3 trailing zeros to flush the r
 \item Input $0 \to$ state $01$, output $10$.
 \item Input $1 \to$ state $10$, output $00$.
 \item Input $1 \to$ state $11$, output $01$.
-\item Input $0 \to$ state $01$, output $10$.
+\item Input $0 \to$ state $01$, output $01$.
 \item Input $0 \to$ state $00$, output $11$.
 \item Input $0 \to$ state $00$, output $00$.
 \end{itemize}
 
-Encoded sequence: $11\ 10\ 00\ 01\ 10\ 11\ 00$.
+Encoded sequence: $11\ 10\ 00\ 01\ 01\ 11\ 00$.
 
 Now suppose the received sequence (with noise) is: $10\ 11\ 01\ 01\ 11\ 11\ 00$.
 
@@ -381,13 +379,13 @@ The Viterbi algorithm proceeds as follows:
 
 For the first received pair $10$:
 \begin{itemize}
-\item State $00$ reached from $00$ (output $00$) with distance $d(10,00)=1$, or from $01$ (output $10$) with distance $d(10,10)=0$.
-\item State $10$ reached from $00$ (output $11$) with distance $d(10,11)=1$, or from $01$ (output $01$) with distance $d(10,01)=1$.
+\item State $00$ is reached from $00$ (output $00$) with distance $d(10,00)=1$, or from $01$ (output $11$) with distance $d(10,11)=2$.
+\item State $10$ is reached from $00$ (output $11$) with distance $d(10,11)=1$, or from $01$ (output $00$) with distance $d(10,00)=1$.
 \end{itemize}
 
-Continuing through all received symbols, the algorithm maintains $4$ survivor paths. At the end, the path with minimum metric is traced back to recover the most likely transmitted sequence. The Viterbi algorithm is guaranteed to find the maximum-likelihood sequence — it is optimal but with complexity linear in $n$ and exponential only in constraint length $\nu$.
+Continuing through all received symbols, the algorithm maintains $4$ survivor paths. At the end, the path with minimum metric is traced back to recover the most likely transmitted sequence. The Viterbi algorithm is guaranteed to find the maximum-likelihood sequence for the stated channel metric; its complexity is linear in $n$ and exponential in the memory order $m$.
 
-In practice, constraint lengths of $\nu = 7$ to $9$ are common, giving $2^7=128$ to $2^9=512$ states — easily manageable. For $\nu = 7$ on the AWGN channel, a rate $1/2$ convolutional code achieves about $5$ dB of coding gain at $10^{-5}$ BER.
+In practice, memory orders around $m=6$ to $8$ (or total constraint lengths $K=7$ to $9$, depending on convention) are common. They give $2^m=64$ to $256$ states; authors who call the memory order the constraint length instead report $2^7$ to $2^9$ states. Coding gain depends on the particular generators, decoder, channel, and target BER, so no single dB value is universal.
 \end{example}
 
 \subsection{Turbo Codes}
@@ -424,16 +422,15 @@ where $L_c \cdot r_i$ is the channel observation, $L_a(u_i)$ is the \emph{a prio
 \begin{enumerate}
 \item Decoder 1 receives channel LLRs and parity $p^{(1)}$. Using $L_a(u_i) = 0$ initially, it computes $L_e^{(1)}(u_i) = L(u_i) - L_c \cdot r_i$ and passes this to decoder 2.
 \item Decoder 2 interleaves $L_e^{(1)}$ to use as $L_a^{(2)}$, receives channel LLRs and parity $p^{(2)}$, computes $L_e^{(2)}$, de-interleaves it, and passes back to decoder 1.
-\item Repeat for $6$--$12$ iterations. The extrinsic information converges: correct bits approach $+\infty$ (certain 1) and incorrect bits approach $-\infty$ (certain 0).
+\item Repeat for a chosen number of iterations (often $6$--$12$ in illustrative implementations). The LLRs may become more confident, but convergence and error performance depend on the component codes, interleaver, channel, and stopping rule; they need not approach infinite values.
 \end{enumerate}
 
-After sufficient iterations, make hard decisions: $\hat{u}_i = 1$ if $L(u_i) > 0$, else $0$. Turbo codes achieve BER $< 10^{-5}$ at $E_b/N_0$ within 1 dB of the Shannon limit for large block sizes.
+After sufficient iterations, make hard decisions: $\hat{u}_i = 1$ if $L(u_i) > 0$, else $0$. For suitable large-blocklength designs and decoding schedules, turbo codes have demonstrated BERs around $10^{-5}$ within roughly 1 dB of the relevant Shannon limit; the exact gap depends on the channel, blocklength, rate, and decoder.
 
 \textbf{Example with short block:} For a block of 4 bits with received LLRs $(0.5, -0.3, 1.2, -0.8)$:
 \begin{itemize}
-\item Iteration 1: Decoder 1 produces extrinisic values $(0.2, 0.1, -0.3, 0.4)$.
-\item Decoder 2 uses these as priors, adds channel info, produces new extrinisic $(-0.1, 0.3, 0.5, -0.2)$.
-\item Iteration 2: LLRs converge to $(0.6, 0.2, 1.4, -0.6)$ $\to$ decisions $(1, 1, 1, 0)$.
+\item A numerical iteration cannot be determined from these channel LLRs alone: it also requires the component trellises, termination convention, interleaver, and parity observations.
+\item Once those details are specified, each SISO decoder computes extrinsic LLRs by the forward--backward algorithm; the final hard decisions are made from the resulting a-posteriori LLRs.
 \end{itemize}
 
 The critical insight: extrinsic information is the \emph{new} information about each bit that comes from the code structure, not from the channel or from the other decoder's previous output. By exchanging only extrinsic information, the loop avoids positive feedback (the turbo decoder would ``burn out'' if it recycled its own output).
@@ -442,7 +439,7 @@ The critical insight: extrinsic information is the \emph{new} information about 
 \subsection{LDPC Codes}
 \label{sec:ec:ldpc}
 
-Sparse parity-check matrix $H$ (few 1s per row/col). Tanner graph: variable nodes (bits) + check nodes (parities). Belief propagation (sum-product algorithm) on graph. Iterative, local, parallelizable. Capacity-achieving for large blocklengths.
+Sparse parity-check matrix $H$ (few 1s per row/col). Tanner graph: variable nodes (bits) + check nodes (parities). Belief propagation (sum-product algorithm) on graph. Iterative, local, parallelizable. Carefully designed ensembles can approach capacity asymptotically under specified channels and decoding assumptions.
 
 \begin{example}[LDPC Code: Small Example and Belief Propagation]
 Consider a $(6, 3)$ LDPC code with parity-check matrix:
@@ -456,7 +453,7 @@ H = \begin{pmatrix}
 
 The Tanner graph has 6 variable nodes $v_1, \dots, v_6$ (one per column) and 3 check nodes $c_1, c_2, c_3$ (one per row). An edge connects $v_j$ to $c_i$ if $H_{ij} = 1$.
 
-Now consider transmission over the binary erasure channel (BEC) with erasure probability $\epsilon = 0.3$. The transmitted codeword is $c = (1, 0, 1, 1, 0, 1)$ and the received word is $r = (1, ?, 1, ?, 0, 1)$, where ``?'' denotes an erasure at positions 2 and 4.
+Now consider transmission over the binary erasure channel (BEC) with erasure probability $\epsilon = 0.3$. The transmitted codeword is $c = (1, 1, 1, 0, 0, 0)$ and the received word is $r = (1, ?, 1, ?, 0, 0)$, where ``?'' denotes an erasure at positions 2 and 4. Indeed, $Hc^T=0$.
 
 \textbf{Belief propagation on the BEC:}
 Each check node $c_i$ performs a parity check on its adjacent variable nodes. If all but one adjacent variable are known, the unknown value is determined by parity.
@@ -465,7 +462,7 @@ Each check node $c_i$ performs a parity check on its adjacent variable nodes. If
 \begin{itemize}
 \item $c_1$ connected to $v_1, v_2, v_4$. Known: $v_1 = 1, v_4 = ?$. Cannot resolve — two unknowns.
 \item $c_2$ connected to $v_2, v_3, v_5$. Known: $v_3 = 1, v_5 = 0$. The check equation: $v_2 + v_3 + v_5 = 0$ (mod 2). So $v_2 + 1 + 0 = 0 \implies v_2 = 1$. Resolved!
-\item $c_3$ connected to $v_1, v_3, v_6$. Known: $v_1 = 1, v_3 = 1, v_6 = 1$. Check equation: $1 + 1 + 1 = 1 \neq 0$. But $c$ is a codeword so $v_6 = 1$ is the correct value from transmission.
+\item $c_3$ connected to $v_1, v_3, v_6$. Known: $v_1 = 1, v_3 = 1, v_6 = 0$. Check: $1 + 1 + 0 = 0$, as required.
 \end{itemize}
 
 \textbf{Iteration 2:}
@@ -487,11 +484,11 @@ L_{c \to v} = 2 \tanh^{-1}\left( \prod_{v' \in N(c) \setminus \{v\}} \tanh\left(
 \item After convergence, hard decisions from total LLRs.
 \end{enumerate}
 
-For large blocklengths ($n \approx 10^5$), LDPC codes with optimized degree distributions operate within 0.1 dB of the Shannon limit.
+For large blocklengths, carefully optimized LDPC codes can operate close to the Shannon limit; the gap depends on the channel, blocklength, ensemble, decoder, and target error rate.
 \end{example}
 
 \subsubsection*{Density Evolution (Richardson-Urbanke 2001)}
-Tracks the distribution of messages in BP decoding as blocklength $\to \infty$. For a given LDPC ensemble (degree distributions $\lambda(x), \rho(x)$), computes the threshold $p^*$ such that decoding succeeds iff channel error prob $< p^*$. Enables code design by optimization.
+Tracks the distribution of messages in BP decoding as blocklength $\to \infty$. For a given LDPC ensemble (degree distributions $\lambda(x), \rho(x)$), density evolution computes an asymptotic belief-propagation threshold $p^*$: below the threshold, the ensemble's message-error probability tends to zero under the stated channel and independence assumptions. This is not a universal finite-blocklength guarantee. It enables code design by optimization.
 
 Density evolution analyzes the convergence of belief propagation in the asymptotic regime where the blocklength $N \to \infty$ and the Tanner graph is locally tree-like (no cycles up to an arbitrarily large neighborhood). For a $(d_l, d_r)$-regular LDPC ensemble, density evolution tracks the probability density of messages passed between variable and check nodes.
 
@@ -502,7 +499,7 @@ Q^{(l)} = \mathcal{C}^{-1}\left( \left[ \mathcal{C}(P^{(l-1)}) \right]^{\otimes 
 \[
 P^{(l)} = P_0 \otimes \left( Q^{(l)} \right)^{\otimes (d_l - 1)}
 \]
-where $\mathcal{C}$ denotes the cosh-Fourier transform, $\otimes$ is convolution, and $P_0$ is the channel message density. The decoding threshold $p^*$ is the supremum of channel parameters for which $P^{(l)} \to \delta_0$ (the zero-error density) as $l \to \infty$.
+where $\mathcal{C}$ denotes the cosh-Fourier transform, $\otimes$ is convolution, and $P_0$ is the channel message density. The decoding threshold $p^*$ is the supremum of channel parameters for which the message-error probability tends to zero as $l \to \infty$ under the ensemble and channel model; for LLR densities this means concentration at the correct infinite-reliability limit, not literally a universal density $\delta_0$.
 
 For the BEC, density evolution simplifies dramatically. The fraction of erasure messages at iteration $l$ follows:
 \[
@@ -525,7 +522,7 @@ For a turbo decoder with two component decoders, the EXIT chart shows the conver
 
 The decoding trajectory is a staircase between the two EXIT curves. If the curves intersect before reaching $(1,1)$, decoding gets stuck at a fixed point. If they remain separated up to $(1,1)$, decoding converges to vanishing error probability.
 
-The key design rule: the area under the EXIT curve equals the code rate, and for capacity-achieving codes, the EXIT curves should be matched (decoder 1's curve is the mirror image of decoder 2's). EXIT charts thus provide a visual, intuitive tool for code design that complements the analytical rigor of density evolution.
+Under the standard symmetric-channel and normalization assumptions, the EXIT area theorem relates the area under an EXIT curve to the code rate. For capacity-approaching designs, the component curves are engineered to leave a narrow open tunnel; they need not literally be mirror images in every decoder or channel model. EXIT charts thus provide a visual design tool that complements density evolution.
 
 \subsection{Polar Codes}
 \label{sec:ec:polar}
@@ -587,7 +584,7 @@ To achieve rate $R = 0.5$ on a BEC with $\epsilon = 0.5$, we:
 \item Set frozen bits (known to both encoder and decoder, typically all-zeros) on the remaining $N/2$ channels.
 \end{itemize}
 
-For this example with $N = 8$ and rate $R = 0.5$, the information set is $\mathcal{A} = \{4, 5, 6, 7, 8\}$ (5 channels wait — actually we need exactly 4 for rate 1/2). The 4 best channels are indices 7, 8, 6, 4 with erasure probabilities $(0.121, 0.004, 0.191, 0.316)$. The remaining 4 channels are frozen.
+For this example with $N = 8$ and rate $R = 0.5$, the information set is $\mathcal{A} = \{4, 6, 7, 8\}$. These are the four best channels, with erasure probabilities $(0.316, 0.191, 0.121, 0.004)$; the remaining four channels are frozen.
 \end{example}
 
 \subsubsection*{Successive Cancellation Decoding}
@@ -630,14 +627,14 @@ Then $I(W^-) + I(W^+) = 2I(W)$ and $I(W^-) \le I(W) \le I(W^+)$. Recursion $\to$
 
 The polarization phenomenon is proved by showing that the process of recursive channel combining and splitting is a martingale that converges almost surely to $0$ or $1$. The fraction of channels that become perfect equals the symmetric capacity $I(W)$. This is the Bhattacharyya process: a binary random tree where each leaf's Bhattacharyya parameter evolves according to the recursion above.
 
-\textbf{Bhattacharyya parameter recursion:} For any B-DMC $W$ with Bhattacharyya parameter $Z(W) = \sum_y \sqrt{W(y|0)W(y|1)}$, the recursion gives:
+\textbf{Bhattacharyya parameter recursion:} For any B-DMC $W$ with Bhattacharyya parameter $Z(W) = \sum_y \sqrt{W(y|0)W(y|1)}$, the standard bounds are:
 \[
-\beta^{-} = 2\beta - \beta^2,\quad \beta^{+} = \beta^2
+\beta^{-} \le 2\beta - \beta^2,\quad \beta^{+} = \beta^2
 \]
-where $\beta = Z(W)$, $\beta^{-} = Z(W^-)$, and $\beta^{+} = Z(W^+)$. Since $Z(W) \approx 0$ for good channels and $Z(W) \approx 1$ for bad channels, the recursion provides an efficient way to evaluate channel quality without computing capacities explicitly.
+where $\beta = Z(W)$, $\beta^{-} = Z(W^-)$, and $\beta^{+} = Z(W^+)$. For the BEC, the minus bound is an equality, which is why the exact erasure recursion used in the worked example has the displayed form. Since $Z(W) \approx 0$ for good channels and $Z(W) \approx 1$ for bad channels, these relations provide an efficient way to track channel quality without computing capacities explicitly.
 
 \subsubsection*{List Decoding for Polar Codes}
-Successive cancellation (SC) decoding makes hard decisions. SC-List (SCL) keeps $L$ best paths, uses CRC to select final codeword. Performance within $<0.5$ dB of capacity at finite lengths. Used in 5G control channel.
+Successive cancellation (SC) decoding makes hard decisions. SC-List (SCL) keeps $L$ best paths and can use a CRC to select the final codeword. Reported finite-length performance can approach capacity closely, but the gap depends on blocklength, list size, CRC, channel, and rate. Polar codes are used in the 5G control channel.
 
 \subsubsection*{Polar Codes for Non-Binary Channels}
 Polarization extends to $q$-ary channels and channels with memory (via kernel matrices larger than $F$). Recent work: $2 \times 2$ kernels for BSC, $16 \times 16$ kernels for faster polarization.
@@ -651,9 +648,9 @@ Polarization extends to $q$-ary channels and channels with memory (via kernel ma
 \begin{enumerate}
 \item \textbf{Deep Space Communication:} Voyager (1977) used concatenated RS + convolutional. Later missions (Mars rovers, New Horizons) use Turbo/LDPC. Without coding, signals from billions of km would be unrecoverable.
 
-\item \textbf{Consumer Storage:} CDs (CIRC: RS + interleaving), DVDs, Blu-ray, hard drives (LDPC), SSDs (LDPC/BCH), QR codes (RS). A CD with 1mm scratch plays perfectly.
+\item \textbf{Consumer Storage:} CDs (CIRC: RS + interleaving), DVDs, Blu-ray, hard drives (LDPC), SSDs (LDPC/BCH), and QR codes (RS). Their redundancy can tolerate many localized defects, but whether a scratched disc plays correctly depends on the defect pattern, error rate, and decoder margin; no fixed scratch width guarantees perfect playback.
 
-\item \textbf{Wireless:} WiFi (LDPC since 802.11n), 4G/5G (Turbo/LDPC/Polar), Bluetooth (FEC). Spectral efficiency gains of 3--6$\times$ over uncoded.
+\item \textbf{Wireless:} WiFi (LDPC since 802.11n), 4G/5G (Turbo/LDPC/Polar), and Bluetooth (FEC) use coding to trade redundancy, reliability, latency, and throughput. Reported gains depend strongly on the modulation, channel, blocklength, and target error rate; there is no universal fixed multiplier over uncoded transmission.
 
 \item \textbf{Internet:} TCP retransmits (ARQ) $\neq$ FEC. But QUIC, HTTP/3, satellite internet (Starlink) use FEC for latency reduction.
 
@@ -661,13 +658,13 @@ Polarization extends to $q$-ary channels and channels with memory (via kernel ma
 
 \item \textbf{DNA Storage:} Synthesis/sequencing errors $\to$ need codes for substitution/indel channels. New frontier for coding theory.
 
-\item \textbf{Quantum Error Correction:} Shor code (1995), Surface codes — coding theory for qubits. The threshold theorem: if physical error rate $< 1\%$, arbitrarily long quantum computation is possible.
+\item \textbf{Quantum Error Correction:} Shor code (1995), surface codes, and related constructions extend coding theory to qubits. The threshold theorem says that, under a specified fault model and a suitable fault-tolerant architecture, error rates below a positive threshold can support arbitrarily long computations; the numerical threshold is implementation- and noise-model-dependent.
 
 \item \textbf{Economic Impact:} The coding gain from advanced error correction translates directly into cost savings. A 3 dB coding gain means you can halve the transmitter power, double the range, or double the data rate for the same power. In satellite communications, this is worth millions of dollars per dB. In cellular networks, turbo and LDPC codes enabled the transition from voice-only 2G to broadband 4G/5G by squeezing more bits per Hz from the limited spectrum.
 
-\item \textbf{Space Exploration Beyond Voyager:} The Cassini mission to Saturn, the Mars Exploration Rovers, and the New Horizons flyby of Pluto all used increasingly sophisticated codes. The Mars rovers achieved data rates of 2--6 Mbps from Mars using LDPC codes — a dramatic improvement over the few kbps of earlier missions. Without coding, the stunning images from Titan, Mars, and Pluto would never have reached Earth.
+\item \textbf{Space Exploration Beyond Voyager:} Cassini, the Mars Exploration Rovers, and New Horizons all used increasingly sophisticated coding and communication systems. Their achievable data rates varied greatly with distance, antenna, power, and relay geometry; coding improved reliability and spectral efficiency but did not by itself determine the mission's data rate. Without coding, many deep-space images and measurements would have required substantially more retransmission or transmission power.
 
-\item \textbf{Optical Fiber Communication:} Modern fiber optic systems use powerful LDPC codes with 15--25\% overhead to achieve data rates of 400 Gbps and beyond per wavelength. The coding gain of 8--10 dB enables transoceanic cables that span 10,000+ km without regeneration.
+\item \textbf{Optical Fiber Communication:} Modern fiber systems use powerful soft-decision FEC, with code rates, overheads, gains, and per-wavelength data rates chosen for the particular optical standard and link budget. Such coding substantially extends unrepeatered reach and improves operating margin, but the numerical values are implementation-specific.
 \end{enumerate}
 
 %======================================================================
@@ -683,7 +680,7 @@ Polarization extends to $q$-ary channels and channels with memory (via kernel ma
 
 \item \textbf{The Graph Perspective:} LDPC/Turbo revealed that codes are \emph{graphical models}. Decoding = inference on a graph. This unified coding theory with statistical physics (spin glasses), belief propagation, and machine learning (Boltzmann machines, variational inference).
 
-\item \textbf{Deterministic vs. Random:} Shannon used random codes (existence). Practical codes are deterministic/structured. Polar codes bridged the gap: deterministic construction, provable capacity-achieving. The tension between \emph{randomness as proof technique} and \emph{structure as engineering requirement} drives the field.
+\item \textbf{Deterministic vs. Random:} Shannon used random codes as an existence proof. Practical codes are deterministic and structured. Polar codes narrowed the gap with explicit constructions and asymptotic capacity theorems for important channel classes; finite-blocklength performance still involves design tradeoffs. The tension between \emph{randomness as proof technique} and \emph{structure as engineering requirement} drives the field.
 
 \item \textbf{The Bit Is Physical (Landauer) $\to$ The Bit Is Redundant (Shannon):} Landauer (1961): erasing a bit costs $kT \ln 2$ energy. Shannon: transmitting a bit reliably costs \emph{extra bits}. The physical cost of reliability is redundancy.
 
@@ -707,13 +704,13 @@ Polarization extends to $q$-ary channels and channels with memory (via kernel ma
 \item \textbf{DNA Storage:} Codes for insertion/deletion/substitution channels (Levenshtein, Helberg, etc.).
 \item \textbf{6G and Beyond:} Polar codes for URLLC, LDPC for eMBB, joint source-channel coding, semantic communication.
 \item \textbf{Optical Networks:} 400G/800G Ethernet uses soft-decision FEC with LDPC codes. The ITU-T G.709 standard specifies concatenated FEC frameworks for optical transport networks.
-\item \textbf{Automotive:} CAN-FD, automotive Ethernet, and V2X communication all employ error correction for safety-critical applications. The ISO 26262 functional safety standard mandates coding for automotive electronics.
+\item \textbf{Automotive:} CAN-FD, automotive Ethernet, and V2X communication employ error detection and, in some layers, error correction for safety-critical applications. ISO 26262 specifies functional-safety processes and requirements; it does not itself mandate one particular coding scheme for all automotive electronics.
 \item \textbf{Space-Solaris and Deep Space Network:} NASA's Deep Space Network now uses rate-1/2 and rate-2/3 LDPC codes standardized by CCSDS. These codes enable communication with spacecraft at Jupiter, Saturn, and beyond.
 \end{itemize}
 
 \begin{itemize}
 \item Chapter 5 (Information): Channel capacity is the \emph{limit}; codes are the \emph{construction}.
-\item Chapter 7 (Kolmogorov): Error correction $\leftrightarrow$ compressibility. A correctable error pattern has low Kolmogorov complexity.
+\item Chapter 7 (Kolmogorov): Error correction and description length are distinct notions. A code can correct every error pattern up to a specified weight even when those patterns have high Kolmogorov complexity; coding-theoretic distance, not algorithmic compressibility, supplies the guarantee.
 \item Chapter 10 (Cryptography): Error correction $\neq$ encryption, but both use finite fields. RS codes in secret sharing (Shamir).
 \item Chapter 13 (Consensus): Error correction in Byzantine agreement (coded redundancy for fault tolerance).
 \end{itemize}
@@ -724,7 +721,7 @@ Polarization extends to $q$-ary channels and channels with memory (via kernel ma
 \section{Summary}
 \label{sec:ec:summary}
 
-This chapter surveyed the theory and practice of error-correcting codes, tracing the development from Hamming codes (1950) to modern capacity-approaching constructions. The chapter began with algebraic codes: Hamming codes were presented as the first systematic construction of single-error-correcting codes, with the $[7,4,3]$ code achieving perfect sphere packing. Reed--Solomon codes over $\mathbb{F}_q$ were introduced as maximum distance separable (MDS) codes with minimum distance $d = n-k+1$, optimal for correcting burst errors. BCH codes and their algebraic decoding via the Berlekamp--Massey algorithm were discussed. Forney's concatenated codes (1966) demonstrated that algebraic codes could approach the Shannon limit when combined with interleaving. Convolutional codes and the Viterbi algorithm (1967) provided a trellis-based maximum-likelihood decoding framework. The chapter then examined turbo codes (Berrou, Glavieux, Thitimajshima 1993), which achieved within 0.5 dB of capacity using parallel concatenated convolutional codes and iterative belief propagation decoding. Low-density parity-check (LDPC) codes (Gallager 1963) were revisited through the lens of density evolution (Richardson, Urbanke, Shokrollahi 1999--2001), which characterized their decoding thresholds on the binary erasure channel and binary symmetric channel. Polar codes (Arıkan 2009) were presented as the first provably capacity-achieving code with polynomial-time encoding and decoding, based on the phenomenon of channel polarization. The chapter concluded with a discussion of finite-length performance, the gap between Shannon's random-coding bound and explicit constructions, and the theoretical lower bounds on blocklength for a given error probability (Polyanskiy, Poor, Verdú 2010).
+This chapter surveyed the theory and practice of error-correcting codes, tracing the development from Hamming codes (1950) to modern capacity-approaching constructions. The chapter began with algebraic codes: Hamming codes were presented as an early, widely used family of single-error-correcting codes, with the $[7,4,3]$ code achieving perfect sphere packing. Reed--Solomon codes over $\mathbb{F}_q$ were introduced as maximum distance separable (MDS) codes with minimum distance $d = n-k+1$, optimal for correcting a specified number of symbol errors; their symbol-level structure also makes them useful against bursts after suitable interleaving. BCH codes and their algebraic decoding via the Berlekamp--Massey algorithm were discussed. Forney's concatenated codes (1966) demonstrated strong error decay under stated construction and channel assumptions. Convolutional codes and the Viterbi algorithm (1967) provided a trellis-based maximum-likelihood decoding framework. The chapter then examined turbo codes (Berrou, Glavieux, Thitimajshima 1993), which achieved impressive near-capacity performance in reported experiments, with exact gaps depending on channel, blocklength, and decoder. Low-density parity-check (LDPC) codes (Gallager 1963) were revisited through the lens of density evolution (Richardson, Urbanke, Shokrollahi 1999--2001), which characterized their decoding thresholds on the binary erasure channel and binary symmetric channel. Polar codes (Arıkan 2009) were presented as an explicit family with asymptotic capacity theorems for important symmetric channels and polynomial-time encoding and decoding, based on channel polarization. The chapter concluded with a discussion of finite-length performance, the gap between Shannon's random-coding bound and explicit constructions, and the theoretical lower bounds on blocklength for a given error probability (Polyanskiy, Poor, Verdú 2010).
 
 \section*{Key Takeaways}
 \begin{itemize}
@@ -748,7 +745,7 @@ Construct the generator and parity-check matrices for the $[7,4,3]$ Hamming code
 \end{exercise}
 
 \begin{exercise}[Basic]
-Show that a Reed-Solomon $[n,k]$ code over $\mathbb{F}_q$ has minimum distance $n-k+1$ (MDS). Why does this make RS codes ideal for burst errors?
+Show that a Reed-Solomon $[n,k]$ code over $\mathbb{F}_q$ has minimum distance $n-k+1$ (MDS). Explain why RS codes can handle burst errors effectively when symbols group several bits and/or interleaving spreads a burst across codewords; distinguish this engineering use from the symbol-error distance theorem itself.
 \end{exercise}
 
 \begin{exercise}[Basic]
@@ -772,7 +769,7 @@ Consider a turbo decoder with two identical RSC component codes. For a block of 
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-For the $(6,3)$ LDPC code with parity-check matrix $H = [1\ 1\ 0\ 1\ 0\ 0;\ 0\ 1\ 1\ 0\ 1\ 0;\ 1\ 0\ 1\ 0\ 0\ 1]$, draw the Tanner graph. If the received word on the BEC is $r = (1, ?, 0, ?, 1, 0)$ where ``?'' denotes an erasure, run belief propagation to recover the erased bits.
+For the $(6,3)$ LDPC code with parity-check matrix $H = [1\ 1\ 0\ 1\ 0\ 0;\ 0\ 1\ 1\ 0\ 1\ 0;\ 1\ 0\ 1\ 0\ 0\ 1]$, draw the Tanner graph. If the received word on the BEC is $r = (1, ?, 1, ?, 0, 0)$ where ``?'' denotes an erasure, run belief propagation to recover the erased bits. Check each parity equation after decoding.
 \end{exercise}
 
 \begin{exercise}[Intermediate]

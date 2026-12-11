@@ -20,7 +20,7 @@ More precisely: does allowing a machine to use random bits genuinely expand the 
 
 The answer turns out to be subtle. On the one hand, there are problems --- primality testing, polynomial identity testing, matrix-verification, approximate counting --- for which randomized algorithms are simpler, faster, or (historically) the only polynomial-time algorithms known. On the other hand, a growing body of \emph{derandomization} results suggests that the power of randomness may be an illusion: under plausible circuit-complexity assumptions, every randomized polynomial-time algorithm can be simulated deterministically in polynomial time. The question ``Is $\Pclass = \BPP$?'' --- whether randomness is a mirage --- is one of the central open problems of complexity theory, and it is deeply entangled with the hardest lower-bound problems in the field.
 
-Randomness appears here in a second, more philosophical register. The book's recurring pattern of \emph{introducing randomness} (Chapter~15, Pattern~3) is not an accident: it is a single cognitive move repeated across disciplines. Randomized algorithms, probabilistic proofs, randomized consensus, and the probabilistic method in combinatorics all use the same trick --- replace an adversarial worst case with a favorable average case --- and this chapter makes that move mathematically precise.
+Randomness appears here in a second, more philosophical register. The book's recurring pattern of \emph{introducing randomness} (Chapter~16, Pattern~3) is not an accident: it is a single cognitive move repeated across disciplines. Randomized algorithms, probabilistic proofs, randomized consensus, and the probabilistic method in combinatorics all use the same trick --- replace an adversarial worst case with a favorable average case --- and this chapter makes that move mathematically precise.
 
 %======================================================================
 % SECTION 2: WHY IT SEEMED IMPOSSIBLE
@@ -39,7 +39,7 @@ The idea that a \emph{correct} algorithm could depend on coin flips faced deep c
 
 \item \textbf{The Church--Turing Barrier:} The extended Church--Turing thesis (Chapter~8) asserts that every ``reasonable'' model of computation can be simulated by a deterministic Turing machine with polynomial overhead. If this is true, randomization cannot change the class of feasible problems at all --- it can only save constants. Many researchers believed the thesis applied directly to randomized machines, and therefore that randomization was a purely practical, non-foundational concern.
 
-\item \textbf{The Intuition That Randomness Is Free Information:} Information theory (Chapter~5) teaches that random bits carry information. A naive view holds that a randomized algorithm is simply one that receives extra (random) input, and that with enough extra input anything becomes easy --- confusing the \emph{existence} of helpful inputs with the \emph{unpredictability} of them. The whole point of a randomized algorithm, of course, is that the algorithm works \emph{no matter which} random string is drawn, so the relevant quantities are probabilities over all strings.
+\item \textbf{The Intuition That Randomness Is Free Information:} Information theory (Chapter~5) teaches that random bits carry information. A naive view holds that a randomized algorithm is simply one that receives extra (random) input, and that with enough extra input anything becomes easy --- confusing the \emph{existence} of helpful inputs with the \emph{unpredictability} of them. The formal guarantee is instead that, for every fixed input, a uniformly random string gives the correct answer with the promised probability; it need not work for every individual random string.
 \end{enumerate}
 
 Each of these barriers was dissolved in turn: the deterministic ideal by the realization that the \emph{complexity} of correct computation --- not its logical purity --- is what matters; the adversarial objection by the formal separation of ``input'' from ``randomness'' and by amplification theorems showing the adversary loses against iterated coin flips; the reliability objection by a genuine theory of pseudo-randomness (Section~5.7) showing that deterministic sequences can be provably indistinguishable from uniform ones; and the Church--Turing barrier by the discovery that, while a randomized machine \emph{can} be simulated deterministically, the simulation may blow up time super-polynomially --- the feasibility question is precisely whether that blowup can be avoided.
@@ -58,7 +58,7 @@ The key developments unfolded in three waves:
 
 \paragraph{Second wave: complexity theory (1978--1983).} Leonard Adleman (1978) proved $\BPP \subseteq \Ppoly$: every problem solvable by randomized polynomial-time algorithms has polynomial-size circuits --- randomness can be \emph{removed} at the cost of switching from uniform to non-uniform computation \cite{Adleman1978}. Michael Sipser (1983) and Clemens Lautemann (1983) independently proved the much sharper result $\BPP \subseteq \Sigma_2^P \cap \Pi_2^P$: randomized polynomial time sits inside the second level of the polynomial hierarchy, not far above $\NP$ \cite{Sipser1983,Lautemann1983}. These results established that randomization cannot be wildly more powerful than nondeterminism, and raised the question of whether it is powerful at all.
 
-\paragraph{Third wave: pseudo-randomness and derandomization (1982--present).} Andrew Yao (1982) introduced \emph{computational indistinguishability}: a pseudo-random sequence is one that no efficient algorithm can distinguish from a truly random sequence \cite{Yao1982}. Manuel Blum and Silvio Micali (1984) built the first pseudo-random generator from a one-way function \cite{BlumMicali1984}; Johan H{\aa}stad, Russell Impagliazzo, Leonid Levin, and Michael Luby (1999) proved the celebrated theorem that one-way functions imply pseudo-random generators in full generality \cite{HastadImpagliazzoLevinLuby1999}. Noam Nisan and Avi Wigderson (1994) showed how to derandomize $\BPP$ under much weaker assumptions \cite{NisanWigderson1994}, and Impagliazzo and Wigderson (1997) proved the dramatic conditional result: if $\EXP$ requires exponential-size circuits, then $\Pclass = \BPP$ --- randomness is fully erasable \cite{ImpagliazzoWigderson1997}.
+\paragraph{Third wave: pseudo-randomness and derandomization (1982--present).} Andrew Yao (1982) introduced \emph{computational indistinguishability}: a pseudo-random sequence is one that no efficient algorithm can distinguish from a truly random sequence \cite{Yao1982}. Manuel Blum and Silvio Micali (1984) built the first pseudo-random generator from a one-way function \cite{BlumMicali1984}; Johan H{\aa}stad, Russell Impagliazzo, Leonid Levin, and Michael Luby (1999) proved the celebrated theorem that one-way functions imply pseudo-random generators in full generality \cite{HastadImpagliazzoLevinLuby1999}. Noam Nisan and Avi Wigderson (1994) showed how to derandomize $\BPP$ under much weaker assumptions \cite{NisanWigderson1994}, and Impagliazzo and Wigderson (1997) proved the dramatic conditional result: if $\mathsf{E}$ requires exponential-size circuits, then $\Pclass = \BPP$ --- randomness is fully erasable \cite{ImpagliazzoWigderson1997}.
 
 The intellectual trajectory is striking: a resource initially dismissed as a practical heuristic was first given a rigorous theory (classes, amplification, structure theorems), then shown to be simulable within $\PH$, and finally \emph{almost} shown to be useless --- modulo the hardest open problems in complexity theory. Whether randomness truly helps remains, fifty years on, a live question.
 
@@ -74,7 +74,7 @@ The decisive reframing has two halves, and together they define randomized compu
 
 \textbf{The second half: the random string is a resource, not a bug.} A randomized algorithm is a deterministic function of two inputs: the actual input $x$ and a random string $r$. Its behavior is determined by the pair $(x, r)$. This reformulation --- due to Rabin and formalized in the definitions of $\RP$ and $\BPP$ --- dissolves the hidden-adversary objection: the algorithm must succeed for \emph{every} $x$ with probability $\ge 2/3$ over \emph{uniformly random} $r$, and the adversary choosing $x$ cannot see $r$ before it is drawn. The coin flip is a provable resource: the algorithm's guarantee is a statement about the uniform distribution over $r$, and nothing about the adversary's knowledge can change that distribution.
 
-\textbf{Why this was revolutionary:} Both halves were resisted for a century, and both turned out to be conservative in a surprising sense. The probabilistic contract does not give away correctness --- for primality, Rabin's test yields error $< 2^{-80}$ after 40 iterations, and a composite number that defeats it is a certificate that would rewrite the theory of computation. And the random string is not a crutch --- the structure theorems (Sections~5.4--5.5) show that the power it buys is tightly bounded. The leap was to see that \emph{probability is a normal engineering resource, like time and memory}, and that choosing it deliberately --- rather than stumbling into it --- is a transferable technique.
+\textbf{Why this was revolutionary:} Both halves were resisted for a century, and both turned out to be conservative in a surprising sense. The probabilistic contract does not give away correctness --- Miller--Rabin has error at most $4^{-40}<2^{-80}$ after 40 independent random-base trials under its standard odd-composite analysis. In practice, implementations also account for bounded input ranges, base selection, and adversarial inputs. And the random string is not a crutch --- the structure theorems (Sections~5.4--5.5) show that the power it buys is tightly bounded. The leap was to see that \emph{probability is a normal engineering resource, like time and memory}, and that choosing it deliberately --- rather than stumbling into it --- is a transferable technique.
 
 %======================================================================
 % SECTION 5: THE MATHEMATICS
@@ -99,13 +99,13 @@ A language $L$ belongs to:
 \begin{itemize}
 \item $\RP$ (randomized polynomial time, one-sided error): there is a poly-time $M$ such that if $x \in L$ then $\Pr[M(x)=1] \ge 1/2$, and if $x \notin L$ then $\Pr[M(x)=1] = 0$.
 \item $\coRP$: the complement of an $\RP$ language; equivalently, $x \in L \Rightarrow \Pr[M(x)=1] = 1$ and $x \notin L \Rightarrow \Pr[M(x)=1] \le 1/2$.
-\item $\ZPP$ (zero-error probabilistic polynomial time, Las Vegas): there is a poly-time $M$ that either outputs the correct answer or outputs ``?''; the probability of ``?'' is at most $1/2$.
+\item $\ZPP$ (zero-error probabilistic polynomial time, Las Vegas): there is a zero-error randomized machine that always outputs the correct answer when it halts, halts with probability 1, and has expected running time polynomial in the input length. Equivalently, it can be arranged to output ``?'' with probability at most $1/2$ within a polynomial cutoff and then be restarted.
 \item $\BPP$ (bounded-error probabilistic polynomial time): there is a poly-time $M$ such that $x \in L \Rightarrow \Pr[M(x)=1] \ge 2/3$ and $x \notin L \Rightarrow \Pr[M(x)=1] \le 1/3$.
 \item $\PPclass$ (probabilistic polynomial time): there is a poly-time $M$ such that $x \in L \Rightarrow \Pr[M(x)=1] > 1/2$ and $x \notin L \Rightarrow \Pr[M(x)=1] \le 1/2$.
 \end{itemize}
 \end{definition}
 
-The constants $1/2$ and $2/3$ are arbitrary: any constant threshold strictly between $1/2$ and $1$ for $\BPP$, and any constant error strictly below $1$ for $\RP$, define the same classes. The thresholds in $\PPclass$ are not constant-magnitude --- it can err with probability exponentially close to $1/2$ --- which is why $\PPclass$ is much larger than $\BPP$ (indeed $\NP \subseteq \PPclass$; see Section~5.6).
+The constants $2/3$ and $1/2$ are conventional: any constant completeness--soundness gap for $\BPP$, and any constant positive acceptance probability for $\RP$, define the same classes after amplification. The threshold in $\PPclass$ has no promised gap from $1/2$ --- it can err with probability exponentially close to $1/2$ --- which is why $\PPclass$ is much larger than $\BPP$ (indeed $\NP \subseteq \PPclass$; see Section~5.6).
 
 The ``Las Vegas'' algorithms of $\ZPP$ never err, but take random time; the ``Monte Carlo'' algorithms of $\RP/\BPP$ take bounded time but may err. The classical identities:
 
@@ -117,14 +117,14 @@ $\ZPP = \RP \cap \coRP$.
 If $L \in \RP \cap \coRP$ with algorithms $M_1, M_2$, then $x \in L$ implies $M_1$ accepts with probability $\ge 1/2$ and $M_2$ never rejects; $x \notin L$ implies $M_2$ rejects with probability $\ge 1/2$ and $M_1$ never accepts. Run both: if $M_2$ rejects, answer no; if $M_1$ accepts, answer yes; otherwise (both ``unhelpful'') rerun. Each run answers correctly with probability $\ge 1/2$ and otherwise is silent, so the expected number of runs is $\le 2$. The converse is immediate: a Las Vegas algorithm answers correctly with probability $\ge 1/2$, giving an $\RP$ algorithm (accept iff the algorithm says yes) and a $\coRP$ algorithm (reject iff it says no).
 \end{proof}
 
-The known containments organize the landscape:
+The known containments organize the landscape; one-sided algorithms can be amplified so their success probability meets the strict BPP threshold:
 
 \begin{theorem}[Basic Containments]
 $\Pclass \subseteq \ZPP \subseteq \RP \subseteq \BPP$, and $\ZPP \subseteq \coRP \subseteq \BPP$; also $\RP \subseteq \NP$ and $\coRP \subseteq \coNP$.
 \end{theorem}
 
 \begin{proof}
-$\Pclass \subseteq \ZPP$: a deterministic algorithm is a Las Vegas algorithm that never tosses coins. $\ZPP \subseteq \RP$: if the Las Vegas algorithm returns ``?'' we answer ``no'' --- a false \emph{no} is impossible, and a correct answer is given with probability $\ge 1/2$. $\RP \subseteq \BPP$: an $\RP$ machine is a $\BPP$ machine (acceptance probabilities $1$ or $\ge 1/2$ versus $0$ or $\le 1/2$). $\RP \subseteq \NP$: if $x \in L$, the accepting random string is a short certificate; if $x \notin L$, no certificate exists. The dual (co) versions are symmetric.
+$\Pclass \subseteq \ZPP$: a deterministic algorithm is a Las Vegas algorithm that never tosses coins. $\ZPP \subseteq \RP$: if the Las Vegas algorithm returns ``?'' we answer ``no'' --- a false \emph{no} is impossible, and a correct answer is given with probability $\ge 1/2$. Amplification gives the usual strict BPP threshold. Likewise, an $\RP$ machine can be amplified until yes-instances are accepted with probability at least $2/3$, giving $\RP \subseteq \BPP$. If $x \in L$, an accepting random string is a short certificate, while if $x \notin L$ no such certificate exists, so $\RP \subseteq \NP$. The dual (co) versions are symmetric.
 \end{proof}
 
 The central open question is whether the top containment is strict:
@@ -148,7 +148,7 @@ Run the original algorithm $m$ independent times and answer by majority vote. Fo
 \[
 \Pr[X \le \mu - t] \le \exp\left(-\frac{t^2}{2m}\right),
 \]
-with $t = m/6$ and $\mu \ge 2m/3$ we get $\Pr[\text{wrong}] \le e^{-\Omega(m)}$ (with the explicit bound $e^{-m/48}$). Choosing $m = O(q(n))$ yields error $\le 2^{-q(n)}$. The case $x \notin L$ is symmetric.
+with $t = m/6$ we get $\Pr[\text{wrong}] \le e^{-\Omega(m)}$; using the displayed additive form gives the explicit bound $e^{-m/72}$ (other standard Chernoff/Hoeffding forms give different, also valid constants). Choosing $m = O(q(n))$ yields error $\le 2^{-q(n)}$. The case $x \notin L$ is symmetric.
 \end{proof}
 
 \begin{theorem}[Chernoff Bound]
@@ -164,7 +164,7 @@ Let $X_1, \dots, X_m$ be independent Bernoulli trials with $\Pr[X_i = 1] = p$, a
 The lower tail: for any $\lambda > 0$, Markov's inequality gives $\Pr[e^{-\lambda X} \ge e^{-\lambda (1-\delta)\mu}] \le e^{\lambda(1-\delta)\mu} \E[e^{-\lambda X}]$. Using independence, $\E[e^{-\lambda X}] = (1-p + pe^{-\lambda})^m \le e^{-\mu\lambda + \mu\lambda^2/2}$ (the last step from the inequality $\ln(1-p+pe^{-\lambda}) \le -p\lambda + p\lambda^2/2$ for $0\le \lambda \le 1$). Choosing $\lambda = \delta/2$ and simplifying gives the bound. The upper tail is analogous with $\E[e^{\lambda X}]$.
 \end{proof}
 
-The moral of amplification is deep: a bounded probability of error is a \emph{tunable resource}. Just as Shannon's channel coding theorem (Chapter~5) showed that vanishingly small error is achievable at positive rate, amplification shows that vanishingly small error is achievable at (essentially) the same running time. Once a problem has a randomized algorithm with \emph{any} constant error, it has one with error $2^{-n}$. This is why $\RP$ and $\BPP$ are meaningful classes and why randomization is usable in practice: the probabilistic contract can be upgraded to near-certainty for free.
+The moral of amplification is deep: a success probability bounded away from $1/2$ is a \emph{tunable resource}. Just as Shannon's channel coding theorem (Chapter~5) showed that vanishingly small error is achievable at positive rate, amplification shows that vanishingly small error is achievable at essentially the same running time. Once a randomized algorithm has a constant error bound strictly below $1/2$ (or the appropriate one-sided guarantee), it can be amplified to error $2^{-n}$ at polynomial cost.
 
 %----------------------------------------------------------------------
 \subsection{The Canonical Randomized Algorithms}
@@ -173,18 +173,18 @@ The moral of amplification is deep: a bounded probability of error is a \emph{tu
 The intellectual force of the field comes from concrete algorithms. We present the four canonical examples; each is a template for a whole family.
 
 \begin{example}[Freivalds's Matrix Verification (1979)]
-Given $n \times n$ matrices $A, B, C$, verify $AB = C$ deterministically costs $O(n^{2.37})$ (fast matrix multiplication). Freivalds's check:
+Given $n \times n$ matrices $A, B, C$ over a field, deterministic verification can use matrix multiplication in $O(n^\omega)$ time (or the elementary $O(n^3)$ algorithm), where $\omega$ is the matrix-multiplication exponent. Freivalds's check:
 \begin{enumerate}
 \item Choose a random vector $r \in \{0,1\}^n$.
 \item Compute $A(Br)$ and $Cr$; accept iff $A(Br) = Cr$.
 \end{enumerate}
-If $AB = C$, the algorithm always accepts. If $AB \neq C$, then $D = AB - C$ is a nonzero matrix; a random $r$ satisfies $Dr = 0$ with probability at most $1/2$ (over $\mathbb{F}_2$, the kernel of a nonzero matrix has size $\le 2^{n-1}$). Repeating $k$ times gives error $\le 2^{-k}$ in time $O(k n^2)$ --- asymptotically \emph{faster} than the deterministic check. This is a $\coRP$ algorithm.
+If $AB = C$, the algorithm always accepts. If $AB \neq C$, then $D = AB - C$ is nonzero; for a random vector over $\mathbb{F}_2$, $\Pr[Dr=0]\le 1/2$ because the kernel of a nonzero matrix has size at most $2^{n-1}$. Repeating $k$ times gives error $\le 2^{-k}$ in time $O(k n^2)$ --- asymptotically faster than the deterministic check. Over other fields, choose the random vector from that field and use the corresponding kernel bound.
 \end{example}
 
 \begin{example}[Solovay--Strassen and Miller--Rabin Primality]
 Primality testing asks whether $n$ is prime. Solovay--Strassen (1977) uses Euler's criterion: for odd $n$, if $n$ is prime then $a^{(n-1)/2} \equiv (\frac{a}{n}) \pmod{n}$ for every $a$, where $(\frac{a}{n})$ is the Jacobi symbol. The test picks random $a$ and checks the congruence; if it fails, $n$ is composite. Solovay and Strassen proved that for composite $n$, at most half of all $a$ satisfy the congruence --- so the test errs with probability $\le 1/2$ per trial, and composite numbers fail with overwhelming probability under repetition. This is a $\coRP$ algorithm for \textsc{Primality}.
 
-Rabin's refinement of Miller's test is stronger and simpler: write $n - 1 = 2^s d$ with $d$ odd; declare $n$ ``probably prime'' if for random $a$ the sequence $a^d, a^{2d}, \dots, a^{2^s d} \pmod{n}$ ends in $1$ with $1$ preceded by $1$ or $-1$. Miller (1976) proved the deterministic version correct assuming the generalized Riemann hypothesis; Rabin (1980) proved the randomized version unconditionally correct with error $\le 1/4$ per trial. Forty iterations give error $< 4^{-40}$, the basis of every cryptographic key generation routine (Chapter~10).
+Rabin's refinement of Miller's test is stronger and simpler: write $n-1=2^s d$ with $d$ odd. For a random base $a$, compute $a^d$ and then square it up to $s-1$ times. Accept the round if the first value is $1$ or if one of the subsequent values is $-1$; otherwise declare $n$ composite. Miller (1976) proved the deterministic version correct assuming the generalized Riemann hypothesis; Rabin (1980) proved the randomized version unconditionally correct with error $\le 1/4$ per trial for odd composite inputs, under the standard choice of bases. Forty independent iterations give error $<4^{-40}$ under that analysis. Miller--Rabin is often run with deterministic bases for bounded integer ranges or random bases for larger inputs, but no single policy is used by every cryptographic implementation (Chapter~10).
 \end{example}
 
 \begin{example}[Polynomial Identity Testing (Schwartz--Zippel)]
@@ -232,11 +232,11 @@ $\BPP \subseteq \Sigma_2^P \cap \Pi_2^P$.
 \begin{proof}
 We show $\BPP \subseteq \Sigma_2^P$; the $\Pi_2^P$ inclusion follows by symmetry, since $\BPP$ is closed under complement. Let $L \in \BPP$ via $M$ using $m = \mathrm{poly}(n)$ random bits, amplified so that for $x \in L$ a random $r$ is accepted with probability $\ge 1 - 2^{-n}$ and for $x \notin L$ with probability $\le 2^{-n}$. Let $A_x \subseteq \{0,1\}^m$ be the set of accepting random strings; then $x \in L \Rightarrow |A_x| \ge (1 - 2^{-n})2^m$ and $x \notin L \Rightarrow |A_x| \le 2^{-n} 2^m$.
 
-Fix $x \in L$. Consider the set of ``shifts'' $A_x \oplus z = \{a \oplus z : a \in A_x\}$. A standard averaging argument shows that a small number $k = O(n)$ of shifts covers $\{0,1\}^m$: pick $z_1, \dots, z_k$ independently; the probability that a fixed string $y$ is missed by all $A_x \oplus z_i$ is at most $(2^{-n})^k$, so by the union bound over the $2^m$ strings $y$, with positive probability the shifts cover everything. Hence
+Fix $x \in L$. Consider the set of ``shifts'' $A_x \oplus z = \{a \oplus z : a \in A_x\}$. A standard averaging argument shows that a polynomial number $k=O(m)$ of shifts covers $\{0,1\}^m$: pick $z_1,\dots,z_k$ independently; the probability that a fixed string $y$ is missed by all $A_x \oplus z_i$ is at most $(2^{-n})^k$, so choosing $k$ larger than $m/n$ makes the union bound over the $2^m$ strings positive. Hence
 \[
 x \in L \iff \exists z_1, \dots, z_k \;\forall y:\; y \in \bigcup_i (A_x \oplus z_i),
 \]
-where the inner condition ``$\forall y: y \in \bigcup_i (A_x \oplus z_i)$'' is verified by checking that every shift is an accepting input to $M$ (a $\forall$ over $y$, each check poly-time). For $x \notin L$, $|A_x| \le 2^{-n}2^m$, and any $k$ shifts cover at most $k 2^{-n} 2^m < 2^m$ strings, so no cover exists. The formula is therefore a $\Sigma_2^P$ characterization: $\exists$ (shifts) $\forall$ (strings).
+where the inner condition is the deterministic polynomial-time predicate $\bigvee_{i=1}^{k} M(x,y\oplus z_i)=1$. For $x \notin L$, $|A_x| \le 2^{-n}2^m$, and any $k$ shifts cover at most $k 2^{-n} 2^m < 2^m$ strings, so no cover exists. The formula is therefore a $\Sigma_2^P$ characterization: $\exists$ (shifts) $\forall$ (strings).
 \end{proof}
 
 This theorem does more than bound $\BPP$: it explains why $\Pclass = \NP$ would imply $\Pclass = \BPP$, and why \emph{randomness lies much closer to deterministic computation than nondeterminism does.} If $\BPP$ were equal to $\NP$'s complement behavior at any level, the hierarchy would collapse (this is the basis of the Karp--Lipton-style collapse consequences for $\Pclass$ versus $\BPP$ that appear throughout complexity theory). Combined with Adleman's theorem, it shows $\BPP$ is ``nearly deterministic'': it sits in the second level of $\PH$ and in $\Ppoly$, and it is an open question whether it can be pushed down to $\Pclass$ itself.
@@ -248,11 +248,11 @@ This theorem does more than bound $\BPP$: it explains why $\Pclass = \NP$ would 
 The class $\PPclass$ allows error probability just below $1/2$, without any bounded margin. This seemingly small relaxation explodes the class:
 
 \begin{theorem}
-$\NP \subseteq \PPclass \subseteq \PSPACE$. Moreover $\PPclass^{\PPclass} = \PPclass$ (i.e. $\PPclass$ is low for itself), and the counting class $\#\Pclass$ (Chapter~9) is polynomial-time Turing equivalent to $\PPclass$: $\Pclass^{\#\Pclass} = \Pclass^{\PPclass}$.
+$\NP \subseteq \PPclass \subseteq \PSPACE$. The class $\PPclass$ is closed under polynomial-time truth-table reductions, and the standard counting equivalence is $\Pclass^{\#\Pclass} = \Pclass^{\PPclass}$. Adaptive closure such as $\PPclass^{\PPclass}=\PPclass$ is a separate question and should not be inferred from truth-table closure.
 \end{theorem}
 
 \begin{proof}
-$\NP \subseteq \PPclass$: for $L \in \NP$ with verifier $V(x, w)$, accept if $V(x,w) = 1$ for the guessed witness $w$, and with probability $1/2 - 2^{-|x|}$ accept anyway. For $x \in L$ the acceptance probability is $\ge 1/2 + 2^{-|x|}$; for $x \notin L$ it is $\le 1/2 - 2^{-|x|}$. $\PPclass \subseteq \PSPACE$: enumerate all random strings, tally acceptance, compare to $2^{m-1}$. The equivalences with $\#\Pclass$ follow from the fact that $\PPclass$ computes the majority gate of a circuit, and majority gates simulate the counting that $\#\Pclass$ performs.
+$\NP \subseteq \PPclass$: for $L \in \NP$ with verifier $V(x,w)$, let $p(n)$ bound the witness length and use exactly $p(n)$ guessed bits. Accept a guessed witness if $V(x,w)=1$; on a failed witness, accept with independent probability $b=1/2-2^{-(p(n)+1)}$. If $x\notin L$, the acceptance probability is exactly $b<1/2$. If $x\in L$, at least a $2^{-p(n)}$ fraction of guesses are accepting, so the probability is $b+2^{-p(n)}(1-b)>1/2$ (the positive margin is small but nonzero). Thus $L\in\PPclass$. $\PPclass \subseteq \PSPACE$: enumerate all random strings, tally acceptance, and compare to half their number. The equivalence with $\#\Pclass$ follows from threshold questions about #P functions together with the known closure of $\PPclass$ under polynomial-time truth-table reductions; no stronger adaptive-closure claim is needed here.
 \end{proof}
 
 The contrast between $\BPP$ and $\PPclass$ is one of the most instructive in complexity theory. A \emph{bounded} margin (error $\le 1/3$) makes a problem easy to amplify and keeps the class small (inside $\PH$). An \emph{unbounded} margin (error $< 1/2$, but possibly $1/2 - 2^{-n}$) makes amplification impossible and inflates the class to contain $\NP$. The same intuition recurs throughout the book: the qualitative behavior of a computational resource is governed by \emph{how cleanly} it can be controlled --- compare Shannon's zero-error versus $\epsilon$-error capacity (Chapter~5) and perfect versus statistical zero-knowledge (Chapter~11).
@@ -272,7 +272,7 @@ A function $G: \{0,1\}^s \to \{0,1\}^m$ is a $(t,\epsilon)$-PRG if $G(U_s)$ and 
 \end{definition}
 
 \begin{theorem}[PRGs Derandomize $\BPP$]
-If for every polynomial $m(\cdot)$ and $t(\cdot)$ there exists a $(t(n), 1/t(n))$-PRG $G: \{0,1\}^{O(\log n)} \to \{0,1\}^{m(n)}$, then $\Pclass = \BPP$.
+If for every polynomial $m(\cdot)$ and $t(\cdot)$ there is an explicitly and uniformly constructible $(t(n), 1/t(n))$-PRG $G: \{0,1\}^{O(\log n)} \to \{0,1\}^{m(n)}$, then $\Pclass = \BPP$.
 \end{theorem}
 
 \begin{proof}
@@ -281,8 +281,8 @@ Given a $\BPP$ machine $M$ using $m(n)$ random bits, replace its random tape by 
 
 The task of building such PRGs is the \emph{hardness versus randomness} program: randomness can be generated deterministically from \emph{hard} functions. The core ingredient is a \emph{hard-core predicate} --- a bit of a hard function that no efficient adversary can predict better than a coin flip.
 
-\begin{theorem}[Nisan--Wigderson 1994]
-If there is a language in $\EXP$ with circuit complexity $2^{\Omega(n)}$, then for every polynomial $m$ there is a $(m^3, 1/m)$-PRG with seed length $O(\log n)$. Consequently, $\EXP$ requires exponential-size circuits $\Rightarrow \Pclass = \BPP$ (Impagliazzo--Wigderson 1997).
+\begin{theorem}[Nisan--Wigderson 1994; Impagliazzo--Wigderson 1997]
+If there is a language in $\mathsf{E}=\mathsf{DTIME}(2^{O(n)})$ with circuit complexity $2^{\Omega(n)}$, then the Nisan--Wigderson construction yields polynomial-time pseudorandom generators with logarithmic seed length for the relevant polynomial-size distinguishers. Consequently, an appropriate exponential circuit lower bound for $\mathsf{E}$ implies $\Pclass=\BPP$ (Impagliazzo--Wigderson 1997). The exact output length, error, and running-time parameters depend on the hardness and design parameters.
 \end{theorem}
 
 The Nisan--Wigderson construction composes a hard function $f$ with a \emph{combinatorial design} --- a family of subsets $S_1, \dots, S_m \subseteq [s]$ with small pairwise intersections --- setting output bit $i$ to $f$ evaluated on the seed restricted to $S_i$. If an adversary could distinguish the outputs, a hybrid argument locates a step where adjacent output bits split, and the design's small intersections let one \emph{reverse-engineer} a circuit computing $f$'s hard-core bit --- contradicting $f$'s hardness. The construction is a triumph of the reductionist method: \emph{the existence of randomness is derived, mathematically, from the difficulty of a function.}
@@ -313,17 +313,17 @@ This list makes the claim of this chapter precise: randomness is not a topic but
 \label{sec:randomized:consequences}
 
 \begin{enumerate}
-\item \textbf{Cryptographic Key Generation:} Every RSA, Diffie--Hellman, and elliptic-curve key in the world is generated by Miller--Rabin primality testing with random witnesses (Chapter~10). The practical viability of public-key cryptography rests on a $\coRP$ algorithm whose error is $2^{-80}$.
+\item \textbf{Cryptographic Key Generation:} Many implementations use randomized primality tests such as Miller--Rabin, although standards and libraries also use deterministic tests or fixed certified bases in particular size ranges. Repetition can make the error of a randomized test negligible under its stated assumptions; key-generation security also depends on randomness quality, parameter selection, and the surrounding protocol.
 
 \item \textbf{Probabilistic Proofs and Zero Knowledge:} The randomized verification model is the direct ancestor of interactive proofs ($IP = \PSPACE$, Chapter~12), zero-knowledge proofs (Chapter~11), and the PCP theorem (Chapter~9). Without the acceptance of randomness as a rigorous resource, none of these fields would exist.
 
-\item \textbf{Byzantine Agreement in Practice:} The randomized protocols of Rabin and Ben-Or were the first consensus algorithms to tolerate Byzantine faults in asynchronous systems with probability 1, transforming the FLP impossibility (Chapter~13) into a theorem about determinism rather than about consensus itself.
+\item \textbf{Byzantine Agreement in Practice:} Under their stated resilience, communication, and adversary assumptions, the randomized protocols of Rabin and Ben-Or showed how asynchronous Byzantine agreement can terminate with probability 1, transforming the FLP impossibility (Chapter~13) into a theorem about deterministic guarantees rather than about consensus itself.
 
 \item \textbf{The Hardness--Randomness Connection:} The Nisan--Wigderson and Impagliazzo--Wigderson theorems transformed the question ``does randomness help?'' into ``are there hard functions?'' --- showing that the two deepest open problems of complexity theory (lower bounds and derandomization) are two faces of one coin.
 
 \item \textbf{Randomized Data Structures and Streaming:} Universal hashing (Carter--Wegman 1979) is the basis of probabilistic data structures (Bloom filters, Count-Min sketches), load balancing, and cryptographic authentication. Randomized hashing converts adversarial input distributions into uniform ones --- the same ``flattening'' move as randomized quicksort.
 
-\item \textbf{Approximate Counting and Monte Carlo Simulation:} Estimating the volume of a convex body in high dimension (Dyer--Frieze--Kannan 1991) and approximate counting (Jerrum--Valiant--Vazirani 1986) are provably doable by randomized polynomial-time algorithms and are believed to be impossible deterministically; these are the strongest candidates for problems in $\BPP \setminus \Pclass$.
+\item \textbf{Approximate Counting and Monte Carlo Simulation:} Estimating the volume of a convex body in high dimension (Dyer--Frieze--Kannan 1991) and approximate counting (Jerrum--Valiant--Vazirani 1986) have important randomized polynomial-time algorithms. Whether comparable deterministic algorithms exist in the relevant general models is a nuanced algorithmic question, not evidence that a particular problem lies in $\BPP \setminus \Pclass$.
 
 \item \textbf{Quantum Computation:} Quantum computers (Section~8.6 of Chapter~8) are intrinsically probabilistic: a quantum algorithm's output is a sample from a probability distribution. The theory of randomized computation provides the language in which quantum algorithms (Shor, Grover) are analyzed, and the class $\BQP$ is a direct generalization of $\BPP$.
 \end{enumerate}
@@ -349,9 +349,9 @@ Third, the resource theory of randomness dissolves a naive determinism. Laplace'
 \begin{itemize}
 \item \textbf{Practical Derandomization:} Cryptography (Chapter~10), simulation, and machine learning routinely replace true randomness with cryptographically secure PRGs. The security of these substitutions is exactly the computational-indistinguishability guarantee of Section~5.7.
 
-\item \textbf{The P vs BPP Frontier:} The question $\Pclass \stackrel{?}{=} \BPP$ is now believed to have answer ``yes''; a positive proof would require the super-polynomial circuit lower bounds that remain the central open problem of complexity theory (Chapter~8). The Impagliazzo--Wigderson theorem shows the two problems are equivalent in difficulty.
+\item \textbf{The P vs BPP Frontier:} The question $\Pclass \stackrel{?}{=} \BPP$ is widely conjectured to have answer ``yes''. Known derandomization theorems obtain this conclusion from suitable circuit lower bounds or hard-on-average functions, but they do not establish a simple equivalence between proving $\Pclass=\BPP$ and proving one particular lower bound. The required lower bounds remain central open problems in complexity theory (Chapter~8).
 
-\item \textbf{Randomness in Machine Learning:} Stochastic gradient descent --- the engine of deep learning (Chapter~15, Case Study~6) --- is a randomized algorithm: its minibatches are random subsamples. The theory of this chapter (amplification, concentration, the probabilistic method) is the mathematical backbone of its convergence analysis.
+\item \textbf{Randomness in Machine Learning:} Stochastic gradient descent --- the engine of deep learning (Chapter~16, Case Study~6) --- is a randomized algorithm: its minibatches are random subsamples. The theory of this chapter (amplification, concentration, the probabilistic method) is the mathematical backbone of its convergence analysis.
 
 \item \textbf{Extractors and Physical Randomness:} Modern hardware random number generators (Intel's RDRAND, Linux's getrandom) combine physical entropy sources with cryptographic extraction. The extractor theory of Section~5.7 is what makes ``true randomness'' a well-defined engineering input.
 
@@ -368,14 +368,14 @@ Related chapters: Chapter 8 (Computational Complexity) provides the class framew
 \section{Summary}
 \label{sec:randomized:summary}
 
-This chapter established that randomness is a formal computational resource with a precise theory. The probabilistic classes $\ZPP, \RP, \coRP, \BPP, \PPclass$ were defined and organized: $\Pclass \subseteq \ZPP \subseteq \RP \subseteq \BPP$ (and the corresponding co-classes), with $\RP \subseteq \NP$, $\ZPP = \RP \cap \coRP$, and $\PPclass$ large enough to contain $\NP$. The Chernoff bound was proved and used to show that error is a tunable resource: every $\BPP$ algorithm can be amplified to error $2^{-n}$. The canonical randomized algorithms --- Freivalds's matrix verification, Solovay--Strassen and Miller--Rabin primality, Schwartz--Zippel polynomial identity testing, randomized quicksort and Karger's min-cut --- were presented as templates. The two structural theorems bound the power of randomization: Adleman's theorem places $\BPP \subseteq \Ppoly$, and the Sipser--Lautemann theorem places $\BPP \subseteq \Sigma_2^P \cap \Pi_2^P$. The hardness--randomness paradigm was developed: pseudo-random generators (Yao; Blum--Micali; Nisan--Wigderson; H{\aa}stad--Impagliazzo--Levin--Luby) show that randomness can be derived from computational hardness, and the Impagliazzo--Wigderson theorem proves $\Pclass = \BPP$ assuming $\EXP$ requires exponential circuits. The chapter closed by tracing how every probabilistic idea in the book --- random coding, cryptographic keys, verifier coins, consensus coin flips --- draws on this single resource.
+This chapter established that randomness is a formal computational resource with a precise theory. The probabilistic classes $\ZPP, \RP, \coRP, \BPP, \PPclass$ were defined and organized: $\Pclass \subseteq \ZPP \subseteq \RP \subseteq \BPP$ (and the corresponding co-classes), with $\RP \subseteq \NP$, $\ZPP = \RP \cap \coRP$, and $\PPclass$ large enough to contain $\NP$. The Chernoff bound was proved and used to show that error is a tunable resource: every $\BPP$ algorithm can be amplified to error $2^{-n}$. The canonical randomized algorithms --- Freivalds's matrix verification, Solovay--Strassen and Miller--Rabin primality, Schwartz--Zippel polynomial identity testing, randomized quicksort and Karger's min-cut --- were presented as templates. The two structural theorems bound the power of randomization: Adleman's theorem places $\BPP \subseteq \Ppoly$, and the Sipser--Lautemann theorem places $\BPP \subseteq \Sigma_2^P \cap \Pi_2^P$. The hardness--randomness paradigm was developed: pseudo-random generators (Yao; Blum--Micali; Nisan--Wigderson; H{\aa}stad--Impagliazzo--Levin--Luby) show that randomness can be derived from computational hardness, and the Impagliazzo--Wigderson theorem proves $\Pclass = \BPP$ under an appropriate exponential circuit lower bound for $\mathsf{E}$, not from a proved lower bound currently known. The chapter closed by tracing how every probabilistic idea in the book --- random coding, cryptographic keys, verifier coins, consensus coin flips --- draws on this single resource.
 
 \section*{Key Takeaways}
 \begin{itemize}
 \item Randomness is a \emph{provable resource}: a randomized algorithm's guarantee is a probability statement over uniformly random coins, valid against any input chosen without seeing the coins.
-\item Error is tunable: by the Chernoff bound and amplification, any constant error bound can be driven to $2^{-n}$ at polynomial cost, so $\RP$ and $\BPP$ are robust definitions.
+\item Error is tunable: by the Chernoff bound and amplification, any BPP success probability bounded away from $1/2$ (and the corresponding one-sided RP guarantee) can be amplified to error $2^{-n}$ at polynomial cost, so $\RP$ and $\BPP$ are robust definitions.
 \item Randomization's power is tightly bounded from above: $\BPP \subseteq \Ppoly$ and $\BPP \subseteq \Sigma_2^P \cap \Pi_2^P$, so randomness is ``almost determinism.''
-\item Whether randomness helps at all ($\Pclass \stackrel{?}{=} \BPP$) is open but believed false as a separation; it is equivalent to proving strong circuit lower bounds (Impagliazzo--Wigderson).
+\item Whether randomness helps at all ($\Pclass \stackrel{?}{=} \BPP$) is open and generally conjectured to have equality. Hardness-versus-randomness results give sufficient derandomization conditions, not a simple equivalence with one circuit lower-bound statement.
 \item The concepts of computational indistinguishability and pseudo-randomness unify cryptography, verification, and algorithm design under one definition.
 \end{itemize}
 
@@ -451,14 +451,14 @@ Implement randomized quicksort and measure its running time distribution over in
 \item \textbf{1977:} Gill formalizes the classes $\RP$, $\BPP$, $\PPclass$; randomized complexity theory begins.
 \item \textbf{1978:} Adleman proves $\BPP \subseteq \Ppoly$.
 \item \textbf{1979:} Freivalds's matrix verification; Schwartz and Zippel prove the polynomial identity testing lemma; Carter and Wegman introduce universal hashing.
-\item \textbf{1980:} Rabin and Ben-Or give randomized consensus protocols breaking the FLP impossibility (Chapter~13).
-\item \textbf{1982:} Yao defines computational indistinguishability and the hard-core predicate paradigm.
+\item \textbf{1983:} Ben-Or gives randomized consensus and Rabin gives randomized Byzantine agreement, showing how randomization circumvents the FLP barrier under stated assumptions (Chapter~13).
+\item \textbf{1982:} Yao formalizes computational indistinguishability and the next-bit test for pseudorandomness.
 \item \textbf{1983:} Sipser and Lautemann independently prove $\BPP \subseteq \Sigma_2^P \cap \Pi_2^P$.
 \item \textbf{1984:} Blum and Micali construct the first cryptographic PRG from a one-way function.
 \item \textbf{1991:} Dyer--Frieze--Kannan give a randomized polynomial-time algorithm for estimating the volume of a convex body.
 \item \textbf{1993:} Karger's randomized min-cut algorithm.
 \item \textbf{1994:} Nisan and Wigderson prove the hardness--randomness tradeoff for $\BPP$.
-\item \textbf{1997:} Impagliazzo and Wigderson prove $\Pclass = \BPP$ under exponential circuit lower bounds for $\EXP$.
+\item \textbf{1997:} Impagliazzo and Wigderson prove $\Pclass = \BPP$ under an exponential circuit lower bound for $\mathsf{E}$.
 \item \textbf{1999:} H{\aa}stad, Impagliazzo, Levin, and Luby prove one-way functions imply pseudo-random generators.
 \item \textbf{2002:} AKS give a deterministic polynomial-time primality test, resolving a forty-year gap between randomized and deterministic feasibility for \textsc{Primality}.
 \item \textbf{2020s:} Extractors, secure hardware randomness, and quantum randomness consolidate the resource theory in practice.

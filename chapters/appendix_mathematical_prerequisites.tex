@@ -47,7 +47,7 @@ This appendix provides a compact reference for the mathematical background assum
 \begin{itemize}
 \item Markov: $\Pr[X \ge a] \le \mathbb{E}[X]/a$ ($X \ge 0$)
 \item Chebyshev: $\Pr[|X-\mu| \ge k\sigma] \le 1/k^2$
-\item Chernoff/Hoeffding: $\Pr[X \ge (1+\delta)\mu] \le e^{-\delta^2\mu/3}$ for sum of independent $[0,1]$ vars
+\item Chernoff/Hoeffding: for a sum $X$ of independent $[0,1]$ variables with mean $\mu$ and $0\le\delta\le1$, $\Pr[X \ge (1+\delta)\mu] \le e^{-\delta^2\mu/3}$
 \item Union bound: $\Pr[\cup A_i] \le \sum \Pr[A_i]$
 \end{itemize}
 
@@ -85,7 +85,7 @@ This appendix provides a compact reference for the mathematical background assum
 \item Stochastic matrix $P$: rows sum to 1
 \item Stationary distribution $\pi$: $\pi P = \pi$, $\sum \pi_i = 1$
 \item Ergodic theorem: for irreducible, aperiodic chains, $\pi$ unique, $P^t \to \mathbf{1}\pi$
-\item Mixing time: $t_{\text{mix}}(\epsilon) = \min\{t : \|P^t(x,\cdot) - \pi\|_{TV} \le \epsilon\}$
+\item Worst-case mixing time: $t_{\text{mix}}(\epsilon) = \min\{t : \max_x \|P^t(x,\cdot) - \pi\|_{TV} \le \epsilon\}$ (for a finite irreducible, aperiodic chain)
 \item Markov chains on graphs: stationary distribution, power iteration, eigenvector centrality
 \end{itemize}
 
@@ -107,7 +107,7 @@ This appendix provides a compact reference for the mathematical background assum
 \item Miller-Rabin primality test (probabilistic)
 \item AKS primality test (deterministic polynomial time, 2002)
 \item Factoring: trial division, Pollard's rho, quadratic sieve, number field sieve (GNFS)
-\item RSA: $N=pq$, $\phi(N)=(p-1)(q-1)$, $ed \equiv 1 \pmod{\phi(N)}$
+\item RSA: for distinct primes $p,q$, $N=pq$, $\phi(N)=(p-1)(q-1)$, and choose $ed \equiv 1 \pmod{\phi(N)}$
 \end{itemize}
 
 \subsection{Finite Fields}
@@ -120,9 +120,9 @@ This appendix provides a compact reference for the mathematical background assum
 
 \subsection{Elliptic Curves}
 \begin{itemize}
-\item $E: y^2 = x^3 + ax + b$ over $\mathbb{F}_q$, $4a^3+27b^2 \ne 0$
+\item For characteristic not equal to $2$ or $3$, $E: y^2 = x^3 + ax + b$ over $\mathbb{F}_q$ is nonsingular when $4a^3+27b^2 \ne 0$. Characteristic-$2$ and characteristic-$3$ curves use their corresponding general Weierstrass conditions.
 \item Group law: chord-and-tangent
-\item ECDLP: given $P, Q=kP$, find $k$ (hard)
+\item ECDLP: given $P, Q=kP$, find $k$ (believed hard for carefully chosen curves and parameters)
 \item ECDSA, ECDH, pairings (BN curves, BLS signatures)
 \end{itemize}
 
@@ -143,8 +143,8 @@ This appendix provides a compact reference for the mathematical background assum
 \item $\mathsf{PSPACE} = \cup_k \mathsf{DSPACE}(n^k)$
 \item $\mathsf{EXP} = \cup_k \mathsf{DTIME}(2^{n^k})$
 \item $\mathsf{BPP}$: probabilistic poly-time, error $\le 1/3$
-\item $\mathsf{NP}$-complete: SAT, 3-SAT, Clique, VC, HC, TSP, Subset Sum, Partition, Knapsack, Graph Coloring
-\item Hierarchy theorems: $\mathsf{DTIME}(t_1) \subsetneq \mathsf{DTIME}(t_2)$ if $t_1 \log t_1 = o(t_2)$
+\item Standard decision versions that are NP-complete: SAT, 3-SAT, Clique, Vertex Cover, Hamiltonian Cycle, bounded-length TSP, Subset Sum, Partition, Knapsack, and $k$-Colorability for fixed $k\ge3$ (with the input encoding stated)
+\item Time hierarchy (under standard time-constructibility and model assumptions): if $t_1(n)\log t_1(n)=o(t_2(n))$, then $\mathsf{DTIME}(t_1)\subsetneq\mathsf{DTIME}(t_2)$
 \end{itemize}
 
 \subsection{Reductions}
@@ -162,7 +162,7 @@ This appendix provides a compact reference for the mathematical background assum
 \item Connectives: $\land, \lor, \neg, \to, \leftrightarrow$
 \item CNF: conjunction of clauses (disjunction of literals)
 \item DNF: disjunction of terms (conjunction of literals)
-\item SAT: satisfiability of CNF formulas
+\item CNF-SAT: satisfiability of conjunctive-normal-form formulas (``SAT'' is also commonly used for the unrestricted Boolean-formula problem)
 \end{itemize}
 
 \subsection{First-Order Logic}
@@ -170,7 +170,7 @@ This appendix provides a compact reference for the mathematical background assum
 \item Quantifiers: $\forall, \exists$
 \item Structures: domain, interpretation of symbols
 \item Gödel's Completeness: valid $\iff$ provable (FOL)
-\item Gödel's Incompleteness: PA incomplete, Con(PA) unprovable in PA
+\item Gödel's Incompleteness: assuming PA is consistent, PA is incomplete and its appropriately formalized consistency statement is not provable in PA
 \end{itemize}
 
 \subsection{Proof Systems}
@@ -196,7 +196,7 @@ This appendix provides a compact reference for the mathematical background assum
 \subsection{Coding}
 \begin{itemize}
 \item Prefix codes, Kraft inequality: $\sum 2^{-\ell_i} \le 1$
-\item Huffman coding: optimal prefix code
+\item Huffman coding: an optimal binary prefix code for a given finite source distribution (with the usual tie and alphabet conventions)
 \item Shannon-Fano, Arithmetic coding
 \item Channel capacity: $C = \max_{p(x)} I(X;Y)$
 \end{itemize}

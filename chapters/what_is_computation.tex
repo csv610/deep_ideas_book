@@ -49,7 +49,7 @@ Three competing intuitions blocked progress:
 \begin{enumerate}
 \item \textbf{The Human Computer Model:} Computation is what a human clerk does with paper and pencil. But human computers make mistakes, get tired, need training. How do you formalize ``a human following instructions'' without formalizing the human? A human brings background knowledge, judgment, and creativity to every calculation. Turing's key insight was to analyze \emph{what aspects of the human computer are essential} and which are incidental --- removing the humanity while keeping the computation.
 
-\item \textbf{The Function Model:} Computation is evaluating a mathematical function. But which functions? Only computable ones --- but that's circular. The class of ``effectively calculable functions'' had no formal definition. Moreover, not every function is computable: consider the function that maps a real number to its integer part (computable) versus one that maps a real number to $1$ if a given Turing machine halts and $0$ otherwise (not computable). The boundary between the computable and the uncomputable was entirely unknown.
+\item \textbf{The Function Model:} Computation is evaluating a mathematical function. But which functions? Only computable ones --- but that's circular. The class of ``effectively calculable functions'' had no formal definition. Moreover, not every function on encoded finite inputs is computable: a machine can compute integer division, whereas the function mapping an encoded machine/input pair to $1$ if that machine halts and $0$ otherwise is not computable. The boundary between the computable and the uncomputable was entirely unknown.
 
 \item \textbf{The Algorithm Model:} An algorithm is a finite list of instructions. But what counts as an instruction? ``Multiply two numbers'' --- is that one instruction? What about ``solve this differential equation''? The granularity problem seemed insoluble. If instructions are too coarse, the algorithm hides complexity. If too fine, the description becomes impractically large. What is the right level of atomicity for a ``mechanical step''?
 \end{enumerate}
@@ -121,7 +121,7 @@ G\"odel's encoding of syntax into arithmetic (Chapter 3) was the crucial precede
 
 Before 1936, several mathematicians had circled the problem:
 \begin{itemize}
-\item \textbf{Emil Post (1921, 1936):} Developed ``canonical systems'' and ``tag systems'' --- string rewriting systems. \cite{church1936}. His 1936 paper (submitted before Turing's but published after) independently formulated a similar model. Post suffered from bipolar disorder, which delayed his work; his 1936 paper begins poignantly: ``The writer has been tempted to date the present paper 1921, but the temptation has been resisted.''
+\item \textbf{Emil Post (1921, 1936):} Developed ``canonical systems'' and ``tag systems'' --- string rewriting systems. \cite{church1936}. His 1936 paper (submitted before Turing's but published after) independently formulated a similar model; it begins with the observation that Post had considered dating the work to 1921.
 
 \item \textbf{Kurt G\"odel (1934):} In his Princeton lectures, G\"odel credited Herbrand for the notion of general recursive functions but expressed skepticism about Church's thesis. G\"odel's caution was scientifically justified: he wanted a compelling argument that the proposed formalism could not be extended.
 
@@ -198,7 +198,7 @@ Turing's argument had seven steps:
 
 \item \textbf{Bounded observation:} The human computer can only observe a bounded number of squares at once. Turing argued that the computer's field of vision is bounded by physiological limits --- we cannot scan arbitrarily many squares simultaneously.
 
-\item \textbf{Locality of action:} The computer's action depends only on the currently observed symbols and the current state of mind. This follows from the nature of rule-following: if the computer is following a finite set of instructions, the next action must be determined by what is currently observable.
+\item \textbf{Locality of action:} The machine's action depends only on the currently observed symbols and its finite control state. If it follows a finite set of instructions, the next action is determined by the current configuration, not by an unbounded hidden history.
 
 \item \textbf{Tape reduction:} A two-dimensional sheet of paper can be reduced to a one-dimensional tape by a space-filling curve or by numbering the cells sequentially. The human computer can treat the tape as a linear sequence.
 
@@ -206,7 +206,7 @@ Turing's argument had seven steps:
 
 \item \textbf{Determinacy:} For an effective procedure, the next action must be uniquely determined by the current state of observation. If multiple actions are possible, the procedure is not fully specified.
 
-\item \textbf{Simulation:} The combination of these constraints yields a machine whose behavior is exactly that of a Turing machine. Therefore, any effective procedure can be executed by a Turing machine.
+\item \textbf{Simulation:} These constraints motivate a Turing-machine model whose behavior captures the procedure. The claim that every effective procedure can be executed by a Turing machine is the Church--Turing Thesis, not a theorem deduced from physiology alone.
 \end{enumerate}
 
 Turing's analysis inverted the problem. Instead of asking ``What can a machine compute?'' he asked ``What does a human do when computing?'' By answering the second question, he answered the first. The human computer became the template for the machine computer.
@@ -294,8 +294,8 @@ The CTT exists in several forms:
 \item \textbf{Church's Thesis (1936):} $\lambda$-definable = effectively calculable.
 \item \textbf{Turing's Thesis (1936):} Turing-computable = effectively calculable.
 \item \textbf{Post's Thesis (1936):} Canonical systems = effectively calculable.
-\item \textbf{Physical CTT (Deutsch 1985):} Every finitely realizable physical system can be perfectly simulated by a universal Turing machine.
-\item \textbf{Extended CTT:} Any ``reasonable'' model of computation can be simulated by a probabilistic TM with at most polynomial overhead.
+\item \textbf{Physical CTT (Deutsch 1985):} A physical process should be simulable, to a specified accuracy and with finite resources, by a universal computing device. The precise formulation depends on the physical theory and is not a theorem of classical computability.
+\item \textbf{Extended CTT:} The conjecture that any physically realizable computation can be simulated efficiently by a probabilistic classical TM. Quantum computation is the central challenge to this stronger claim, so the overhead and resource model must be stated explicitly.
 \end{itemize}
 
 \begin{example}[A Function That Is Not Effectively Calculable]
@@ -306,7 +306,7 @@ f(n) = \begin{cases}
 0 & \text{otherwise}
 \end{cases}
 \]
-This is the halting function. We will prove in Chapter 2 that it is not Turing-computable. By the CTT, it is not effectively calculable by any intuitive procedure. This is the first example of a well-defined mathematical function that no human or machine can compute.
+This is the halting function. We will prove in Chapter 2 that it is not Turing-computable. Under the Church--Turing thesis, it is not effectively calculable by any algorithmic procedure. It is a well-defined mathematical function that no general algorithm can compute.
 \end{example}
 
 \subsection{Equivalence of Formalisms}
@@ -382,22 +382,16 @@ This is a base-$(k+1)$ representation of the tape. Reading the leftmost symbol (
 
 \textbf{Register Machine $\to$ TM:} Given a register machine with $r$ registers, we simulate it on a TM with $r$ tapes (one per register), each storing the register value in binary. The program counter is tracked by the TM state. Increment and decrement are simple binary addition and subtraction. The jump-if-zero test requires checking whether the register tape contains all zeros.
 
-\begin{example}[Register Machine for GCD]
-The following register machine computes $\gcd(a,b)$:
+\begin{example}[Register-Machine Pseudocode for GCD]
+The following high-level register-machine pseudocode computes $\gcd(a,b)$ by repeated subtraction. The comparisons and subtraction loops can be compiled into the primitive `INC' and `DECJZ' instructions; they are written schematically here so the invariant is visible:
 \begin{verbatim}
-L1: DECJZ(2, L4)   // if R2 = 0, done
-    DECJZ(1, L3)   // if R1 = 0, swap
-    // Compare: subtract registers
-    INC(3)         // use R3 as temp
-    DECJZ(1, L2)   // decrement both
-    DECJZ(2, L2)
-    JZ(0, L1)      // unconditional jump
-L2: // R1 < R2 or R2 < R1 detected
-    // (details omitted for brevity)
-L3: // Swap R1 and R2
-L4: // Halt, result in R2
+while R2 != 0:
+    while R1 >= R2:
+        R1 := R1 - R2
+    swap(R1, R2)
+halt with R1
 \end{verbatim}
-This demonstrates that register machines --- despite their minimal instruction set --- can compute any function computable by a Turing machine.
+The invariant is $\gcd(R_1,R_2)=\gcd(a,b)$; when $R_2=0$, the remaining value in $R_1$ is the gcd. This demonstrates the algorithmic content; a fully expanded instruction listing is longer but uses only the stated register operations.
 \end{example}
 
 \subsection{The \texorpdfstring{$\lambda$}{λ}-Calculus: Syntax and Reduction}
@@ -416,7 +410,7 @@ The set of $\lambda$-terms $\Lambda$ is defined inductively:
 
 \begin{definition}[Reduction Rules]
 \begin{enumerate}
-\item \textbf{$\alpha$-conversion:} $\lambda x. M \to_\alpha \lambda y. M[y/x]$ where $y$ is not free in $M$. Renaming bound variables.
+\item \textbf{$\alpha$-conversion:} $\lambda x. M \to_\alpha \lambda y. M[y/x]$ when $y$ is fresh enough that the capture-avoiding substitution is defined (in particular, no free occurrence of $x$ becomes captured by a binder for $y$). Renaming bound variables.
 \item \textbf{$\beta$-reduction:} $(\lambda x. M) N \to_\beta M[N/x]$. Applying a function to an argument.
 \item \textbf{$\eta$-reduction:} $\lambda x. (M x) \to_\eta M$ if $x$ is not free in $M$.
 \end{enumerate}
@@ -491,7 +485,7 @@ Note that IF TRUE $x$ $y$ reduces to $x$, and IF FALSE $x$ $y$ reduces to $y$, b
 
 \subsubsection*{The $Y$-Combinator: Recursion Without Names}
 
-The $Y$-combinator is a fixed-point combinator: for any function $F$, $Y F$ is a fixed point of $F$, meaning $F(Y F) = Y F$. This enables recursion in the $\lambda$-calculus, which has no built-in recursion mechanism.
+The $Y$-combinator is a fixed-point combinator: for any suitable $\lambda$-term $F$, $Y F$ is $\beta$-equivalent to a fixed point of $F$, meaning $YF =_\beta F(YF)$. This enables recursion in the untyped $\lambda$-calculus, which has no built-in recursion mechanism.
 
 \begin{definition}[$Y$-Combinator (Curry's variant)]
 \[
@@ -506,11 +500,11 @@ Y F &= (\lambda f.(\lambda x. f(x\; x))(\lambda x. f(x\; x))) F \\
     &\to_\beta F((\lambda x. F(x\; x))(\lambda x. F(x\; x))) \\
     &= F(Y F)
 \end{align*}
-Thus $Y F = F(Y F)$, confirming the fixed-point property.
+Thus $Y F =_\beta F(Y F)$, confirming the fixed-point property (an equality of terms here means $\beta$-equivalence, not necessarily syntactic identity).
 \end{proof}
 
 \begin{example}[Factorial via the $Y$-Combinator]
-Define:
+Define (evaluated with normal-order/call-by-name reduction so that the unchosen branch of the conditional is not evaluated):
 \[
 \text{FACT} = Y\; (\lambda f.\lambda n. \text{IF (ISZERO}\; n)\; \bar{1}\; (\text{MULT}\; n\; (f\; (\text{PRED}\; n))))
 \]
@@ -556,7 +550,7 @@ Once Turing established the existence of a universal machine, researchers asked:
 \item \textbf{Minsky (1962):} Constructed a 7-state, 4-symbol UTM using tag systems, the smallest known at the time. (His 1967 book also described a 4-state, 7-symbol machine on a circular tape.)
 \item \textbf{Rogozhin (1996):} Found minimal UTMs including a 4-state, 6-symbol machine, a 5-state, 5-symbol machine, and a 2-state, 18-symbol machine, and proved these are minimal in their classes.
 \item \textbf{Neary and Woods (2009):} Constructed \emph{weakly} universal machines (universal only under a periodic input encoding), including a 2-state, 4-symbol machine and a 2-state, 3-symbol machine built on tag systems. Wolfram's 2-state, 3-symbol machine was proven (strongly) universal by Alex Smith (2007).
-\item \textbf{Current frontier:} The smallest known strongly universal machine has state--symbol product $|Q| \cdot |\Gamma| = 10$ (Wolfram's 2-state, 5-symbol machine, universal by Smith's argument); allowing weak universality, Neary and Woods achieve the same product with 2 states and 4 symbols.
+\item \textbf{Current frontier:} Small strongly and weakly universal machines have been constructed with very small state--symbol products, but the exact record depends on the machine convention and universality definition. The literature should be consulted for current minimality claims.
 \end{itemize}
 
 \begin{example}[Minsky's 7-State 4-Symbol UTM]
@@ -597,7 +591,7 @@ The binary string $01101110_2 = 110_{10}$ gives the rule its name.
 \end{example}
 
 \begin{theorem}[Cook 2004]
-Rule 110 is Turing-complete. That is, there exists a universal Turing machine implemented as a pattern of Rule 110 cells.
+Rule 110 is computationally universal in Cook's construction: a cyclic tag system can be simulated in Rule 110, using a suitable periodic background and encoded patterns. This is a weak-universality statement under the specified encoding, not a claim that every finite Rule 110 configuration simulates a universal machine.
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
@@ -634,7 +628,7 @@ $U$ uses three tapes (simulatable on one):
 \end{enumerate}
 Loop: Read current state and scanned symbol from Tape 2, look up transition in Tape 1, update Tape 2 and Tape 3. Repeat until halting state.
 
-To reduce to a single tape, interleave the three tapes using a marked-cell encoding. Each cell on the single tape contains three symbols (one from each tape), distinguished by markers. The slowdown is at most a constant factor because the three-tape machine makes $O(T)$ steps and each step simulates in $O(1)$ on the single-tape machine.
+To reduce to a single tape, interleave the three tapes using a marked-cell encoding. A single-tape simulator may need to scan between marked regions to update a simulated head, so the standard worst-case slowdown is polynomial (the elementary construction gives $O(T^2)$ time for a $T$-step multitape computation), not a constant factor. This preserves computability; complexity-preserving simulations require a more careful machine model.
 \end{proof}
 
 \subsubsection*{Encoding Details}
@@ -649,13 +643,13 @@ A concrete encoding scheme for $\langle M \rangle$ might use:
 
 \subsubsection*{The Stored-Program Concept}
 
-The universal machine $U$ embodies the \emph{stored-program concept}: the program ($\langle M \rangle$) and the data ($x$) are both stored in the same memory (the tape), and the machine treats them uniformly. This is the architecture of every modern computer --- von Neumann explicitly credited Turing's universal machine as the inspiration for the EDVAC design (1945).
+The universal machine $U$ embodies the \emph{stored-program concept}: the program ($\langle M \rangle$) and the data ($x$) are both stored in the same memory (the tape), and the machine treats them uniformly. This is closely related to the stored-program architecture used by modern computers. Turing's and von Neumann's work both influenced the intellectual history of stored programs, but the exact design lineage of EDVAC involved several contributors and should not be reduced to a single source.
 
 \subsubsection*{Universal Machine Variants}
 
 \begin{itemize}
-\item \textbf{Two-tape UTM:} Shannon (1956) showed a 2-symbol, 2-state UTM exists (but with complex encoding).
-\item \textbf{Small UTMs:} Minsky (1962), Rogozhin (1996) found minimal UTMs: 4-state 6-symbol, 5-state 5-symbol, etc. The smallest known is 2-state 18-symbol (Rogozhin 1996).
+\item \textbf{Small UTM bounds:} Shannon (1956) showed that two internal states suffice when the tape alphabet is allowed to be large, and dually that two symbols suffice when sufficiently many states are allowed. The exact smallest state--symbol pair depends on the machine convention and universality notion; this result should not be read as a 2-state, 2-symbol construction.
+\item \textbf{Small UTMs:} Minsky (1962) and Rogozhin (1996) constructed influential small universal machines, including 4-state/6-symbol and 5-state/5-symbol examples. Later records depend on whether strong or weak universality and which transition conventions are allowed.
 \item \textbf{Self-interpreter:} A UTM written in its own language --- the basis of meta-circular evaluators in Lisp and compiler bootstrapping.
 \end{itemize}
 
@@ -757,19 +751,19 @@ The definition of computation changed everything:
 \begin{enumerate}
 \item \textbf{The Stored-Program Computer:} Von Neumann, influenced by Turing's universal machine, designed the EDVAC architecture (1945). The distinction between ``program'' and ``data'' vanished --- both are bits in memory. This is the architecture of every modern computer, from smartphones to supercomputers.
 
-\item \textbf{Undecidability Results:} Once computation is formalized, we can ask: \emph{Which problems are computable?} The answer: \emph{Almost none.} The halting problem (Chapter 2), the Entscheidungsproblem, Hilbert's 10th problem (Matiyasevich 1970), the word problem for groups (Novikov 1955, Boone 1959) --- all undecidable. Each undecidability proof uses the same core technique: encoding Turing machine computations into the problem domain.
+\item \textbf{Undecidability Results:} Once computation is formalized, we can ask: \emph{Which problems are computable?} Many natural and mathematically important problems are not computable; in a cardinality sense, most functions on infinite domains are non-computable, although ``almost none'' requires a specified measure or counting convention. The halting problem (Chapter 2), the Entscheidungsproblem, Hilbert's 10th problem (Matiyasevich 1970), and the word problem for groups (Novikov 1955, Boone 1959) are classical examples. Each undecidability proof uses the same core technique: encoding Turing-machine computations into the problem domain.
 
 \item \textbf{Complexity Theory:} If computation is a mathematical object, we can measure its \emph{cost} --- time, space, randomness, communication. This birthed computational complexity (Chapter 8). The P vs NP problem, the most important open problem in computer science, asks whether problems whose solutions are easy to check are necessarily easy to solve.
 
 \item \textbf{Programming Languages:} $\lambda$-calculus became the theoretical foundation of functional programming (Lisp, ML, Haskell, Scala, Clojure). The Curry-Howard correspondence links $\lambda$-calculus to logic: \emph{programs are proofs}. This means that a type checker is a proof verifier, and writing a program is doing mathematics.
 
-\item \textbf{Artificial Intelligence:} If thinking is computation, can machines think? Turing's 1950 paper ``Computing Machinery and Intelligence'' reframed philosophy of mind as computer science. The Turing Test became a operational definition of intelligence. Modern AI --- neural networks, large language models, reinforcement learning --- all operate on the premise that intelligence is a computational phenomenon.
+\item \textbf{Artificial Intelligence:} If thinking is computation, can machines think? Turing's 1950 paper ``Computing Machinery and Intelligence'' reframed part of the question in behavioral terms. The imitation game became an influential proposed test, not a universally accepted definition of intelligence. Modern AI systems use computation to model language, perception, planning, and action; this does not by itself settle philosophical claims about intelligence or consciousness.
 
 \item \textbf{Compiler Construction:} The universal machine is the theoretical basis for interpreters, compilers, and JITs. A compiler is a function from source language to target language --- both are computable functions. The theory of compilation reduces to: implement a Turing machine that translates $\langle M \rangle$ in language $L_1$ to $\langle M \rangle$ in language $L_2$.
 
 \item \textbf{Formal Verification:} Model checking, theorem proving, program synthesis --- all treat programs as mathematical objects whose properties can be algorithmically analyzed. The universal machine is now a \emph{verifier}: given a program and a specification, does the program satisfy the specification?
 
-\item \textbf{Blockchain and Smart Contracts:} The Ethereum Virtual Machine is a Turing-complete (bounded) state machine. The concept of ``code is law'' --- that contractual terms can be executed by an immutable program --- only makes sense because computation is a precisely defined, deterministic process.
+\item \textbf{Blockchain and Smart Contracts:} The Ethereum Virtual Machine is a Turing-complete instruction model subject to finite gas and resource limits on each execution. Smart-contract rules can be executed deterministically by replicated nodes, but ``code is law'' is a social and legal slogan rather than a consequence of computability alone.
 
 \item \textbf{Cloud Computing and Virtualization:} A virtual machine is a software implementation of a universal Turing machine running on a physical one. The hypervisor simulates the guest OS just as $U$ simulates $M$. Every ``hello world'' in a Docker container, every AWS EC2 instance, traces its lineage to Turing's universal machine.
 \end{enumerate}
@@ -787,7 +781,7 @@ Each of these consequences depends on the foundational insight that computation 
 
 \item \textbf{The Limits of Formalism:} Hilbert wanted to reduce mathematics to mechanical calculation. Turing showed that even \emph{mechanical calculation} has inherent limits (the halting problem). The dream of a complete, decidable mathematics is impossible --- not because we haven't found the right axioms, but because \emph{computation itself} has boundaries. This is a deep fact about the universe: there are well-posed mathematical questions that cannot be answered by any finite mechanical procedure.
 
-\item \textbf{Universality as a Physical Principle:} The Universal Turing Machine is not just a mathematical construct --- it describes a \emph{physical possibility}. Any physical system that can implement the basic operations (state, symbol, transition) can simulate any other. This is the \emph{Physical Church-Turing Thesis} (Deutsch 1985): every finitely realizable physical system can be perfectly simulated by a universal computing machine. If the Physical CTT holds, then the universe is a computer --- and the limits of computation are the limits of physics.
+\item \textbf{Universality as a Physical Principle:} The Universal Turing Machine is a mathematical model that can be implemented by many physical systems. The Physical Church--Turing thesis is a family of conjectures about the computational power of physical processes; Deutsch's 1985 formulation concerns efficient simulation by a universal quantum computer, not perfect simulation by an ordinary classical machine. Whether nature permits hypercomputation remains open and speculative.
 
 \item \textbf{Computation as a Lens on Nature:} Once computation is a precise concept, we can ask: Is the universe a computer? (Zuse 1969, Fredkin 1990, Wolfram 2002). Is DNA a program? Is evolution an algorithm? The concept of computation escaped computer science and became a framework for physics, biology, and philosophy. Each of these questions attempts to export the precision of Turing's definition into domains where it may or may not fit.
 
@@ -805,21 +799,21 @@ Each of these consequences depends on the foundational insight that computation 
 \begin{itemize}
 \item \textbf{Programming Language Theory:} Type systems, operational semantics, compiler correctness --- all grounded in formal models of computation. The $\lambda$-calculus is the assembly language of PL theory. The simply typed $\lambda$-calculus (Church 1940) is the foundation of modern type systems; System F (Girard 1972) extends it to parametric polymorphism, the basis of generics in Java, C++, and Rust.
 
-\item \textbf{Quantum Computation:} The quantum Turing machine (Deutsch 1985) and quantum circuit model extend Turing's framework. The \emph{Extended Church-Turing Thesis} (that any reasonable physical computation can be efficiently simulated by a probabilistic TM) is challenged by quantum computers --- but the \emph{original} CTT (what is computable at all) still holds. Shor's algorithm (1994) factors integers in polynomial time --- a task believed to be intractable for classical computers --- demonstrating that quantum computation changes efficiency, not computability.
+\item \textbf{Quantum Computation:} The quantum Turing machine (Deutsch 1985) and quantum circuit model extend Turing's framework. The \emph{Extended Church--Turing Thesis} (that any reasonable physical computation can be efficiently simulated by a probabilistic TM) is challenged by quantum computers. Standard quantum computation is nevertheless Turing-computable, so the known difference concerns efficiency rather than computability. Shor's algorithm (1994) factors integers in polynomial time on a fault-tolerant quantum computer, a task believed to be classically intractable in the relevant regimes.
 
 \item \textbf{Verification and Synthesis:} Model checking, theorem proving, program synthesis --- all treat programs as mathematical objects whose properties can be algorithmically analyzed. The universal machine is now a \emph{verifier}. Tools like Coq, Isabelle, and Lean allow mathematicians to write formal proofs verified by machines --- realizing Turing's vision of computation as the arbiter of mathematical truth.
 
 \item \textbf{Biological Computation:} DNA computing (Adleman 1994), membrane computing (P\u{a}un 2000), neural computation --- all analyzed through the lens of Turing-equivalent (or sub-Turing) models. Adleman's experiment solved a 7-city instance of the Hamiltonian path problem using DNA molecules, demonstrating that computation is not restricted to silicon.
 
-\item \textbf{Blockchain and Smart Contracts:} The Ethereum Virtual Machine is a Turing-complete (bounded) state machine. ``Code is law'' only makes sense because computation is a precisely defined, deterministic process. Smart contracts executed on a blockchain are the closest practical realization of the Universal Turing Machine: a program that runs unchanged on a distributed network, producing deterministic outputs from deterministic inputs.
+\item \textbf{Blockchain and Smart Contracts:} The Ethereum Virtual Machine is a Turing-complete instruction model subject to finite gas and resource limits on each execution. Smart contracts provide one practical example of deterministic programs replicated across a distributed network, although consensus rules, external inputs, upgrades, and legal interpretation all affect their behavior.
 
-\item \textbf{Compiler Bootstrapping:} A compiler for language $L$ written in $L$ --- the self-hosting pattern enabled by universality. The first C compiler (Kernighan and Ritchie, 1973) was written in C. The GNU Compiler Collection (GCC) compiles C using a C compiler. Rust's bootstrap chain (OCaml $\to$ Rust) relies on the same principle. Bootstrapping is a practical consequence of the universal machine: once we have a minimal implementation, we can use it to build richer implementations.
+\item \textbf{Compiler Bootstrapping:} A compiler for language $L$ written in $L$ is a self-hosting pattern enabled by universality. Early C compilers used lower-level implementation languages before later versions were rewritten or bootstrapped in C. The GNU Compiler Collection (GCC) can compile C using a C compiler, and Rust's bootstrap chain (OCaml $\to$ Rust) relies on the same principle. Bootstrapping is a practical consequence of a general-purpose machine: once we have a minimal implementation, we can use it to build richer implementations.
 
 \item \textbf{Meta-circular Evaluators:} ``eval'' in Lisp, the SECD machine (Landin 1964), PyPy (Python in Python) --- universal machines in their own languages. A meta-circular evaluator is a Universal Turing Machine written in the language it interprets. This is the ultimate expression of the stored-program concept: the interpreter is both program and data.
 
 \item \textbf{Hypercomputation Models:} Infinite time Turing machines (Hamkins-Lewis 2000), oracle machines (Turing 1939), trial-and-error predicates (Putnam 1965) --- exploring the boundary of the CTT. These models ask: what if we relax the constraints of the Turing machine (finite time, finite memory at each step)? They provide a rich taxonomy of ``beyond Turing'' computation, though whether any physical system realizes them remains speculative.
 
-\item \textbf{Computational Biology:} The genome is a digital program (string over $\{A, C, G, T\}$), the ribosome is a reader/executor, and evolution is a stochastic optimization algorithm. This analogy --- made precise by Turing's definition --- has transformed biology into an information science. The Human Genome Project, CRISPR gene editing, and computational drug design all depend on the view of DNA as executable code.
+\item \textbf{Computational Biology:} The genome can be modeled as a digital sequence over $\{A, C, G, T\}$, the ribosome as a molecular translation system, and evolution as a stochastic search process. These are useful analogies and computational models, not consequences of Turing's definition. The Human Genome Project, CRISPR gene editing, and computational drug design all use computation to analyze biological systems.
 \end{itemize}
 
 \begin{itemize}
@@ -967,11 +961,11 @@ Implement a Turing machine that recognizes the language $\{0^n 1^n \mid n \geq 0
 1935 & Kleene defines general recursive functions \\ \hline
 1936 & Turing's ``On Computable Numbers''; Turing machines, Universal TM, halting problem \\ \hline
 1936 & Post publishes canonical systems; independent formulation \\ \hline
-1937 & Turing proves equivalence of TM and $\lambda$-calculus (PhD thesis under Church) \\ \hline
+1936--38 & Church and Turing establish equivalent models of effective computation; Turing completes his PhD under Church \\ \hline
 1943 & McCulloch-Pitts neural networks (finite automata) \\ \hline
 1945 & Von Neumann's EDVAC report; stored-program architecture \\ \hline
 1950 & Turing's ``Computing Machinery and Intelligence''; Turing Test \\ \hline
-1956 & Shannon's 2-state, 2-symbol UTM; birth of artificial intelligence (Dartmouth workshop) \\ \hline
+1956 & Shannon's small-universal-machine bounds; Dartmouth workshop and the birth of the field called artificial intelligence \\ \hline
 1962 & Minsky's 4-state, 7-symbol UTM \\ \hline
 1963 & Shepherdson-Sturgis register machines \\ \hline
 1965 & Hartmanis-Stearns: Time/Space complexity classes; computational complexity born \\ \hline

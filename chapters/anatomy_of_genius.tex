@@ -31,7 +31,7 @@ We argue for a middle path: breakthroughs are culturally contingent in their \em
 
 \item \textbf{Historical Contingency:} Each breakthrough depended on specific people, times, technologies, accidents. The ``great man'' view says patterns are illusions; only individuals matter. Turing's homosexuality and wartime context, Shannon's solitude at Bell Labs, G\"odel's Viennese circle these contingencies seem essential, not incidental.
 
-\item \textbf{Survivorship Bias:} We only see the breakthroughs that succeeded. For every Turing, there were thousands who failed. For every Shannon, there were engineers who never asked the question differently. The failures leave no trace we cannot study their patterns to discover what distinguishes success from failure.
+\item \textbf{Survivorship Bias:} We only see the breakthroughs that succeeded. For every Turing, there were thousands who failed. For every Shannon, there were engineers who never asked the question differently. The failures leave little trace, so we must be cautious when inferring which patterns distinguish success from failure.
 
 \item \textbf{Reductionism Fear:} Analyzing genius feels like dissecting a joke you kill the magic. The creative leap is, by definition, \emph{unpredictable}. Finding patterns might be a category error. Creativity researchers since Wallas (1926) have struggled to operationalize ``illumination'' without trivializing it.
 \end{enumerate}
@@ -59,7 +59,7 @@ The question of whether breakthroughs share structure mirrors the question of wh
 
 \item \textbf{2000s:} Network science of innovation (Uzzi, Jones, Evans) recombinant novelty, team structure, citation patterns. Uzzi et al. showed that the most impactful scientific papers combine highly conventional combinations with atypical ones ``novel combinations of familiar components.''
 
-\item \textbf{2010s:} AI creativity (AlphaGo Move 37, AlphaFold, LLMs) machines making ``leaps.'' Move 37 in game 2 of AlphaGo vs.\ Lee Sedol was described by experts as ``not a human move'' a genuinely novel strategy discovered by machine search. This challenges the assumption that creativity requires consciousness.
+\item \textbf{2010s:} AI creativity (AlphaGo Move 37, AlphaFold, LLMs) machines making ``leaps.'' Move 37 in game 2 of AlphaGo vs.\ Lee Sedol was described by experts as ``not a human move'' and was later analyzed as a strategically novel choice discovered by machine search. This challenges the assumption that creativity requires consciousness.
 
 \item \textbf{2020s:} Mechanistic interpretability of neural networks reverse-engineering how models ``think.'' If we can understand representations inside LLMs, we may discover new patterns of machine creativity that inform human creativity.
 \end{itemize}
@@ -72,7 +72,7 @@ The history of creativity research shows a pendulum: from romanticism (genius is
 \section{The Mental Leaps: Nine Recurring Patterns}
 \label{sec:anatomy:patterns}
 
-Across our sixteen chapters, nine cognitive moves appear again and again. They are not steps in a linear process they are \emph{tools} that breakthrough thinkers reach for. The patterns form a toolkit, not a recipe. A single breakthrough may use multiple patterns simultaneously, and the same pattern may manifest differently across domains.
+Across our sixteen chapters, nine cognitive moves appear again and again. They are not steps in a linear process; they are \emph{tools} that breakthrough thinkers reach for. The patterns form a toolkit, not a recipe. A single breakthrough may use multiple patterns simultaneously, and the same pattern may manifest differently across domains.
 
 \subsection{1. Change the Representation}
 \label{sec:anatomy:repr}
@@ -90,15 +90,15 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 
 \item \textbf{Graph Centrality (Case Study):} Influence $\to$ principal eigenvector of adjacency matrix. Circular definition ``influential people are connected to other influential people'' $\to$ linear algebra fixed point.
 
-\item \textbf{FFT (Case Study):} Time-domain signal $\to$ frequency domain. Convolution ($O(n^2)$) becomes pointwise multiplication ($O(n)$). The Fourier basis diagonalizes the convolution operator.
+\item \textbf{FFT (Case Study):} Time-domain signal $\to$ frequency domain. After two FFTs and an inverse FFT, convolution can be computed in $O(n\log n)$ rather than the naive $O(n^2)$ time. The Fourier basis diagonalizes the convolution operator.
 
-\item \textbf{Kalman Filter (Case Study):} Full Bayesian posterior $\to$ mean + covariance. The Gaussian is its own conjugate prior; the posterior needs only two parameters.
+\item \textbf{Kalman Filter (Case Study):} In a linear--Gaussian state-space model, the full Bayesian posterior is represented by its mean and covariance. This finite-dimensional closure is model-dependent; nonlinear or non-Gaussian systems generally require approximations or richer representations.
 
 \item \textbf{Backpropagation (Case Study):} Chain rule of calculus $\to$ layered computational graph. The error ``signal'' flows backward through the network, decomposing a global optimization into local gradient computations.
 
-\item \textbf{CRISPR (Case Study):} Protein engineering for each target $\to$ RNA-guided programmable nuclease. The protein (Cas9) is fixed; only the RNA guide changes. A hard biochemical problem becomes an easy information problem.
+\item \textbf{CRISPR (Case Study):} Protein engineering for each target $\to$ RNA-guided programmable nuclease. The protein (Cas9) can be reused while the guide sequence changes, making targeting more programmable; delivery, off-target effects, and repair outcomes remain substantial biological engineering problems.
 
-\item \textbf{Simplex Algorithm (Case Study):} Optimization over continuous space $\to$ vertex-walking on a polytope. The optimal solution lies at a vertex; the algorithm moves from vertex to vertex along edges of decreasing cost.
+\item \textbf{Simplex Algorithm (Case Study):} Optimization over continuous space $\to$ vertex-walking on a polytope. When a feasible bounded LP has an attained optimum, some optimum occurs at a vertex; the algorithm moves between basic feasible solutions, subject to degeneracy and pivot-rule issues.
 
 \item \textbf{Lempel-Ziv (Ch. 5):} Variable-length codes $\to$ dictionary-based compression. Instead of assigning codes to symbols, build a dictionary of repeated substrings and encode pointers.
 
@@ -116,15 +116,15 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 
 \item \textbf{FLP (Ch. 13):} Deterministic async consensus impossible $\to$ Randomized consensus, partial synchrony, failure detectors. The FLP impossibility theorem (1985) seemed to doom distributed consensus, yet real systems (Paxos, Raft, Bitcoin) achieve it by weakening assumptions.
 
-\item \textbf{Rice's Theorem (Ch. 4):} All semantic properties undecidable $\to$ Type systems (syntactic approximations), model checking (finite state). The price of Rice's theorem is that all static analyses are either incomplete or unsound; the art is choosing which tradeoff to make.
+\item \textbf{Rice's Theorem (Ch. 4):} Nontrivial semantic properties of programs are undecidable $\to$ Type systems (syntactic approximations), model checking (finite-state models). For a sound analysis of a sufficiently expressive language, undecidability forces incompleteness for some properties; practical tools choose which cases to cover and which guarantees to provide.
 
 \item \textbf{Cryptography (Ch. 10):} Perfect secrecy impossible for long messages $\to$ Computational secrecy (one-way functions). Shannon proved that the one-time pad is information-theoretically secure but requires keys as long as the message. Computational secrecy accepts tiny (negligible) breach probability.
 
-\item \textbf{G\"odel (Ch. 3):} Complete, consistent formal system of arithmetic impossible $\to$ Transfinite reasoning (Gentzen), partial consistency proofs. The second incompleteness theorem shows that consistency cannot be proved within the system, but can be proved in a stronger system.
+\item \textbf{G\"odel (Ch. 3):} A complete, consistent effective formal system containing arithmetic is impossible $\to$ stronger systems and relative or partial consistency proofs. Gentzen's transfinite-induction argument establishes $\mathsf{Con}(\mathsf{PA})$ in a stronger metatheory; it does not make PA complete.
 
-\item \textbf{Shannon (Ch. 5):} Zero-error capacity $\to$ $\epsilon$-error capacity. The channel coding theorem shows that vanishing error is possible below capacity, but zero error requires zero rate.
+\item \textbf{Shannon (Ch. 5):} Zero-error capacity $\to$ $\epsilon$-error capacity. The channel coding theorem shows that vanishing error is possible below the appropriate capacity, while zero-error capacity is a separate channel invariant that can be strictly smaller and can be positive for some channels.
 
-\item \textbf{PAC Learning (Ch. 8):} Exact concept learning is NP-hard in general $\to$ Probably Approximately Correct learning. Valiant accepted that we cannot learn concepts exactly, but can learn them ``with high probability'' and ``approximate correctness.''
+\item \textbf{PAC Learning (Ch. 8):} Exact identification can be computationally or statistically demanding in many concept classes $\to$ Probably Approximately Correct learning. PAC learning explicitly trades exact identification for a distributional error guarantee and a confidence parameter; it does not imply that every concept class is efficiently learnable.
 
 \item \textbf{Zero-Knowledge (Ch. 11):} Trivial zero-knowledge for all of NP seemed impossible $\to$ GMW protocol using commitment and interaction. The impossibility of non-interactive ZK for all NP (without OWFs) led to interactive ZK protocols.
 
@@ -146,7 +146,7 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 
 \item \textbf{Rabin (Ch. 13):} Randomized Byzantine agreement with expected constant rounds. The coin flip replaces the need for synchrony.
 
-\item \textbf{Miller-Rabin (Ch. 10):} Probabilistic primality testing determines primality with error probability $< 2^{-k}$ in $O(k \log^3 n)$ time. The deterministic AKS algorithm (2003) later showed primality is in P, but Miller-Rabin remains the practical choice.
+\item \textbf{Miller-Rabin (Ch. 10):} Probabilistic primality testing has exponentially decreasing error under independent random-base trials, with running time polynomial in the number of trials and $\log n$. The deterministic AKS algorithm (2002) later showed primality is in P, but Miller--Rabin remains widely used in practice.
 
 \item \textbf{Solovay-Strassen (Ch. 10):} The first randomized primality test, using Euler's criterion and quadratic residues.
 
@@ -158,7 +158,7 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 
 \item \textbf{Count-Min Sketch:} Random hash functions map items to counters. The randomness ensures that collisions are rare and estimation errors are bounded.
 
-\item \textbf{Bloom Filters (Case Study):} $k$ independent hash functions map each element to $k$ bits. The false positive rate $(1 - e^{-kn/m})^k$ is controlled by the ratio of hash functions to bits.
+\item \textbf{Bloom Filters (Case Study):} $k$ suitably independent hash functions map each element to $k$ positions in a bit array. Under the usual uniform-hashing approximation, the false-positive rate is approximately $(1 - e^{-kn/m})^k$; real rates depend on hash quality, load, and implementation.
 
 \item \textbf{Differential Privacy (Ch.~\ref{ch:dp}):} Randomized response adds calibrated noise. The Laplace mechanism adds noise $\text{Lap}(\Delta f / \epsilon)$ to the query output, providing $\epsilon$-differential privacy.
 
@@ -210,17 +210,17 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 \textbf{The Move:} ``Always correct'' is too strong. ``Correct with probability $1-\epsilon$'' unlocks new possibilities.
 
 \begin{itemize}
-\item \textbf{Shannon (Ch. 5):} Zero-error capacity $<$ $\epsilon$-error capacity (channel coding theorem). The capacity-achieving codes have vanishing error probability; zero error requires infinite blocks or zero rate.
+\item \textbf{Shannon (Ch. 5):} Zero-error capacity can be smaller than $\epsilon$-error capacity (channel coding theorem). Capacity-achieving codes in the usual setting have vanishing error probability; requiring literally zero error is a different, channel-dependent constraint and need not force zero rate in every channel.
 
 \item \textbf{Interactive Proofs (Ch. 12):} IP = PSPACE interaction + randomness = exponential power. The verifier is probabilistic polynomial time; soundness and completeness have error bounds.
 
 \item \textbf{PCP Theorem (Ch. 9):} Verifier reads $O(1)$ bits, error $\epsilon$. Proofs can be probabilistically checked by examining a constant number of bits.
 
-\item \textbf{Nakamoto Consensus (Ch. 13):} Probabilistic finality, not deterministic. A Bitcoin transaction is ``confirmed'' after $k$ blocks, but there is always a vanishing probability of reorganization.
+\item \textbf{Nakamoto Consensus (Ch. 13):} Under its synchrony, participation, and honest-majority assumptions, Bitcoin offers probabilistic rather than deterministic finality. A transaction buried under $k$ blocks has a decreasing reorganization probability under the standard chain-growth analysis; the probability is not literally zero.
 
 \item \textbf{Bloom Filters (Case Study):} False positives are allowed; false negatives are not. This asymmetric error model makes Bloom filters extremely space-efficient $O(\log 1/\epsilon)$ bits per element.
 
-\item \textbf{Count-Min Sketch (Case Study):} Approximate data structures. Count-Min guarantees $\sum_{j \neq i} a_j / w$ error with probability $1 - \delta$.
+\item \textbf{Count-Min Sketch (Case Study):} Approximate data structures. For nonnegative frequencies and width $w$, the estimate is an upper bound and, with the usual choice $w=\lceil e/\epsilon\rceil$ and $d=\lceil\ln(1/\delta)\rceil$ independent hash rows, satisfies $\tilde f_i\le f_i+\epsilon\|f\|_1$ with probability at least $1-\delta$ for a fixed query.
 
 \item \textbf{PAC Learning (Ch. 8):} Probably Approximately Correct. The learner outputs a hypothesis that is approximately correct with high probability. Both error parameters ($\epsilon, \delta$) are adjustable.
 
@@ -228,12 +228,12 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 
 \item \textbf{Miller-Rabin (Ch. 10):} Error probability $< 1/4$ per iteration, reducible to $< 2^{-k}$ by $k$ iterations. The probability that a composite number passes all $k$ tests decreases exponentially.
 
-\item \textbf{Simplex Algorithm (Case Study):} Worst-case exponential but average-case polynomial. The probability that a randomly perturbed LP requires many simplex iterations is exponentially small.
+\item \textbf{Simplex Algorithm (Case Study):} Worst-case exponential, yet often effective in practice. Polynomial or smoothed bounds require a specified pivot rule and an explicit input or perturbation model; they are not a universal average-case theorem for every simplex implementation.
 
 \item \textbf{LDPC Codes (Ch. 6):} Belief propagation decoding is not guaranteed to converge to the true codeword, but for carefully designed code ensembles, the error probability vanishes as block length grows.
 \end{itemize}
 
-\textbf{Pattern:} \emph{Probabilistic correctness is a strictly larger class than deterministic correctness.} The gap is where breakthroughs live.
+\textbf{Pattern:} \emph{Randomization can enable algorithms and proof techniques unavailable to deterministic methods.} Whether it yields strict class separations is often open.
 \subsection{6. Introduce Abstraction Layers}
 \label{sec:anatomy:abstraction}
 
@@ -290,11 +290,11 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 
 \item \textbf{Backpropagation (Case Study):} Any differentiable model $\to$ backpropagation. The chain rule is universal: any composition of differentiable functions can be differentiated by backprop. Modern autograd systems automate this reduction.
 
-\item \textbf{CRISPR (Case Study):} Any gene edit $\to$ design gRNA. The hard part (Cas9 protein) is reused; only the easy part (RNA) changes. This is the defining characteristic of a platform technology.
+\item \textbf{CRISPR (Case Study):} Many targeting tasks $\to$ design a guide RNA while reusing a nuclease platform. This makes targeting programmable, but guide design, delivery, off-target effects, and repair outcomes remain nontrivial.
 
 \item \textbf{Linear Programming (Case Study):} Any problem that can be expressed as linear constraints $\to$ LP. Dantzig's simplex algorithm solves all such problems; the LP formulation itself is the reduction step.
 
-\item \textbf{Transformer (Case Study):} Any NLP task $\to$ next-token prediction. Translation, summarization, question answering, code generation all are reduced to the same autoregressive language modeling objective.
+\item \textbf{Transformer (Case Study):} Many NLP tasks $\to$ sequence-prediction objectives. Translation, summarization, question answering, and code generation can often be trained or prompted through language-modeling interfaces, although task-specific objectives and architectures remain important.
 \end{itemize}
 
 \textbf{Pattern:} \emph{Reduction is translation.} Translation of Problem A into Problem B reveals understanding of both. The ``complete'' problems are the \emph{universal languages} of their domains.
@@ -314,7 +314,7 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 
 \item \textbf{Chaitin (Ch. 7):} ``Randomness'' $\to$ $K(x) \ge |x| - c$. A string is random if it has no description shorter than itself. Kolmogorov complexity $K(x)$ is the length of the shortest program outputting $x$.
 
-\item \textbf{Differential Privacy (Ch.~\ref{ch:dp}):} ``Privacy'' $\to$ $\Pr[\mathcal{M}(D) \in S] \le e^\epsilon \Pr[\mathcal{M}(D') \in S]$. The formalization bounds the information leakage caused by any single individual's data.
+\item \textbf{Differential Privacy (Ch.~\ref{ch:dp}):} ``Privacy'' $\to$ $\Pr[\mathcal{M}(D) \in S] \le e^\epsilon \Pr[\mathcal{M}(D') \in S]$. The formalization bounds the change in output likelihoods between neighboring datasets; the resulting inferential leakage depends additionally on the prior and mechanism.
 
 \item \textbf{PAC Learning (Ch. 8):} ``Learning'' $\to$ For all distributions $D$, with probability $1-\delta$, output $h$ such that $\Pr_{x \sim D}[h(x) \neq c(x)] < \epsilon$. The definition captured what it meant to learn from examples.
 
@@ -332,13 +332,13 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 \textbf{The Move:} Amidst complexity, something stays constant. Find it.
 
 \begin{itemize}
-\item \textbf{Physics/Information (Ch. 5, 7):} Entropy, information, Kolmogorov complexity conserved under unitary evolution. The second law of thermodynamics: entropy never decreases. The data processing inequality: information cannot increase through local operations.
+\item \textbf{Physics/Information (Ch. 5, 7):} Von Neumann entropy is conserved under closed-system unitary evolution, while thermodynamic entropy is nondecreasing under the usual macroscopic assumptions. Kolmogorov complexity is a different, description-dependent notion and is not generally conserved. The data processing inequality says that a specified statistical information measure cannot increase under local post-processing.
 
 \item \textbf{Markov Chains (Case Study):} Probability mass conserved in random walk ($\sum \pi_i = 1$). The stationary distribution $\pi$ satisfies $\pi = \pi M$, a fixed point of the Markov chain. Teleportation introduces a uniform component that ensures uniqueness.
 
 \item \textbf{Consensus (Ch. 13):} Quorum intersection ($2f+1$ out of $3f+1$). Any two quorums intersect in at least one correct process. This invariant is the backbone of all Byzantine fault-tolerant protocols.
 
-\item \textbf{Cryptography (Ch. 10):} Hardness assumptions (factoring, DLP, LWE) as ``conserved difficulty.'' If factoring is hard, RSA is secure. The security proof is a reduction: break RSA $\Rightarrow$ factor $N$. Difficulty is conserved under reduction.
+\item \textbf{Cryptography (Ch. 10):} Hardness assumptions (factoring, DLP, LWE) as ``conserved difficulty.'' Security proofs reduce a successful attack on a construction to solving an assumed-hard problem, but the reduction and exact security notion must be checked for each scheme; factoring hardness alone is not a blanket proof that every RSA use is secure.
 
 \item \textbf{Complexity (Ch. 8):} Hierarchy theorems more time/space $\to$ strictly more power. The separation invariant: $\mathsf{DTIME}(t_1) \subsetneq \mathsf{DTIME}(t_2)$ when $t_2$ grows sufficiently faster than $t_1$.
 
@@ -350,11 +350,11 @@ Across our sixteen chapters, nine cognitive moves appear again and again. They a
 
 \item \textbf{Hash Tables (Case Study):} Load factor $\alpha = n/m$ controls expected performance. Under simple uniform hashing, expected probes for a search is $O(1/(1-\alpha))$. The load factor is the conserved quantity linking memory to performance.
 
-\item \textbf{Backpropagation (Case Study):} The loss function decreases monotonically for sufficiently small learning rates (gradient descent). The gradient points in the direction of steepest descent; this local invariant guarantees convergence to a local minimum.
+\item \textbf{Backpropagation (Case Study):} Under smoothness assumptions and a suitable step-size rule, gradient descent can decrease the loss and converge to stationary points. The gradient is the local steepest-descent direction, but this does not by itself guarantee convergence to a local minimum in a nonconvex neural-network objective.
 
-\item \textbf{G\"odel (Ch. 3):} The consistency of a formal system is equivalent to the existence of a model. $\text{Con}(T) \iff T$ has a model. This deep invariant links proof theory to model theory.
+\item \textbf{G\"odel (Ch. 3):} For a first-order theory $T$, consistency is equivalent to having a model by the completeness theorem. This assumes the usual classical first-order setting and links proof theory to model theory.
 
-\item \textbf{CRISPR (Case Study):} Watson-Crick base pairing rules (A-U, C-G) are the conserved thermodynamic quantity. The specificity of CRISPR targeting is governed by the free energy of RNA-DNA hybridization.
+\item \textbf{CRISPR (Case Study):} Complementary base pairing (with the RNA--DNA pairing convention distinguished from RNA--RNA pairing) and hybridization thermodynamics constrain targeting. Specificity is influenced by guide sequence, mismatch position, local chromatin, and cellular context, not by hybridization free energy alone.
 \end{itemize}
 
 \textbf{Pattern:} \emph{Invariants are the skeleton of a theory.} They constrain what's possible and guide the construction.
@@ -472,11 +472,11 @@ The table also suggests a \emph{completeness} conjecture: perhaps every breakthr
 
 \item \textbf{Foundation Models as Universal Reducers:} ``Any task $\to$ next-token prediction'' (Pattern 7 at scale). The Transformer (Pattern 8 formalization of attention) trained on next-token prediction (Pattern 5 probabilistic) achieves zero-shot generalization across tasks. This is reduction at an unprecedented scale.
 
-\item \textbf{Differentiable Everything:} Pattern 1 (change representation) + Pattern 9 (gradient as invariant). Make any computation differentiable, then optimize it. Differentiable physics, differentiable rendering, differentiable programming the gradient becomes the universal learning signal.
+\item \textbf{Differentiable Programming:} Pattern 1 (change representation) + Pattern 9 (gradient as invariant). Where a computation admits a useful differentiable surrogate or relaxation, automatic differentiation can expose gradients for optimization. Differentiable physics, rendering, and programming illustrate the approach; not every discrete or discontinuous computation has a faithful differentiable form.
 
 \item \textbf{Quantum Computing:} Pattern 8 (formalize computation as unitary evolution) + Pattern 9 (conserved probability amplitude). Quantum algorithms (Shor, Grover) exploit interference and superposition new representations enabled by the quantum mechanical substrate.
 
-\item \textbf{Federated Learning and On-Device AI:} Pattern 12 (distributed computation) + Pattern 7 (reduce local updates to global model). Data never leaves the device; only gradient updates are aggregated. Privacy is achieved through decentralization plus differential privacy (Pattern 5).
+\item \textbf{Federated Learning and On-Device AI:} Pattern 12 (distributed computation) + Pattern 7 (reduce local updates to a global model). In a federated design, raw data may remain on devices while updates are aggregated, but updates can leak information; privacy requires explicit protections such as secure aggregation and, where appropriate, differential privacy.
 
 \item \textbf{Tokenized Economies and Mechanism Design:} Pattern 4 (self-referential incentives) + Pattern 12 (distributed consensus). Smart contracts encode rules that govern their own execution. Mechanism design uses cryptographic incentives to align individual and collective behavior.
 \end{itemize}
@@ -513,13 +513,13 @@ The FFT reduced DFT computation from $O(n^2)$ to $O(n \log n)$, enabling digital
 \begin{itemize}
 \item \textbf{Pattern 1 (Change Representation):} Time-domain signal $\to$ frequency domain. The convolution theorem turns convolution ($O(n^2)$) into pointwise multiplication ($O(n)$). More deeply, the Fourier basis $\{e^{2\pi i k n / N}\}$ diagonalizes the convolution operator: $\mathcal{F}(f * g) = \mathcal{F}(f) \cdot \mathcal{F}(g)$.
 
-\item \textbf{Pattern 2 (Accept Impossibility):} Exact DFT for non-power-of-two sizes requires padding or mixed-radix accept approximate or composite-size algorithms. The Cooley-Tukey algorithm factorizes $N = N_1 N_2$, handling composite sizes efficiently.
+\item \textbf{Pattern 2 (Accept Impossibility):} A radix-2 implementation is specialized to power-of-two sizes, but mixed-radix Cooley--Tukey factorizations handle many composite sizes; padding is another practical option, while prime-size transforms require other algorithms or a different factorization strategy. The key is to match the decomposition to the transform size rather than assume one radix fits every case.
 
 \item \textbf{Pattern 4 (Self-Reference):} The recursive divide-and-conquer structure: DFT of size $n$ is expressed in terms of DFTs of size $n/2$. The algorithm \emph{is} its own subproblem. Mathematically, $F_N = (F_{N/2} \oplus F_{N/2}) \cdot T \cdot P$, where $T$ is the twiddle-factor diagonal matrix and $P$ is the bit-reversal permutation.
 
 \item \textbf{Pattern 6 (Abstraction Layer):} The butterfly diagram = computational primitive. Each butterfly computes $a' = a + \omega^k b$, $b' = a - \omega^k b$ for twiddle factor $\omega^k$. The FFT \emph{is} the layer between time and frequency domains.
 
-\item \textbf{Pattern 7 (Reduction):} Any convolution $\to$ FFT. The FFT is the ``complete'' algorithm for frequency analysis. The reduction turned $O(n^2)$ convolution into $O(n \log n)$ multiplication in frequency space.
+\item \textbf{Pattern 7 (Reduction):} Any convolution $\to$ FFT. The FFT is a central algorithm for efficient frequency analysis. The reduction turns $O(n^2)$ convolution into $O(n \log n)$ multiplication in frequency space (with the usual padding and transform-size conventions).
 
 \item \textbf{Pattern 8 (Formalize):} The Cooley-Tukey paper gave the first clear algebraic formulation of the decimation-in-time (DIT) and decimation-in-frequency (DIF) factorizations. The DFT matrix $F_N$ with entries $F_N(j,k) = \omega_N^{jk}$ is factorized recursively.
 
@@ -536,20 +536,20 @@ The FFT didn't just speed up a computation it changed the representation in whic
 
 \subsection{Case Study 2: The Kalman Filter (1960)}
 
-The Kalman filter gives the optimal recursive estimator for linear dynamical systems with Gaussian noise. Used in Apollo guidance, GPS, robotics, econometrics, and every tracking system. Rudolf Kalman recognized that the Bayesian filtering recursion has a closed form when all distributions are Gaussian.
+The Kalman filter gives the optimal linear-MMSE (and, under the stated linear-Gaussian model, MMSE) recursive estimator. It has been used in Apollo guidance, GPS, robotics, econometrics, and many tracking systems. Rudolf Kalman recognized that the Bayesian filtering recursion has a closed form when the relevant distributions are Gaussian.
 
 \begin{itemize}
 \item \textbf{Pattern 1 (Change Representation):} Recursive Bayesian update $\to$ mean + covariance. The posterior distribution $p(x_k | y_{1:k})$ is fully characterized by its first two moments $(\hat{x}_{k|k}, P_{k|k})$ a \emph{sufficient statistic} for the Gaussian family.
 
 \item \textbf{Pattern 2 (Accept Impossibility):} Exact nonlinear filtering is intractable (Fokker-Planck PDE requires solving a partial differential equation over the entire state space). Kalman accepted linear/Gaussian assumption to get a closed-form solution.
 
-\item \textbf{Pattern 3 (Randomness):} The process noise $w_k \sim \mathcal{N}(0, Q_k)$ and measurement noise $v_k \sim \mathcal{N}(0, R_k)$ are the \emph{resource} that makes the system observable. Without noise, the filter would have no uncertainty to update.
+\item \textbf{Pattern 3 (Randomness):} The process noise $w_k \sim \mathcal{N}(0, Q_k)$ and measurement noise $v_k \sim \mathcal{N}(0, R_k)$ are part of the probabilistic model for uncertainty. Observability is a structural property of the dynamics and observation pair $(A,H)$; even with zero noise, the filter remains a state-estimation recursion, although its covariance may collapse.
 
 \item \textbf{Pattern 4 (Self-Reference):} The prediction step projects the current estimate forward through the dynamics: $\hat{x}_{k|k-1} = A\hat{x}_{k-1|k-1} + Bu_k$. The update step corrects using the measurement: $\hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k(y_k - H\hat{x}_{k|k-1})$. The filter \emph{talks to itself}: today's posterior is tomorrow's prior.
 
 \item \textbf{Pattern 5 (Probabilistic):} Output is a distribution $(\hat{x}, P)$, not a point estimate. The Kalman gain $K_k = P_{k|k-1}H^T(H P_{k|k-1}H^T + R_k)^{-1}$ optimally balances prediction and measurement uncertainty.
 
-\item \textbf{Pattern 6 (Abstraction Layer):} The Kalman filter is a \emph{recursive estimator} a layer between raw measurements and state estimates. The user provides dynamics $(A, B, H, Q, R)$; the filter outputs optimal estimates.
+\item \textbf{Pattern 6 (Abstraction Layer):} The Kalman filter is a \emph{recursive estimator} a layer between raw measurements and state estimates. The user provides dynamics $(A, B, H, Q, R)$; under the linear-Gaussian model, the filter outputs MMSE estimates.
 
 \item \textbf{Pattern 7 (Reduction):} Any linear-Gaussian estimation problem $\to$ Kalman filter. The Riccati equation is the ``hard core'' solving $P_{k|k-1} = AP_{k-1|k-1}A^T + Q_k$ and $P_{k|k} = (I - K_kH)P_{k|k-1}$.
 
@@ -575,7 +575,7 @@ The key insight of the Kalman filter was recognizing that the \emph{mean and cov
 
 \subsection{Case Study 3: CRISPR-Cas9 Gene Editing (2012)}
 
-CRISPR transformed biology by making genome editing precise, cheap, and accessible. Nobel Prize 2020 (Charpentier, Doudna). The system exploits a bacterial adaptive immune mechanism: CRISPR arrays store spacer sequences derived from viral DNA, and Cas9 uses the corresponding RNA guides to cleave matching DNA.
+CRISPR transformed biology by making programmable genome editing more accessible and, in many workflows, more targeted than earlier nuclease platforms; precision, cost, and accessibility remain context-dependent. Nobel Prize 2020 (Charpentier, Doudna). The system exploits a bacterial adaptive immune mechanism: CRISPR arrays store spacer sequences derived from viral DNA, and Cas9 uses the corresponding RNA guides to cleave matching DNA.
 
 \begin{itemize}
 \item \textbf{Pattern 1 (Change Representation):} Gene editing $\to$ RNA-guided DNA targeting. The ``program'' is a 20-nucleotide RNA sequence \emph{software} for the genome. Instead of engineering a new protein for each target, you simply synthesize a new RNA sequence.
@@ -584,15 +584,15 @@ CRISPR transformed biology by making genome editing precise, cheap, and accessib
 
 \item \textbf{Pattern 4 (Self-Reference):} The CRISPR system \emph{is} an adaptive immune system: bacteria store viral DNA snippets (spacers) in their own genome, then use them to recognize and cut future infections. The genome \emph{stores its own history} a biological form of memory.
 
-\item \textbf{Pattern 5 (Probabilistic):} Off-target effects are unavoidable but quantifiable. The system works with ``high enough'' specificity. Guide RNA design aims to maximize on-target vs.\ off-target binding free energy differences.
+\item \textbf{Pattern 5 (Probabilistic):} Off-target effects can occur and can be measured or estimated. The system is useful when it achieves sufficiently high, context-dependent specificity. Guide RNA design balances on-target activity against off-target risk.
 
 \item \textbf{Pattern 6 (Abstraction Layer):} CRISPR is a \emph{platform}: Cas9 (engine) + gRNA (program) + PAM (address space). New applications = new gRNAs. The abstraction separated the execution engine from the target specification, enabling countless applications (base editing, prime editing, gene drives, CRISPRi/CRISPRa).
 
-\item \textbf{Pattern 7 (Reduction):} Any gene edit $\to$ design gRNA. The hard part (Cas9 protein) is reused; only the easy part (RNA) changes. This is the defining characteristic of a platform: the difficult component is abstracted away.
+\item \textbf{Pattern 7 (Reduction):} Many targeting tasks $\to$ design a guide RNA while reusing a nuclease platform. The difficult biochemical components are separated from a programmable targeting layer, although the resulting experiments are not automatically easy or predictable.
 
 \item \textbf{Pattern 8 (Formalize):} The PAM requirement (NGG for SpCas9) formalized the ``address space'' of the genome the protospacer adjacent motif is a required sequence context. The seed region (10-12 bases adjacent to PAM) formalized specificity: mismatches in the seed are highly disruptive.
 
-\item \textbf{Pattern 9 (Invariant):} The Watson-Crick base pairing rules are the conserved quantity the thermodynamic driving force that makes recognition specific. The free energy $\Delta G$ of RNA-DNA hybridization determines binding affinity and specificity.
+\item \textbf{Pattern 9 (Invariant):} Watson-Crick base pairing supplies a conserved recognition rule, while hybridization thermodynamics is one contributor to affinity and specificity. Kinetics, mismatch position, chromatin state, and cellular context also affect Cas9 binding and cleavage.
 \end{itemize}
 
 \textbf{Biological Detail:} The CRISPR-Cas9 system comprises two key molecular components: the Cas9 endonuclease and a single guide RNA (sgRNA). The sgRNA contains a 20-nucleotide spacer sequence complementary to the target DNA, plus a scaffold that binds Cas9. Recognition requires a protospacer adjacent motif (PAM, typically 5'-NGG-3' for \emph{Streptococcus pyogenes} Cas9) immediately downstream of the target. Upon binding, Cas9 induces a double-strand break (DSB) 3 base pairs upstream of the PAM. The DSB is repaired by either non-homologous end joining (NHEJ, error-prone, producing indels) or homology-directed repair (HDR, precise, using a donor template). Base editors (2016) and prime editors (2019) extended the platform by fusing Cas9 nickase with deaminases or reverse transcriptases, enabling single-base substitutions without requiring DSBs.
@@ -601,7 +601,7 @@ CRISPR's breakthrough was recognizing that the \emph{genome is programmable} the
 
 \subsection{Case Study 4: The Transformer Architecture (2017)}
 
-The Transformer (Vaswani et al. 2017) replaced RNNs/LSTMs with pure attention, enabling parallel training and scaling to GPT-4, BERT, and modern LLMs. The key insight was that attention alone (without recurrence or convolution) is sufficient to build powerful sequence models.
+The Transformer (Vaswani et al. 2017) introduced a recurrence-free, self-attention-centered architecture that enabled parallel training and helped support the scaling of models such as BERT and modern LLMs. Its key insight was that self-attention can provide effective global communication without recurrence or convolution, while practical Transformers still use feed-forward layers, positional information, normalization, and residual connections.
 
 \begin{itemize}
 \item \textbf{Pattern 1 (Change Representation):} Sequential processing (RNN hidden state) $\to$ \emph{parallel attention over all positions}. The sequence becomes a \emph{set of tokens with pairwise relationships}. Position is encoded explicitly via positional encodings rather than implicitly through recurrence.
@@ -614,29 +614,29 @@ The Transformer (Vaswani et al. 2017) replaced RNNs/LSTMs with pure attention, e
 
 \item \textbf{Pattern 5 (Probabilistic):} The output is a probability distribution over vocabulary via softmax. Beam search and top-k/top-p sampling introduce randomness during generation. The temperature parameter controls the sharpness of the distribution.
 
-\item \textbf{Pattern 6 (Abstraction Layers):} Embedding layer $\to$ Transformer blocks $\to$ output head. Each block: multi-head attention (communication across positions) + position-wise FFN (computation per position) = universal processor. Layer normalization and residual connections ensure stable training.
+\item \textbf{Pattern 6 (Abstraction Layers):} Embedding layer $\to$ Transformer blocks $\to$ output head. Each block: multi-head attention (communication across positions) + position-wise FFN (computation per position) provides a reusable sequence-processing module. Layer normalization and residual connections often improve optimization stability, but do not guarantee stable training for every architecture or training setup.
 
-\item \textbf{Pattern 7 (Reduction):} Any NLP task $\to$ next-token prediction. The ``universal reducer'' translation, summarization, QA, code generation $\to$ language modeling. This reduction is so powerful that it now extends beyond NLP to vision, proteins, audio, and time series.
+\item \textbf{Pattern 7 (Reduction):} Many NLP tasks $\to$ sequence-prediction objectives. Translation, summarization, QA, and code generation can often be expressed through language-modeling interfaces. Related sequence or token-prediction objectives also appear beyond NLP, including in vision, proteins, audio, and time series, but the reduction is not identical for every task.
 
 \item \textbf{Pattern 8 (Formalize):} Attention = $\text{softmax}(QK^T/\sqrt{d_k})V$. The scaling by $\sqrt{d_k}$ prevents softmax saturation. Multi-head attention splits into $h$ heads: $\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)W^O$, where $\text{head}_i = \text{Attention}(QW_i^Q, KW_i^K, VW_i^V)$.
 
-\item \textbf{Pattern 9 (Invariant):} The residual stream ($x \to x + \text{Attention}(x) + \text{FFN}(x)$) preserves information flow. The residual norm grows predictably as $\approx \sqrt{\text{layers}}$ in well-trained models. Layer normalization maintains activation scale.
+\item \textbf{Pattern 9 (Invariant):} The residual stream ($x \to x + \text{Attention}(x) + \text{FFN}(x)$) provides a direct path for information flow. In some analyzed or empirically studied regimes its norm is approximately stable or grows with depth, but no universal $\sqrt{\text{layers}}$ law holds. Layer normalization helps control activation scale.
 \end{itemize}
 
-\textbf{Architectural Detail:} The Transformer uses sinusoidal positional encodings: $PE_{(pos,2i)} = \sin(pos/10000^{2i/d_{\text{model}}})$, $PE_{(pos,2i+1)} = \cos(pos/10000^{2i/d_{\text{model}}})$, which allow the model to generalize to unseen sequence lengths. Multi-head attention typically uses $h = 8$ or $16$ heads, each with dimension $d_k = d_v = d_{\text{model}}/h$, enabling the model to attend to different representation subspaces simultaneously. Layer normalization ($\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sigma} + \beta$) is applied before each sub-layer (pre-norm) or after (post-norm), with pre-norm being more common in modern implementations for training stability.
+\textbf{Architectural Detail:} The original Transformer uses sinusoidal positional encodings: $PE_{(pos,2i)} = \sin(pos/10000^{2i/d_{\text{model}}})$, $PE_{(pos,2i+1)} = \cos(pos/10000^{2i/d_{\text{model}}})$. Their formula is defined beyond the training positions and can support extrapolation to unseen lengths, although successful length generalization is not guaranteed and modern systems also use learned or rotary encodings. Multi-head attention typically uses $h = 8$ or $16$ heads, each with dimension $d_k = d_v = d_{\text{model}}/h$, enabling the model to attend to different representation subspaces simultaneously. Layer normalization ($\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sigma} + \beta$) is applied before each sub-layer (pre-norm) or after (post-norm), with pre-norm being common in modern implementations for training stability.
 
 The Transformer's breakthrough was treating \emph{attention as a differentiable routing mechanism} the representation shift from ``process sequentially'' to ``attend globally'' unlocked parallelism and scaling laws.
 
 \subsection{Case Study 5: The Simplex Algorithm (Dantzig 1947)}
 
-The simplex algorithm solves linear programming problems optimizing a linear objective subject to linear constraints. Dantzig's method walks along the edges of the feasible polytope, increasing the objective at each step, reaching the optimum in finite time. Linear programming became the universal language of optimization.
+The simplex algorithm solves linear programming problems by optimizing a linear objective subject to linear constraints. Dantzig's method walks along edges of the feasible polytope; with a suitable pivot and anti-cycling rule, it terminates at an optimum or detects unboundedness when applicable. Linear programming became a foundational language of optimization.
 
 \begin{itemize}
 \item \textbf{Pattern 1 (Change Representation):} Optimization over continuous space $\to$ vertex-walking on a polytope. The optimal solution lies at a vertex of the feasible polytope $\{x : Ax \le b, x \ge 0\}$, not in the interior. The algorithm moves from vertex to vertex along edges.
 
 \item \textbf{Pattern 2 (Accept Impossibility):} LP was suspected intractable (the computational complexity was unknown until 1979). Dantzig accepted the exponential worst case and designed an algorithm that works superbly in practice. Klee-Minty cubes (1972) showed exponential worst-case, but the smoothed complexity (Spielman-Teng 2004) is polynomial.
 
-\item \textbf{Pattern 3 (Randomness):} Randomized pivot rules (random edge, randomized Bland's rule) avoid pathological pivot sequences. Random perturbation (lexicographic perturbation) resolves degeneracy cycling is broken by small random perturbations.
+\item \textbf{Pattern 3 (Randomness):} Randomized or perturbed pivot rules can help avoid or analyze pathological pivot sequences. Lexicographic perturbation is a deterministic anti-cycling device; random perturbations are a related heuristic, not a universal removal of worst-case behavior.
 
 \item \textbf{Pattern 4 (Self-Reference):} Duality: every primal LP $\min c^T x$ s.t. $Ax \ge b, x \ge 0$ has a dual $\max b^T y$ s.t. $A^T y \le c, y \ge 0$. Weak duality: $c^T x \ge b^T y$ for any feasible primal $x$ and dual $y$. Strong duality: at optimality, $c^T x^* = b^T y^*$. The primal and dual ``talk about each other.''
 
@@ -664,13 +664,13 @@ Backpropagation computes gradients of a loss function with respect to all parame
 \begin{itemize}
 \item \textbf{Pattern 1 (Change Representation):} Chain rule of calculus $\to$ layered computational graph. The network is a composition of differentiable functions: $f(x) = f_L(f_{L-1}(\dots f_1(x)\dots))$. The gradient at layer $\ell$ decomposes as $\partial L/\partial f_\ell = (\partial L/\partial f_{\ell+1}) \cdot (\partial f_{\ell+1}/\partial f_\ell)$.
 
-\item \textbf{Pattern 2 (Accept Impossibility):} Minsky and Papert (1969) argued that single-layer perceptrons cannot learn XOR, implying multi-layer networks were also limited. The field largely abandoned neural networks. Backpropagation showed that multi-layer networks with nonlinear activations can learn any continuous function (universal approximation theorem).
+\item \textbf{Pattern 2 (Accept Impossibility):} Minsky and Papert (1969) showed that single-layer perceptrons cannot represent XOR, highlighting limitations of that model. Backpropagation made multilayer networks trainable in practice; universal-approximation theorems state representational density under assumptions on the domain and activation, not that training will find the desired function efficiently.
 
 \item \textbf{Pattern 3 (Randomness):} Stochastic gradient descent (SGD) introduces randomness through mini-batch sampling, escaping sharp local minima. Random initialization breaks symmetry between hidden units. Dropout (Srivastava et al. 2014) randomly masks neurons during training.
 
 \item \textbf{Pattern 4 (Self-Reference):} The gradient at layer $\ell$ depends on the gradient at layer $\ell+1$. The backward pass is a recursive application of the chain rule each layer's error is computed from the next layer's error. The computation graph ``talks to itself.''
 
-\item \textbf{Pattern 5 (Probabilistic):} SGD is inherently probabilistic mini-batches are random subsets of the training data. The noise in SGD behaves like Langevin diffusion, enabling exploration of the loss landscape. Batch normalization and dropout add additional stochasticity.
+\item \textbf{Pattern 5 (Probabilistic):} SGD is often randomized through mini-batch sampling. In suitable small-step and noise regimes its dynamics can be approximated by diffusion or Langevin-like models, but this is not a universal description. Batch normalization and dropout add further stochasticity.
 
 \item \textbf{Pattern 6 (Abstraction Layer):} Automatic differentiation (autograd) abstracts gradient computation. The programmer defines the forward computation; the framework computes gradients automatically using the chain rule. PyTorch, JAX, and TensorFlow are autograd abstraction layers.
 
@@ -678,21 +678,21 @@ Backpropagation computes gradients of a loss function with respect to all parame
 
 \item \textbf{Pattern 8 (Formalize):} Backpropagation formalized ``learning'' as gradient descent on a loss surface: $w_{t+1} = w_t - \eta \nabla L(w_t)$. The loss $L$ measures prediction error; the gradient points uphill; gradient descent goes downhill.
 
-\item \textbf{Pattern 9 (Invariant):} For sufficiently small learning rates, the loss decreases monotonically: $L(w_{t+1}) \le L(w_t)$. The gradient $\nabla L(w)$ is orthogonal to level sets of $L$, pointing in the direction of steepest ascent.
+\item \textbf{Pattern 9 (Invariant):} For deterministic gradient descent on an $L$-smooth objective, a sufficiently small fixed step size gives a descent guarantee; for example, $\eta \le 1/L$ implies $L(w_{t+1}) \le L(w_t)$. Stochastic updates, momentum, adaptive methods, and nonsmooth or nonconvex effects can violate monotonicity. The gradient $\nabla L(w)$ is orthogonal to regular level sets of $L$, pointing in the direction of steepest ascent.
 \end{itemize}
 
 Backpropagation's breakthrough was recognizing that \emph{the chain rule operates on computation graphs} differentiating a complex function decomposes into local gradient computations at each node, propagated backward.
 
 \subsection{Case Study 7: Hash Tables and Bloom Filters}
 
-Hash tables provide $O(1)$ expected-time dictionary operations by mapping keys to array indices via hash functions. Bloom filters provide space-efficient probabilistic set membership queries with false positives but no false negatives. Together they demonstrate the power of randomization in fundamental data structures.
+Under suitable load-factor and hashing assumptions, hash tables provide $O(1)$ expected-time dictionary operations by mapping keys to array indices via hash functions. Bloom filters provide space-efficient probabilistic set-membership queries with false positives but no false negatives. Together they demonstrate the power of randomization in fundamental data structures.
 
 \begin{itemize}
 \item \textbf{Pattern 1 (Change Representation):} Direct addressing $\to$ hash tables. Instead of storing each key at the address equal to its value (impossible for large key spaces), store it at $h(k)$ for a hash function mapping the key universe to $\{0,\dots,m-1\}$.
 
-\item \textbf{Pattern 2 (Accept Impossibility):} Perfect hashing is impossible for unknown or dynamic key sets you cannot avoid all collisions. Accept universal hashing with probabilistic guarantees: $\Pr_{h \in \mathcal{H}}[h(x) = h(y)] \le 1/m$ for any $x \neq y$.
+\item \textbf{Pattern 2 (Accept Impossibility):} Perfect hashing can be useful for a known static key set, but unknown or dynamic sets generally require collision handling. Accept universal hashing with probabilistic guarantees: $\Pr_{h \in \mathcal{H}}[h(x) = h(y)] \le 1/m$ for any $x \neq y$.
 
-\item \textbf{Pattern 3 (Randomness):} The hash function is drawn uniformly from a universal family. In Bloom filters, $k$ independent hash functions map each element to $k$ bits. The false positive rate $(1 - e^{-kn/m})^k$ is a probabilistic guarantee.
+\item \textbf{Pattern 3 (Randomness):} The hash function is drawn uniformly from a universal family. In Bloom filters, $k$ independent hash functions map each element to $k$ bits. Under the usual uniform-independence approximation, the false positive rate is $(1 - e^{-kn/m})^k$.
 
 \item \textbf{Pattern 5 (Probabilistic):} Bloom filters give probabilistic membership: false positives are possible but false negatives are not. The space-accuracy tradeoff: $m = -(n \ln \epsilon)/(\ln 2)^2$ bits for $\epsilon$ false positive rate with $n$ elements.
 
@@ -700,7 +700,7 @@ Hash tables provide $O(1)$ expected-time dictionary operations by mapping keys t
 
 \item \textbf{Pattern 8 (Formalize):} ``Good hash function'' is formalized by universal hashing (Carter-Wegman 1979): a family $\mathcal{H}$ of functions $U \to [m]$ is universal if $\Pr_{h \in \mathcal{H}}[h(x) = h(y)] \le 1/m$ for all $x \neq y$. This formalization enables rigorous analysis of expected lookup time.
 
-\item \textbf{Pattern 9 (Invariant):} Load factor $\alpha = n/m$ controls performance. Under chaining, expected search time is $O(1 + \alpha)$. Under open addressing, expected probes is $\frac{1}{2}(1 + 1/(1-\alpha))$ for successful search. The load factor is the invariant linking memory to performance.
+\item \textbf{Pattern 9 (Invariant):} Load factor $\alpha = n/m$ controls performance. Under chaining, expected search time is $O(1 + \alpha)$. Under uniform hashing, the expected probes are $1/(1-\alpha)$ for an unsuccessful search and $(1/\alpha)\ln(1/(1-\alpha))$ for a successful search; linear probing has different clustering-dependent formulas. The load factor is the invariant linking memory to performance.
 \end{itemize}
 
 \textbf{Bloom Filter Detail:} A Bloom filter for a set $S$ of $n$ elements uses a bit array of size $m$ and $k$ independent hash functions $h_1,\dots,h_k : U \to [m]$. To insert $x$, set bits $h_1(x),\dots,h_k(x)$ to 1. To query $y$, check if all $k$ bits are set; if any is 0, $y \notin S$ (no false negatives). The false positive rate is minimized when $k = (m/n)\ln 2$, giving $\epsilon = (1/2)^k = (0.6185)^{m/n}$. Counting Bloom filters (Fan et al. 2000) extend the idea by using counters instead of bits, supporting deletions.
@@ -865,15 +865,15 @@ The nine patterns focus on the \emph{generation} of breakthroughs. What about \e
 \hline
 2004 & Spielman-Teng: Smoothed analysis explains why simplex works \\
 \hline
-2016 & AlphaGo Move 37 (AI creativity machine discovers novel Go strategy) \\
+2016 & AlphaGo Move 37 (a machine-search move later analyzed as strategically novel) \\
 \hline
-2020 & AlphaFold 2 (AI scientific discovery protein folding solved) \\
+2020 & AlphaFold 2 (high-accuracy protein-structure prediction demonstrated at CASP14) \\
 \hline
 2022 & LLMs as research assistants (GPT-3.5, ChatGPT creative synthesis) \\
 \hline
 2024 & AlphaProof, AlphaGeometry (formal math reasoning) \\
 \hline
-2025+ & AI co-scientists: hypothesis generation, experiment design, automated discovery \\
+2025 onward & AI-assisted scientific workflows: hypothesis generation, experiment design, and automated discovery continue to develop \\
 \hline
 \end{tabularx}
 

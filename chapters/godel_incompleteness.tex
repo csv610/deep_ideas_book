@@ -14,7 +14,7 @@ By the early 20th century, mathematics faced a foundational crisis. Paradoxes in
 
 \begin{enumerate}
 \item \textbf{Consistent:} No contradiction can be derived ($P \land \neg P$ is unprovable).
-\item \textbf{Complete:} Every true statement is provable (for any $\phi$, either $\phi$ or $\neg\phi$ is provable).
+\item \textbf{Complete:} Every sentence in the formal language is decided by the theory (for any $\phi$, either $\phi$ or $\neg\phi$ is provable). If the theory is also sound, this implies that every true sentence is provable; semantic truth and syntactic completeness should not be conflated.
 \item \textbf{Decidable:} There is an algorithm to determine whether any given statement is provable (the Entscheidungsproblem).
 \end{enumerate}
 
@@ -38,12 +38,12 @@ A formal system consists of:
 A \emph{proof} (derivation) is a finite sequence of formulas, each of which is either an axiom or is obtained from earlier formulas by a rule of inference. A \emph{theorem} is the last formula of some proof.
 \end{definition}
 
-The defining feature is that a formal system is \emph{mechanical}: each proof step is a finite, checkable manipulation of symbols, requiring no insight. This is why Hilbert could compare operating with formulas to playing chess --- the rules, not the meaning, do all the work. Peano Arithmetic (PA) is the canonical example: its axioms are Robinson's arithmetic $\mathsf{Q}$ together with the induction schema, and its only rule of inference is modus ponens. Gödel's theorems apply to any formal system that is \emph{consistent} and \emph{strong enough} to express elementary arithmetic. Nothing about such a system, in itself, refers to truth or meaning; those live only in the \emph{interpretation} we give to the symbols.
+The defining feature is that a formal system is \emph{mechanical}: each proof step is a finite, checkable manipulation of symbols, requiring no insight. This is why Hilbert could compare operating with formulas to playing chess --- the rules, not the meaning, do all the work. Peano Arithmetic (PA) is the canonical example: its axioms are Robinson's arithmetic $\mathsf{Q}$ together with the induction schema, and its only rule of inference is modus ponens. The incompleteness theorems require an effectively axiomatized system strong enough to express elementary arithmetic; consistency suffices for the standard incompleteness conclusion, while claims that an undecidable sentence is true require an appropriate soundness assumption. Nothing about such a system, in itself, refers to truth or meaning; those live only in the \emph{interpretation} we give to the symbols.
 
 \subsection{Hilbert's Program: The Three Pillars}
 \label{sec:godel:hilbert}
 
-The second of Hilbert's famous 23 problems (1900) asked for a proof of the consistency of the arithmetic axioms. Hilbert believed that such a proof would forever secure mathematics against paradox. The program had two phases: \emph{axiomatization} (express all mathematics in formal language) and \emph{consistency proving} (use finitary metamathematics to show no contradiction can be derived). When he retired in 1930, his address to the Society of German Scientists and Physicians reiterated his unwavering faith: no mathematical truth would remain unknown. Within a year, a 25-year-old Austrian logician had shattered this vision.
+The second of Hilbert's famous 23 problems (1900) asked for a proof of the consistency of the arithmetic axioms. Hilbert hoped that such a proof would secure mathematics against paradox. The program had two phases: \emph{axiomatization} (express mathematics in formal language) and \emph{consistency proving} (use finitistic metamathematics to show no contradiction can be derived). Hilbert's 1930 address expressed his confidence that mathematical problems were, in principle, solvable; Gödel's incompleteness results soon showed that this program could not be completed in its original form.
 
 The idea that a formal system could be both complete and consistent was not just hoped for --- it was \emph{assumed}. The alternative was unthinkable:
 
@@ -117,14 +117,14 @@ The key to the whole affair was a phenomenon everyone else regarded as a patholo
 \subsection{Self-Reference as a Bug}
 \label{sec:godel:selfref_bug}
 
-Before Gödel, self-reference in formal systems was considered a bug to be eliminated, not a tool. Russell's type theory (1908) stratified propositions to prevent self-reference: a sentence may only quantify over types strictly below its own, so no sentence can refer to itself or to its own truth. Tarski (1933) later showed that a language cannot define its own truth predicate without paradox --- truth in a language can only be defined in a richer meta-language, never in the language itself. The lesson drawn from the tradition was clear: self-reference breaks logic; keep it out.
+Before Gödel, self-reference in formal systems was often treated as a danger to be controlled. Russell's type theory (1908) stratified propositions to block the original semantic paradoxes. Tarski (1933) later showed that sufficiently expressive, consistent formal languages cannot define their own full semantic truth predicate under the usual assumptions; truth for one language is defined in a richer metalanguage. The lesson was not that every form of self-reference is impossible, but that unrestricted semantic self-reference requires careful stratification.
 
 But the intuition that self-reference \emph{must} be avoided was about to be overturned. Gödel realized that self-reference could be \emph{encoded} in the innocuous language of arithmetic, where no one expected it to live.
 
 \subsection{Gödel's Leap: Harnessing Self-Reference}
 \label{sec:godel:leap}
 
-Statements \emph{about} a formal system (provability, consistency) can be translated into statements \emph{within} the system (arithmetic) by encoding symbols, formulas, and proofs as numbers. The statement ``Formula $\phi$ is provable'' becomes an arithmetic statement about the Gödel number of $\phi$. Then, using diagonalization, construct a sentence $G$ that says ``I am not provable.'' If $G$ is provable, the system is inconsistent. If $G$ is not provable, $G$ is true but unprovable --- the system is incomplete.
+Statements \emph{about} a formal system (provability, consistency) can be translated into statements \emph{within} the system (arithmetic) by encoding symbols, formulas, and proofs as numbers. The statement ``Formula $\phi$ is provable'' becomes an arithmetic statement about the Gödel number of $\phi$. Then, using diagonalization, construct a sentence $G$ that says ``I am not provable.'' If $G$ is provable, the system is inconsistent. Under the usual soundness or $\omega$-consistency hypotheses, $G$ is true but unprovable; under mere consistency, use Rosser's sentence for the two-sided undecidability conclusion.
 
 This leap had three audacious components:
 
@@ -133,10 +133,10 @@ This leap had three audacious components:
 
 \item \textbf{The Fixed Point (Diagonal) Lemma:} For any formula $\phi(x)$ with one free variable, there exists a sentence $G$ such that the system proves $G \leftrightarrow \phi(\ulcorner G \urcorner)$. Applied to $\phi(x) = \neg \mathsf{Prov}(x)$, we get $G \leftrightarrow \neg \mathsf{Prov}(\ulcorner G \urcorner)$.
 
-\item \textbf{Truth $\neq$ Provability:} The sentence $G$ is \emph{true} (in the standard model $\N$) because it asserts its own unprovability, and indeed it is unprovable (assuming consistency). But the system cannot prove $G$. Truth has escaped provability.
+\item \textbf{Truth $\neq$ Provability:} Under an appropriate soundness assumption, the sentence $G$ is true in the standard model $\N$ because it asserts its own unprovability. Its unprovability follows under the relevant consistency hypothesis; consistency alone does not justify the semantic claim for the original Gödel sentence. But the system cannot prove $G$ under that hypothesis. Truth has escaped provability.
 \end{enumerate}
 
-Before Gödel, ``true'' and ``provable'' were conflated for formal systems. Hilbert's program \emph{required} them to coincide (completeness). Gödel showed they diverge: there are arithmetic truths that no finite proof can reach. The map is not the territory. More subtly, Gödel showed that \emph{every} consistent, sufficiently strong system suffers this divergence --- it is not a defect of a particular system but a law of mathematical reality.
+Before Gödel, ``true'' and ``provable'' were often conflated for formal systems. Hilbert's program \emph{required} them to coincide (completeness). Gödel showed that, under the relevant effective axiomatization and soundness hypotheses, arithmetic truth and provability diverge. The map is not the territory. More subtly, every consistent, sufficiently strong recursively axiomatized system is incomplete, while identifying its independent sentence as true requires the stronger semantic hypothesis.
 
 \subsection{The Structure of the Proof}
 \label{sec:godel:structure}
@@ -147,7 +147,7 @@ The proof is a masterpiece of encoding and self-reference:
 \item \textbf{Encoding:} Map every syntactic object (symbol, formula, proof) to a natural number (its Gödel number).
 \item \textbf{Primitive Recursiveness:} Show that syntactic relations (``$x$ is a formula,'' ``$x$ proves $y$'') are primitive recursive, hence representable in PA.
 \item \textbf{Diagonalization:} Construct a sentence that refers to its own Gödel number using the fixed-point lemma.
-\item \textbf{Truth in $\N$:} The sentence says ``I am not provable.'' If the system is consistent, it is true but unprovable.
+\item \textbf{Truth in $\N$:} The sentence says ``I am not provable.'' With an appropriate soundness (or $\omega$-consistency) assumption it is true and unprovable; consistency alone gives the Rosser-style undecidability conclusion.
 \item \textbf{Consistency $\to$ Incompleteness:} If the system could prove its own consistency, it would prove $G$ --- contradiction.
 \end{enumerate}
 
@@ -162,7 +162,7 @@ For any formula $\phi(v)$ with one free variable, there exists a sentence $G$ su
 \end{lemma}
 
 \begin{proof}[Proof Sketch]
-Define $\mathsf{diag}(n) = \ulcorner \phi(\ulcorner \phi \urcorner) \urcorner$ where $n = \ulcorner \phi \urcorner$. This function is recursive. Let $\delta(v) = \phi(\mathsf{diag}(v))$. Let $d = \ulcorner \delta \urcorner$. Then $G = \delta(d)$ satisfies $G \leftrightarrow \phi(\ulcorner G \urcorner)$.
+Let $\mathsf{subst}(n,m)$ be the code of the result of substituting the numeral $\overline{m}$ into the one-free-variable formula coded by $n$, and define $\mathsf{diag}(n)=\mathsf{subst}(n,n)$. These syntactic functions are primitive recursive. Let $\delta(v)=\phi(\mathsf{diag}(v))$, let $d=\ulcorner\delta\urcorner$, and set $G=\delta(\overline d)$. Then $\ulcorner G\urcorner=\mathsf{diag}(d)$, so PA proves $G\leftrightarrow\phi(\ulcorner G\urcorner)$.
 \end{proof}
 
 \subsubsection*{Detailed Construction of the Fixed Point}
@@ -383,27 +383,27 @@ All the machinery is now in place. With the encoding of Section~\ref{sec:godel:n
 \label{sec:godel:first}
 
 \begin{theorem}[Gödel's First Incompleteness Theorem (1931)]
-Any consistent, recursively axiomatized extension of Robinson Arithmetic $\mathsf{Q}$ (or PA) is incomplete: there exists a sentence $G$ such that neither $G$ nor $\neg G$ is provable.
+Any consistent, recursively axiomatized extension of Robinson Arithmetic $\mathsf{Q}$ (or PA) is incomplete. Rosser's refinement gives a sentence $R$ such that neither $R$ nor $\neg R$ is provable under consistency alone; the original Gödel sentence has the corresponding two-sided conclusion under the stronger assumption of $\omega$-consistency (or an appropriate soundness assumption).
 \end{theorem}
 
 \begin{proof}
-Apply the Diagonal Lemma to $\phi(v) = \neg \mathsf{Prov}(v)$ to obtain $G$ such that $\mathsf{PA} \vdash G \leftrightarrow \neg \mathsf{Prov}(\ulcorner G \urcorner)$.
+For readability, the proof is written for PA; the same arithmetization applies to any theory satisfying the hypotheses. Apply the Diagonal Lemma to $\phi(v) = \neg \mathsf{Prov}(v)$ to obtain $G$ such that $\mathsf{PA} \vdash G \leftrightarrow \neg \mathsf{Prov}(\ulcorner G \urcorner)$.
 
 Assume $\mathsf{PA}$ is consistent.
 
 \begin{itemize}
 \item Suppose $\mathsf{PA} \vdash G$. Then there is a proof of $G$, so $\mathsf{Prov}(\ulcorner G \urcorner)$ is true in $\N$. Since $\mathsf{Prov}$ is representable, $\mathsf{PA} \vdash \mathsf{Prov}(\ulcorner G \urcorner)$. But from $G \leftrightarrow \neg \mathsf{Prov}(\ulcorner G \urcorner)$, we have $\mathsf{PA} \vdash \neg \mathsf{Prov}(\ulcorner G \urcorner)$. Thus $\mathsf{PA}$ proves both $\mathsf{Prov}(\ulcorner G \urcorner)$ and $\neg \mathsf{Prov}(\ulcorner G \urcorner)$, making it inconsistent. Contradiction.
 
-\item Suppose $\mathsf{PA} \vdash \neg G$. Then $\mathsf{PA} \vdash \mathsf{Prov}(\ulcorner G \urcorner)$ (by $G \leftrightarrow \neg \mathsf{Prov}(\ulcorner G \urcorner)$). So $\exists x\, \mathsf{Proof}(x, \ulcorner G \urcorner)$ holds in $\N$. If the system is $\omega$-consistent (as Gödel originally assumed), this implies there is a specific $n$ with $\mathsf{Proof}(n, \ulcorner G \urcorner)$, and thus $\mathsf{PA} \vdash G$. This gives $\mathsf{PA} \vdash G \land \neg G$, inconsistency.
+\item Suppose $\mathsf{PA} \vdash \neg G$. Then $\mathsf{PA} \vdash \mathsf{Prov}(\ulcorner G \urcorner)$ (by $G \leftrightarrow \neg \mathsf{Prov}(\ulcorner G \urcorner)$). If PA is consistent, there is no actual PA-proof of $G$, and the primitive-recursive proof predicate verifies $\mathsf{PA} \vdash \neg\mathsf{Proof}(\overline{n},\ulcorner G \urcorner)$ for every numeral $\overline{n}$. This contradicts $\omega$-consistency, because PA also proves $\exists x\,\mathsf{Proof}(x,\ulcorner G \urcorner)$. Thus the original Gödel argument needs $\omega$-consistency (or a suitable soundness hypothesis) for the second case; Rosser's construction removes that stronger assumption.
 \end{itemize}
 
-If the system is merely consistent (not $\omega$-consistent), the second case requires Rosser's strengthening. But under $\omega$-consistency, neither $G$ nor $\neg G$ is provable.
+If the system is merely consistent (not $\omega$-consistent), the second case requires Rosser's strengthening. Thus the displayed proof establishes the original Gödel result under $\omega$-consistency; Rosser's argument supplies the consistency-only version stated above.
 
-$G$ is \emph{true} in the standard model $\N$: it asserts its own unprovability, and indeed it is unprovable (assuming consistency). Truth and provability diverge.
+$G$ is \emph{true} in the standard model $\N$ under the appropriate soundness (or comparable semantic) assumption: it asserts its own unprovability, and it is unprovable under the hypotheses above. Consistency alone supports the Rosser-style two-sided undecidability result, not this semantic truth claim. Truth and provability can therefore diverge.
 \end{proof}
 
 \begin{definition}[$G$ is a \emph{Gödel Sentence}]
-$G$ says ``I am not provable.'' It is true but unprovable (assuming consistency).
+$G$ says ``I am not provable.'' Under an appropriate soundness or $\omega$-consistency assumption it is true and unprovable; consistency alone supports the Rosser-style two-sided undecidability result.
 \end{definition}
 
 The first theorem can be stated more concisely: \emph{For any consistent, recursively axiomatizable theory $T$ that interprets $\mathsf{Q}$, $T$ is incomplete.}
@@ -414,9 +414,9 @@ There is a deep connection between Gödel's first incompleteness theorem and the
 
 Suppose PA were complete. Then for any Turing machine $M$, we could decide whether $M$ halts: encode the statement ``$M$ halts'' as an arithmetic sentence $\phi_M$, and then (assuming completeness) either $\phi_M$ or $\neg \phi_M$ is provable. By searching proofs systematically, we would eventually find the answer. This would make the halting problem decidable. Since the halting problem is undecidable, PA must be incomplete.
 
-Conversely, the undecidability of the halting problem follows from the first incompleteness theorem: if the halting problem were decidable, we could decide provability (by checking if a proof search halts), contradicting incompleteness.
+Conversely, the undecidability of the halting problem is closely related to the undecidability of theoremhood for sufficiently strong effective theories: a proof-search machine halts exactly when a proposed theorem has a proof. This connection requires the separate theorem that theoremhood is undecidable; it does not follow from incompleteness alone merely by observing that some sentences are unprovable.
 
-The two results are equivalent in the sense that each implies the other. They are the same phenomenon viewed through different lenses: a limit on formal systems (logical lens) and a limit on computation (computability lens).
+The two results are closely related through arithmetization, but they are not a literal equivalence without specifying the formal theory and reduction. They express complementary limits: one on formal provability and one on computation.
 
 \subsection{The Second Incompleteness Theorem}
 \label{sec:godel:second}
@@ -434,7 +434,7 @@ The proof of the First Theorem can be formalized \emph{inside} PA:
 \[
 \mathsf{PA} \vdash \mathsf{Con}(\mathsf{PA}) \to G
 \]
-(If PA is consistent, then $G$ is not provable, so $G$ holds.) But we know $\mathsf{PA} \nvdash G$ (if consistent). Therefore $\mathsf{PA} \nvdash \mathsf{Con}(\mathsf{PA})$.
+This is a formalized implication inside PA, not an appeal to an external semantic notion of truth. If PA proved $\mathsf{Con}(\mathsf{PA})$, it would therefore prove $G$; but consistency gives $\mathsf{PA} \nvdash G$. Hence $\mathsf{PA} \nvdash \mathsf{Con}(\mathsf{PA})$.
 
 The formalization requires that PA can prove the \emph{derivability conditions} (Hilbert-Bernays-Löb):
 \begin{enumerate}
@@ -490,16 +490,16 @@ If $\mathsf{PA} \vdash \mathsf{Prov}(\ulcorner \phi \urcorner) \to \phi$, then $
 Apply the diagonal lemma to $\psi(v) := \mathsf{Prov}(v) \to \phi$ to get $L \leftrightarrow (\mathsf{Prov}(\ulcorner L \urcorner) \to \phi)$. Using the derivability conditions, one can show $\mathsf{PA} \vdash L \to \phi$ and $\mathsf{PA} \vdash \mathsf{Prov}(\ulcorner L \urcorner) \to \mathsf{Prov}(\ulcorner \phi \urcorner)$. From the assumption $\mathsf{Prov}(\ulcorner \phi \urcorner) \to \phi$, we get $\mathsf{PA} \vdash \mathsf{Prov}(\ulcorner L \urcorner) \to \phi$, so $\mathsf{PA} \vdash L$, hence $\mathsf{PA} \vdash \phi$.
 \end{proof}
 
-Löb's theorem shows that the system cannot prove its own soundness for any non-theorem. Taking $\phi = \bot$ (contradiction), we get: if $\mathsf{PA} \vdash \neg \mathsf{Prov}(\ulcorner \bot \urcorner)$, then $\mathsf{PA} \vdash \bot$. This is exactly the second incompleteness theorem.
+Löb's theorem says that, for each sentence $\phi$, a theory can prove the reflection instance $\mathsf{Prov}(\ulcorner\phi\urcorner)\to\phi$ only if it already proves $\phi$. Thus a consistent theory cannot prove such an instance for an unprovable sentence. Taking $\phi = \bot$ (contradiction), we get: if $\mathsf{PA} \vdash \neg \mathsf{Prov}(\ulcorner \bot \urcorner)$, then $\mathsf{PA} \vdash \bot$. This is exactly the second incompleteness theorem.
 
 Löb's theorem also implies that the provability predicate $\mathsf{Prov}$ satisfies the modal logic GL (Gödel-Löb), whose defining axiom is $\Box(\Box p \to p) \to \Box p$. This modal logic captures the structural behavior of provability in any sufficiently strong formal system.
 
-Löb's theorem says: the only formulas $\phi$ for which the system can prove ``if $\phi$ is provable then $\phi$ is true'' are those that are already theorems. The system cannot prove its own soundness on any non-theorem. This is a precise formalization of the idea that the system cannot ``trust'' itself beyond what it has already proven.
+Löb's theorem says: the only formulas $\phi$ for which the system can prove the reflection instance ``if $\phi$ is provable then $\phi$'' are those that are already theorems. This does not by itself formalize every notion of semantic soundness; it precisely constrains these internal reflection instances.
 
 \subsection{Why Truth Differs From Proof}
 \label{sec:godel:truth_vs_proof}
 
-The first incompleteness theorem's central phenomenon is the divergence of \emph{truth} from \emph{provability}. The sentence $G$ is true in the standard model $\N$ --- it asserts its own unprovability, and indeed it is unprovable --- yet the system cannot prove it. Why should this be?
+The first incompleteness theorem's central phenomenon is the divergence of \emph{truth} from \emph{provability}. For the usual Gödel construction, $G$ is true in the standard model $\N$ when the theory has the appropriate soundness property; its unprovability follows under the hypotheses of the theorem. Consistency alone supports Rosser's two-sided undecidability result, but does not by itself justify the semantic truth claim. Why should this divergence occur?
 
 The reason is that the two notions live at different logical levels. Provability is a $\Sigma_1$ property: $\mathsf{Prov}(y) \equiv \exists x\, \mathsf{Proof}(x, y)$, where the existence is witnessed by a concrete number --- the code of a proof. Truth, by contrast, is not definable in the language at all. Tarski's theorem makes this precise:
 
@@ -514,7 +514,7 @@ There is no formula $\mathsf{True}(v)$ in the language of PA such that for every
 Suppose such a $\mathsf{True}$ exists. Apply the diagonal lemma to $\neg \mathsf{True}(v)$ to obtain a sentence $L$ such that $\mathsf{PA} \vdash L \leftrightarrow \neg \mathsf{True}(\ulcorner L \urcorner)$. But by the property of $\mathsf{True}$, we have $\mathsf{PA} \vdash \mathsf{True}(\ulcorner L \urcorner) \leftrightarrow L$. Combining, $\mathsf{PA} \vdash L \leftrightarrow \neg L$, a contradiction. Therefore no such truth predicate exists.
 \end{proof}
 
-Tarski's theorem is the formal version of the liar paradox: ``This statement is false'' cannot be expressed within the language without contradiction. While Gödel showed that \emph{provability} is expressible (as the $\Sigma_1$ predicate $\mathsf{Prov}$), Tarski showed that \emph{truth} (in the standard model) is not. Note the contrast: $\mathsf{Prov}$ is a $\Sigma_1$ formula that captures provability, but it does not capture truth --- there are true but unprovable sentences. Truth is a $\Pi_1^1$ notion (truth in the standard model requires quantifying over all subsets of $\N$), far beyond the expressive power of a $\Sigma_1$ formula.
+Tarski's theorem is the formal version of the liar paradox: ``This statement is false'' cannot be expressed within the language without contradiction. While Gödel showed that \emph{provability} is expressible (as the $\Sigma_1$ predicate $\mathsf{Prov}$), Tarski showed that \emph{truth} (in the standard model) is not arithmetically definable. Note the contrast: $\mathsf{Prov}$ is a $\Sigma_1$ formula that captures provability, but it does not capture truth --- there are true but unprovable sentences. The exact descriptive-set-theoretic classification of arithmetical truth depends on the chosen coding framework; in any case it is far beyond the expressive power of a single $\Sigma_1$ formula.
 
 There is also a subtlety worth confronting directly: does Gödel's 1929 \emph{completeness} theorem contradict the incompleteness theorem? There is no contradiction: completeness applies to first-order \emph{logic} (the deductive apparatus), while incompleteness applies to specific \emph{theories} (like PA). The logical rules are complete: everything that is logically valid is provable. But the axioms of PA do not capture all arithmetic truths --- the set of models of PA includes non-standard models (with infinite numbers) where different sentences are true.
 
@@ -569,7 +569,12 @@ Gentzen (1936) proved $\mathsf{Con}(\mathsf{PA})$ using transfinite induction up
 This does \emph{not} violate the second incompleteness theorem because transfinite induction up to $\varepsilon_0$ is \emph{not} formalizable in PA. The proof-theoretic ordinal of PA is $\varepsilon_0$ --- it measures the strength of PA's induction.
 
 \begin{definition}[Proof-Theoretic Ordinal]
-The proof-theoretic ordinal of a theory $T$ is the supremum of ordinals $\alpha$ such that $T$ proves transfinite induction up to $\alpha$ (for primitive recursive well-orderings).
+One standard presentation defines the proof-theoretic ordinal of a theory
+$T$ as the supremum of the ordinals represented by the well-orderings for
+which $T$ proves the relevant transfinite-induction principles, under a
+fixed notation system and proof-theoretic convention. The convention
+matters: different formulations can package induction and reflection
+slightly differently.
 \end{definition}
 
 \begin{itemize}
@@ -595,7 +600,10 @@ Gentzen assigns ordinals to proofs:
 \item Cut elimination reduces the ordinal.
 \end{itemize}
 
-The proof-theoretic ordinal of a theory is the least ordinal that the theory \emph{cannot} prove is well-ordered. For PA, this is $\varepsilon_0$.
+In the usual ordinal-analysis presentation for PA, $\varepsilon_0$ is the
+boundary of the notation system whose well-foundedness supports the
+analysis; informal phrases such as ``the least ordinal PA cannot prove is
+well-ordered'' suppress these convention and formalization choices.
 
 \begin{theorem}[Gentzen 1936]
 $\mathsf{PA} + \mathsf{TI}(\varepsilon_0) \vdash \mathsf{Con}(\mathsf{PA})$, where $\mathsf{TI}(\varepsilon_0)$ is transfinite induction up to $\varepsilon_0$.
@@ -626,9 +634,9 @@ The Paris-Harrington strengthening adds a \emph{regulatory condition}: the homog
 For any $k, r, m$, there exists $N$ such that for any $r$-coloring of $k$-element subsets of $\{1, \dots, N\}$, there is a homogeneous set $H$ of size at least $m$ with $|H| > \min(H)$.
 \end{theorem}
 
-This statement, denoted $\mathsf{PH}(k, r, m)$, is true in $\N$ but not provable in PA. The proof uses the infinite Ramsey theorem and a compactness argument (which requires induction beyond PA's reach). Paris and Harrington showed that $\mathsf{PH}$ implies the consistency of PA (when properly formalized), so by the second incompleteness theorem, $\mathsf{PH}$ is unprovable in PA.
+The corresponding Paris--Harrington scheme is true in $\N$ but not provable in PA. Its unprovability is established by analyzing sufficiently strong finite instances and their formalization, rather than by treating the informal finite statement as a single sentence. Paris and Harrington showed that the relevant formalized principle yields consistency/reflection strength beyond PA.
 
-More precisely: $\mathsf{PH}$ is equivalent (over PA) to $\mathsf{Con}(\mathsf{PA})$ plus some $\Pi_2$ reflection. This established the first ``natural'' independent statement for PA.
+The exact reverse-mathematical and proof-theoretic strength depends on the chosen formalization and parameters; it should not be summarized as a bare equivalence with $\mathsf{Con}(\mathsf{PA})$. The result established a natural independent statement for PA.
 
 \subsubsection*{Goodstein's Theorem (1944, Kirby-Paris 1982)}
 
@@ -662,7 +670,7 @@ For example, starting with $m = 3$:
 \item Base 6: 1, subtract 1: 0
 \end{itemize}
 
-The sequence reaches 0 after only a few steps. But for $m = 4$, the sequence grows astronomically before eventually descending. For $m = 19$, the sequence has length on the order of Graham's number $G_{64}$.
+The sequence reaches 0 after only a few steps. For larger starting values it can grow extraordinarily large before eventually descending; exact length comparisons depend on the chosen Goodstein variant and should not be identified with a particular named large number without a formal calculation.
 
 Goodstein's theorem is true in $\N$ but unprovable in PA. The proof uses transfinite induction up to $\varepsilon_0$: the ordinal associated with each term strictly decreases as the base increases, so the sequence must terminate. Since $\varepsilon_0$ induction is not available in PA, the theorem is not provable there.
 
@@ -680,9 +688,9 @@ The incompleteness theorems are among the most consequential results in the inte
 \label{sec:godel:became_possible}
 
 \begin{enumerate}
-\item \textbf{Death of Hilbert's Program:} No finitary consistency proof for PA exists (since PA cannot prove its own consistency, and any finitary proof would be formalizable in PA). Hilbert's program survives only in a modified form: relative consistency proofs (e.g., Con(ZF) $\to$ Con(ZFC)) and proof-theoretic reductions.
+\item \textbf{Limits of Hilbert's Program:} PA cannot prove its own formalized consistency, and no consistency argument formalizable in PA can establish $\mathsf{Con}(\mathsf{PA})$ if PA is consistent. The phrase ``finitary proof'' requires a precise formalization; Gentzen's proof uses transfinite induction up to $\varepsilon_0$. Hilbert's program survives in modified forms, including relative consistency proofs and proof-theoretic reductions.
 
-\item \textbf{Independence Results:} Cohen (1963) used forcing to show $\mathsf{CH}$ (Continuum Hypothesis) is independent of ZFC. Gödel (1940) showed $\mathsf{CH}$ is consistent with ZFC. Incompleteness is not a bug --- it is a feature of rich theories. The independence phenomenon now encompasses hundreds of statements across set theory, combinatorics, and analysis.
+\item \textbf{Independence Results:} Cohen (1963) used forcing to show that CH is independent of ZFC, together with Gödel's earlier relative-consistency result for the constructible universe. Incompleteness is not a bug --- it is a feature of rich theories. The independence phenomenon now encompasses statements across set theory, combinatorics, and analysis.
 
 \item \textbf{Undecidability of Logic:} Church (1936) and Turing (1936) used Gödel's methods to show first-order logic is undecidable (Entscheidungsproblem solved negatively). This followed directly from the encoding technique: if first-order logic were decidable, then PA's theorems would be decidable, contradicting incompleteness.
 
@@ -690,9 +698,9 @@ The incompleteness theorems are among the most consequential results in the inte
 
 \item \textbf{Proof Theory:} Gentzen (1936) proved $\mathsf{Con}(\mathsf{PA})$ using transfinite induction up to $\varepsilon_0$. The \emph{proof-theoretic ordinal} measures a theory's strength. Modern proof theory continues to analyze stronger systems (from $\Pi^1_1$-CA$_0$ to subsystems of Z2).
 
-\item \textbf{Algorithmic Information Theory:} Chaitin's $\Omega$ (1975) --- the halting probability --- is a real number that encodes the halting problem. Its bits are true but unprovable in any fixed formal system (incompleteness made quantitative). For any formal system $T$, only finitely many bits of $\Omega$ can be proven in $T$.
+\item \textbf{Algorithmic Information Theory:} Chaitin's $\Omega$ (1975) --- the halting probability --- encodes the halting problem. For a fixed universal machine and a sufficiently strong, effectively axiomatized, sound formal system $T$, Chaitin-style incompleteness places a finite bound on the initial-segment information that $T$ can certify about the corresponding $\Omega$; the exact formulation matters.
 
-\item \textbf{Limits of Formal Verification:} Incompleteness imposes fundamental limits on automated theorem proving and program verification. No algorithm can decide all truths of arithmetic, and no formally verified system can prove its own correctness.
+\item \textbf{Limits of Formal Verification:} Incompleteness imposes fundamental limits on automated theorem proving and program verification. No algorithm can decide all truths of arithmetic, and a sufficiently strong, consistent, effectively axiomatized system cannot prove its own formalized consistency (or an appropriately broad correctness statement), although it can prove many weaker correctness properties and the consistency of weaker systems.
 \end{enumerate}
 
 \subsection{Natural Independence Results}
@@ -708,18 +716,18 @@ Gödel's original sentence $G$ is constructed specifically to be unprovable. But
 \item \textbf{Continuum Hypothesis (Gödel 1940, Cohen 1963):} Independent of ZFC.
 \item \textbf{Whitehead's Problem (Shelah 1974):} Every $\aleph_1$-free abelian group is free. Independent of ZFC.
 \item \textbf{Kaplansky's Conjectures (some independent):} Various conjectures in ring theory and group theory.
-\item \textbf{Borel Determinacy (Martin 1975):} All Borel games are determined. Requires replacement (cannot be proved in Zermelo set theory).
+\item \textbf{Borel Determinacy (Martin 1975):} All Borel games are determined. It is not provable in very weak set theories such as bare Zermelo set theory; the exact strength depends on the formalization and the chosen subsystem.
 \end{itemize}
 
 \subsection{What the Theorems Taught Us}
 \label{sec:godel:lessons}
 
 \begin{enumerate}
-\item \textbf{Truth Transcends Proof:} There are mathematical truths that no formal system can capture. Mathematical knowledge is not reducible to mechanical derivation. This is the \emph{Lucas-Penrose argument} (1961, 1989): human mathematicians ``see'' the truth of $G$, so human minds are not formal systems. (Controversial; see Feferman, Putnam.)
+\item \textbf{Truth and Proof Can Diverge:} For a fixed sufficiently strong, effective, sound formal system, some arithmetical truths are not provable in that system. This does not by itself show that human reasoning is non-mechanical: the Lucas--Penrose argument (1961, 1989) adds controversial assumptions about human reliability and formalizability, and is not a consequence of incompleteness alone.
 
 \item \textbf{The Inevitability of Self-Reference:} Any system rich enough to express arithmetic \emph{contains} self-reference. You cannot ban it (Russell tried). The diagonal lemma \emph{forces} it. Self-reference is not a paradox to avoid --- it is a structural feature of expressive systems.
 
-\item \textbf{Consistency Cannot Be Self-Justified:} A system cannot prove its own consistency (unless it is inconsistent, in which case it proves everything). Trust in mathematics requires either a stronger system (which then needs \emph{its} consistency proved) or an act of faith (finitary intuition, or empirical success).
+\item \textbf{Consistency Cannot Be Self-Justified:} Under the hypotheses of the second incompleteness theorem, a consistent sufficiently strong effective theory cannot prove its own formalized consistency. An inconsistent theory proves every sentence, including its ``consistency'' statement, so that exceptional case supplies no reliable justification. A stronger theory can prove the consistency of a weaker one, but then raises the analogous question for itself.
 
 \item \textbf{The Map Is Not the Territory:} Formal systems are \emph{models} of mathematics, not mathematics itself. Incompleteness shows the model always leaves something out. This applies to \emph{any} formal model of a complex reality (physics, biology, law, AI alignment).
 
@@ -734,7 +742,7 @@ In 1961, philosopher John Lucas published ``Minds, Machines, and Gödel,'' argui
 \textbf{The argument:}
 \begin{enumerate}
 \item Let $T$ be any formal system that captures the mathematical abilities of a human mind (or any Turing machine).
-\item Gödel's first theorem gives a sentence $G_T$ that is true but unprovable in $T$.
+\item Gödel's first theorem gives, under the appropriate effective and soundness hypotheses, a sentence $G_T$ that is true but unprovable in $T$; Rosser's consistency-only theorem gives an undecidable sentence without that semantic conclusion.
 \item A human mathematician can ``see'' that $G_T$ is true (by understanding the proof).
 \item Therefore, human mathematicians can do something that no formal system $T$ can do --- they can recognize the truth of $G_T$.
 \item Hence, the human mind is not a formal system (not a Turing machine).
@@ -763,9 +771,9 @@ The incompleteness theorems intersect with two major philosophical positions in 
 
 \textbf{Mechanism:} The view that mathematical reasoning is algorithmic --- that the human mind, in its mathematical capacity, is equivalent to a Turing machine (or some formal system). Gödel's theorems challenge this view but do not refute it, because the human mind may be an inconsistent formal system, or may not be formalizable as a single system.
 
-\textbf{Platonism:} The view that mathematical objects exist independently of human minds and that mathematical truth is discovered, not invented. Gödel was a committed Platonist, and he saw the incompleteness theorems as supporting Platonism: if truth transcends proof, then mathematical reality is richer than any formal system can capture. The independent existence of mathematical truth is exactly what incompleteness demonstrates.
+\textbf{Platonism:} The view that mathematical objects exist independently of human minds and that mathematical truth is discovered, not invented. Gödel was a committed Platonist, and he interpreted the incompleteness theorems as supporting Platonism: if truth transcends proof in a chosen formal system, mathematical reality may be richer than that system can capture. This philosophical interpretation is not itself a consequence of the formal theorems.
 
-Gödel wrote: ``I am convinced that the incompleteness theorems do not contradict Platonism, but rather support it. For if mathematical objects are real, we should expect them to have properties that we cannot fully capture by any finite system of axioms.''
+Gödel defended a broadly Platonist interpretation of mathematics and argued that incompleteness is compatible with it. That philosophical interpretation is not a formal consequence of the incompleteness theorems: the theorems establish limits on specified formal systems, not the existence or non-existence of abstract mathematical objects.
 
 \textbf{Formalism} (the view that mathematics is just symbol manipulation), by contrast, was severely weakened by incompleteness. If mathematics is just syntax, then the divergence of truth and provability is paradoxical. Platonism offers a natural explanation: there is a realm of mathematical objects with properties that no syntactic system can fully capture.
 
@@ -779,7 +787,7 @@ Kurt Gödel was a mathematical Platonist. He believed that mathematical objects 
 \begin{itemize}
 \item \textbf{Provability Logic (GL):} Modal logic of $\mathsf{Prov}$. $\Box \phi$ means ``$\phi$ is provable.'' Löb's Theorem: $\mathsf{PA} \vdash \mathsf{Prov}(\ulcorner \phi \urcorner) \to \phi$ iff $\mathsf{PA} \vdash \phi$. Fixed points in GL correspond to self-referential sentences. The logic GL is sound and complete for Kripke frames that are transitive and converse-well-founded.
 
-\item \textbf{Independence in Set Theory:} Large cardinal axioms, $\mathsf{P} \neq \mathsf{NP}$ (possibly independent?), Whitehead's problem (Shelah 1974), Kaplansky's conjectures. The forcing technique (Cohen 1963) has been extended to produce independence results for almost every interesting statement in set theory.
+\item \textbf{Independence in Set Theory:} Large cardinal axioms, $\mathsf{P} \neq \mathsf{NP}$ (possibly independent?), Whitehead's problem (Shelah 1974), and Kaplansky's conjectures. The forcing technique (Cohen 1963) has been extended to produce independence results for many important statements in set theory; it does not automatically settle every interesting statement.
 
 \item \textbf{Automated Theorem Proving:} Incompleteness means no algorithm can decide all theorems. ATP systems (Lean, Coq, Isabelle) use human guidance + automation. The ``hammer'' tactics (Sledgehammer) call external provers. Gödel's theorems explain why ATP systems can never be fully automatic for sufficiently rich theories.
 
@@ -807,7 +815,7 @@ The direct lines of influence run through every chapter of this book:
 \item Chapter 11 (Zero Knowledge): Proving knowledge of a proof without revealing it.
 \end{itemize}
 
-Three further consequences deserve emphasis. First, the recursion theorem (Kleene 1938) generalizes the diagonal lemma: for any computable function $f$, there is an index $e$ such that $\varphi_e = \varphi_{f(e)}$. This is the basis of quines, viruses, and self-reproducing programs. Second, Chaitin's $\Omega$ (1975) --- the halting probability --- is a real number that encodes the halting problem; its bits are true but unprovable in any fixed formal system, a quantitative version of incompleteness. Third, incompleteness imposes a fundamental limit on formal verification: no algorithm can decide all truths of arithmetic, and no formally verified system can prove its own correctness. Practical verification works around this by restricting to decidable fragments, but the boundary Gödel drew is absolute.
+Three further consequences deserve emphasis. First, the recursion theorem (Kleene 1938) generalizes the diagonal lemma: for any computable function $f$, there is an index $e$ such that $\varphi_e = \varphi_{f(e)}$. This is the basis of quines, viruses, and self-reproducing programs. Second, Chaitin's $\Omega$ (1975) --- the halting probability --- is a real number that encodes the halting problem; for a fixed machine, sufficiently strong effective sound formal systems have only bounded initial-segment information about it in the relevant Chaitin-style sense. Third, incompleteness imposes a fundamental limit on formal verification: no algorithm can decide all truths of arithmetic, and no sufficiently strong consistent effective system can prove its own consistency. Practical verification works around this by restricting to decidable fragments, but the boundary Gödel drew is absolute.
 
 %======================================================================
 % SUMMARY
@@ -815,12 +823,12 @@ Three further consequences deserve emphasis. First, the recursion theorem (Kleen
 \section{Summary}
 \label{sec:godel:summary}
 
-This chapter examined Gödel's incompleteness theorems, which demonstrate inherent limitations in all formal axiomatic systems capable of expressing elementary arithmetic. The first incompleteness theorem establishes that any consistent formal system $T$ extending Peano Arithmetic (PA) contains true statements that are unprovable within $T$. The proof constructs a Gödel sentence $G$ via the diagonal lemma, asserting its own unprovability: $\mathsf{PA} \vdash G \leftrightarrow \neg \mathsf{Prov}(\ulcorner G \urcorner)$. The second incompleteness theorem proves that no consistent extension of PA can prove its own consistency: $\mathsf{PA} \nvdash \mathsf{Con}(\mathsf{PA})$. The chapter detailed the arithmetization of syntax through Gödel numbering, the representability of primitive recursive predicates in PA, and the derivability conditions of Löb. Rosser's strengthening (1936) eliminated the assumption of $\omega$-consistency, relying only on simple consistency. The chapter also discussed Tarski's undefinability of truth, Löb's theorem, and natural independence results such as the Paris--Harrington theorem, Goodstein's theorem, and the Kirby--Paris result on Hydra games. The connection to computability theory was established: the set of theorems of PA is recursively enumerable but not recursive, and the undecidability of the halting problem provides an alternative proof of incompleteness. Several open problems were surveyed, including the search for natural independent statements, the proof-theoretic ordinal of PA ($\varepsilon_0$), and the consistency strength of stronger systems.
+This chapter examined Gödel's incompleteness theorems, which demonstrate limitations in effectively axiomatized systems capable of expressing elementary arithmetic. The first incompleteness theorem establishes incompleteness for every consistent recursively axiomatized extension of PA; identifying an independent sentence as a true statement requires the appropriate soundness or semantic hypothesis. The proof constructs a Gödel sentence $G$ via the diagonal lemma, asserting its own unprovability. The second incompleteness theorem proves that a sufficiently strong consistent effective extension of PA cannot prove its own consistency. The chapter detailed the arithmetization of syntax, primitive-recursive representability, and Löb's derivability conditions. Rosser's strengthening eliminates the need for $\omega$-consistency for the two-sided undecidability result. The chapter also discussed Tarski's undefinability of truth, natural independence results such as Paris--Harrington and Goodstein's theorem, and the connection to computability theory.
 
 \section*{Key Takeaways}
 \begin{itemize}
-\item Gödel's First Incompleteness Theorem: any consistent formal system extending PA contains unprovable true statements, constructed via the diagonal lemma.
-\item Gödel's Second Incompleteness Theorem: no consistent extension of PA can prove its own consistency.
+\item Gödel's First Incompleteness Theorem: every consistent recursively axiomatized extension of suitable arithmetic is incomplete; truth of a particular independent sentence requires an additional soundness hypothesis.
+\item Gödel's Second Incompleteness Theorem: no sufficiently strong, effectively axiomatized, consistent extension of PA can prove its own consistency statement.
 \item The arithmetization of syntax (Gödel numbering) enables self-reference within arithmetic, transforming metamathematical claims into arithmetic statements.
 \item Rosser's theorem strengthens the first incompleteness result by eliminating the need for $\omega$-consistency; Löb's theorem characterizes provability within formal systems.
 \item Open problems include the classification of natural independent statements beyond PA, the computation of proof-theoretic ordinals for stronger theories, and the relationship between incompleteness and computational complexity.
@@ -921,7 +929,7 @@ Show that the set of $\Sigma_1$ truths (existential statements about $\N$) is re
 \end{exercise}
 
 \begin{exercise}[Challenge]
-Formulate the principle that ``provability implies truth'' as $\mathsf{Prov}(\ulcorner \phi \urcorner) \to \phi$. Show that PA cannot prove this principle for all $\phi$ (using Löb's theorem). This is the \emph{reflection principle} --- the system cannot prove its own soundness.
+Formulate the principle that ``provability implies $\phi$'' as $\mathsf{Prov}(\ulcorner \phi \urcorner) \to \phi$. Show that PA cannot prove this reflection schema for every $\phi$ (using Löb's theorem). Explain why this is a limitation on internal reflection, rather than a complete formalization of every notion of semantic soundness.
 \end{exercise}
 
 %======================================================================
@@ -959,8 +967,7 @@ Formulate the principle that ``provability implies truth'' as $\mathsf{Prov}(\ul
 1975 & Chaitin: Algorithmic information theory; $\Omega$ number \\ \hline
 1977 & Kirby-Paris: Goodstein's theorem independent of PA \\ \hline
 1978 & Gödel dies in Princeton, New Jersey \\ \hline
-1982 & Kirby-Paris: Goodstein's theorem independent of PA \\ \hline
-1985 & Robertson-Seymour Graph Minor Theorem (unprovable in PA) \\ \hline
+1985--2004 & Robertson--Seymour Graph Minor Theorem (completed over a series of papers; unprovability strength is a separate proof-theoretic claim) \\ \hline
 1989 & Penrose: \emph{The Emperor's New Mind} (Lucas-Penrose argument) \\ \hline
 2001 & Feferman: analysis of Lucas-Penrose; definitive refutation \\ \hline
 2000s & Proof assistants (Coq, Isabelle, Lean) formalize incompleteness \\ \hline
